@@ -1,0 +1,21 @@
+{
+  "seismo_version": 1,
+  "sample": "constellation",
+  "seed": 7,
+  "repeats": 3,
+  "scenarios": [
+    "S.Run"
+  ],
+  "findings": [
+    {
+      "provider": "catalog",
+      "consumer": "cart",
+      "perturbation": "shake",
+      "scenarios": [
+        "S.Run"
+      ],
+      "contract_file": "Contracts/Catalog_Cart_ReorderArrays.contract.cs",
+      "detail": null
+    }
+  ]
+}

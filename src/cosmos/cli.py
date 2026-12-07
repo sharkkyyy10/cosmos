@@ -1,0 +1,248 @@
+"""The ``cosmos`` command line."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+from typing import Annotated, Any
+
+import typer
+
+from cosmos import __version__
+
+app = typer.Typer(add_completion=False, no_args_is_help=True, help="Cosmos: a physics of software.")
+schema_app = typer.Typer(no_args_is_help=True, help="Validate files against the shared JSON Schemas.")
+cert_app = typer.Typer(no_args_is_help=True, help="Certificates: replay every claim bit for bit.")
+app.add_typer(schema_app, name="schema")
+app.add_typer(cert_app, name="cert")
+
+ROOT = Path.cwd()
+
+
+def write_json(path: Path, doc: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=2, sort_keys=False, ensure_ascii=False) + "\n")
+
+
+def fail(msg: str) -> None:
+    typer.echo(msg, err=True)
+    raise typer.Exit(1)
+
+
+@app.command()
+def version() -> None:
+    """Print the Cosmos version."""
+    typer.echo(__version__)
+
+
+@app.command()
+def mine(
+    repo: Annotated[str, typer.Argument(help="Repository path or synth:SEED")],
+    out: Annotated[Path, typer.Option(help="Output JSONL stream")] = Path("stream.jsonl"),
+) -> None:
+    """Mine a git history into a commit stream (rename-aware)."""
+    from cosmos.mining import mine as do_mine
+    from cosmos.mining import write_stream
+    from cosmos.synth import resolve_repo
+
+    commits, stats = do_mine(resolve_repo(repo))
+    write_stream(commits, out)
+    typer.echo(json.dumps({"commits": len(commits), **stats.to_json()}))
+
+
+@app.command()
+def synth(
+    seed: Annotated[int, typer.Option(help="Universe seed")] = 7,
+    out: Annotated[Path, typer.Option(help="Directory for the new git repository")] = Path("synth-repo"),
+    size: Annotated[str, typer.Option(help="quick (~300 commits), full (~2,000) or tiny")] = "quick",
+) -> None:
+    """Build a deterministic synthetic repository with planted truth."""
+    from cosmos.synth import build
+
+    truth = build(seed, out, size)
+    typer.echo(json.dumps({"repo": str(out), "commits": truth.n_commits, "ring": truth.ring}))
+
+
+@app.command()
+def bench(
+    quick: Annotated[bool, typer.Option("--quick", help="CI bench on synthetic universe 7")] = False,
+    full: Annotated[bool, typer.Option("--full", help="Full research protocol on the corpus")] = False,
+    out: Annotated[Path, typer.Option(help="MBB output file")] = Path("results/mbb.json"),
+    seed: Annotated[int, typer.Option(help="Bootstrap seed")] = 7,
+) -> None:
+    """Run the Meaning Budget Benchmark."""
+    if quick == full:
+        fail("choose exactly one of --quick or --full")
+    if quick:
+        from cosmos.bench import quick as q
+
+        write_json(out, q.run(seed))
+        typer.echo(f"wrote {out}")
+    else:
+        fail("--full lands in phase P8")
+
+
+@schema_app.command("check")
+def schema_check(
+    kind: Annotated[str, typer.Argument(help="certificate|visa|seismo|placement|atlas|ledger|mbb")],
+    files: Annotated[list[Path], typer.Argument(help="JSON files to validate")],
+) -> None:
+    """Validate JSON files against a schema; exit non-zero on the first invalid file."""
+    from cosmos.schemas import check_file
+
+    bad = 0
+    for f in files:
+        errs = check_file(kind, f)
+        if errs:
+            bad += 1
+            typer.echo(f"✖ {f}", err=True)
+            for e in errs[:10]:
+                typer.echo(f"    {e}", err=True)
+        else:
+            typer.echo(f"✔ {f} ({kind})")
+    if bad:
+        raise typer.Exit(1)
+
+
+@cert_app.command("verify")
+def cert_verify(
+    directory: Annotated[Path, typer.Argument(help="Directory of certificates")],
+    quick: Annotated[
+        bool, typer.Option("--quick", help="Only certificates marked quick (synthetic)")
+    ] = False,
+) -> None:
+    """Re-run every certificate's command and require a byte-identical result."""
+    from cosmos.cert import verify_dir
+
+    if not directory.is_dir():
+        fail(f"{directory} is not a directory")
+    outcomes = verify_dir(directory, quick)
+    for o in outcomes:
+        typer.echo(f"{'✔' if o.ok else '✖'} {o.path.name}: {o.message}")
+    typer.echo(f"{len(outcomes)} certificates, {sum(not o.ok for o in outcomes)} failed")
+    if any(not o.ok for o in outcomes):
+        raise typer.Exit(1)
+
+
+@app.command()
+def place(
+    synthetic: Annotated[
+        bool, typer.Option("--synthetic", help="Synthetic change streams and telemetry")
+    ] = False,
+    seed: Annotated[int, typer.Option()] = 7,
+    visas: Annotated[Path | None, typer.Option(help="Directory of Visa JSON files")] = None,
+    out: Annotated[Path, typer.Option()] = Path("placement.json"),
+) -> None:
+    """Compute placement.json (Liquid Topology)."""
+    from cosmos import place as pl
+    from cosmos.schemas import errors
+
+    if not synthetic:
+        fail("only --synthetic is available before phase P8")
+    doc = pl.synthetic(seed, pl.load_visas(visas))
+    errs = errors("placement", doc)
+    if errs:
+        fail("placement does not match its schema: " + "; ".join(errs))
+    write_json(out, doc)
+    typer.echo(f"wrote {out}: {len(doc['units'])} units, {len(doc['edges'])} edges")
+
+
+@app.command()
+def atlas(
+    repo: Annotated[str, typer.Argument(help="Repository path or synth:SEED")] = "synth:7",
+    name: Annotated[str | None, typer.Option(help="Atlas page name")] = None,
+    out: Annotated[Path, typer.Option(help="Atlas root directory")] = Path("results/atlas"),
+) -> None:
+    """Write the Atlas files for one repository and refresh the index."""
+    from cosmos.atlas import history_footprints, orrery
+    from cosmos.mining import as_built_map, mine
+    from cosmos.synth import resolve_repo
+
+    commits, _ = mine(resolve_repo(repo))
+    page = name or repo.replace(":", "-").rstrip("/").rsplit("/", 1)[-1]
+    assign = as_built_map(f for c in commits for f in c.files)
+    doc = orrery(assign, history_footprints(commits), "observed history (every commit, weight 1)")
+    write_json(out / page / "orrery.json", doc)
+    refresh_index(out)
+    typer.echo(f"wrote {out / page}")
+
+
+def refresh_index(root: Path) -> None:
+    repos = []
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        files = sorted(f.name for f in d.glob("*.json"))
+        meta_path = d / "meta.json"
+        meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+        entry: dict[str, Any] = {"name": d.name, "files": files}
+        entry.update({k: v for k, v in meta.items() if k in ("title", "synthetic", "commits")})
+        repos.append(entry)
+    write_json(
+        root / "index.json", {"atlas_version": 1, "generated_by": "cosmos export-site", "repos": repos}
+    )
+
+
+@app.command()
+def ledger(
+    repos: Annotated[list[str], typer.Argument(help="Repository paths or synth:SEED")],
+    out: Annotated[Path, typer.Option(help="Ledger output")] = Path("results/ledger.json"),
+) -> None:
+    """Write the Bits Ledger: every term of E in bits, separately."""
+    from cosmos import ledger as lg
+    from cosmos.mining import mine
+    from cosmos.schemas import errors
+    from cosmos.synth import resolve_repo
+
+    entries = [lg.history_entry(r, mine(resolve_repo(r))[0]) for r in repos]
+    doc = {"ledger_version": 1, "generated_by": "cosmos ledger " + " ".join(repos), "repos": entries}
+    errs = errors("ledger", doc)
+    if errs:
+        fail("; ".join(errs))
+    write_json(out, doc)
+    typer.echo(f"wrote {out}")
+
+
+@app.command("export-site")
+def export_site(
+    results: Annotated[Path, typer.Option(help="Results directory")] = Path("results"),
+    site: Annotated[Path, typer.Option(help="Site data directory")] = Path("site/public/data"),
+) -> None:
+    """Copy committed results into the site's data directory."""
+    site.mkdir(parents=True, exist_ok=True)
+    for name in ("mbb.json", "ledger.json"):
+        src = results / name
+        if not src.exists():
+            fail(f"{src} missing")
+        shutil.copyfile(src, site / name)
+    atlas_src = results / "atlas"
+    atlas_src.mkdir(parents=True, exist_ok=True)
+    refresh_index(atlas_src)
+    if (site / "atlas").exists():
+        shutil.rmtree(site / "atlas")
+    shutil.copytree(atlas_src, site / "atlas")
+    certs = results / "certificates"
+    if certs.is_dir():
+        summary = []
+        for p in sorted(certs.glob("*.json")):
+            d = json.loads(p.read_text())
+            summary.append(
+                {
+                    "file": p.name,
+                    "kind": d["kind"],
+                    "claim": d["claim"],
+                    "verdict": d["verdict"],
+                    "repo": d["inputs"]["repo"],
+                    "result": d["result"],
+                    "command": d["command"],
+                }
+            )
+        write_json(site / "certificates.json", {"certificates": summary})
+    typer.echo(f"exported results to {site}")
+
+
+def main() -> None:  # pragma: no cover
+    app(prog_name="cosmos")
+
+
+if __name__ == "__main__":  # pragma: no cover
+    main()

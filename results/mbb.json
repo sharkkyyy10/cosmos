@@ -1,0 +1,99 @@
+{
+  "mbb_version": 1,
+  "protocol": "cosmos",
+  "protocol_version": "0.1.0",
+  "task": "event-horizon-context-pack",
+  "quality_metric": "support_recall",
+  "budget_unit": "tokens",
+  "runs": [
+    {
+      "method": "baseline:bm25",
+      "points": [
+        {
+          "budget": 1000,
+          "quality": 0.598542,
+          "ci_low": 0.547078,
+          "ci_high": 0.646875,
+          "n": 80
+        },
+        {
+          "budget": 2000,
+          "quality": 0.75875,
+          "ci_low": 0.703536,
+          "ci_high": 0.81188,
+          "n": 80
+        },
+        {
+          "budget": 4000,
+          "quality": 0.860417,
+          "ci_low": 0.809979,
+          "ci_high": 0.905031,
+          "n": 80
+        },
+        {
+          "budget": 8000,
+          "quality": 0.944583,
+          "ci_low": 0.907083,
+          "ci_high": 0.977083,
+          "n": 80
+        },
+        {
+          "budget": 16000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        }
+      ]
+    },
+    {
+      "method": "baseline:recency",
+      "points": [
+        {
+          "budget": 1000,
+          "quality": 0.182917,
+          "ci_low": 0.1235,
+          "ci_high": 0.249812,
+          "n": 80
+        },
+        {
+          "budget": 2000,
+          "quality": 0.326667,
+          "ci_low": 0.252891,
+          "ci_high": 0.401255,
+          "n": 80
+        },
+        {
+          "budget": 4000,
+          "quality": 0.531667,
+          "ci_low": 0.449547,
+          "ci_high": 0.61688,
+          "n": 80
+        },
+        {
+          "budget": 8000,
+          "quality": 0.890208,
+          "ci_low": 0.840828,
+          "ci_high": 0.934172,
+          "n": 80
+        },
+        {
+          "budget": 16000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.14.8",
+    "platform": "linux-x86_64",
+    "seed": 7
+  },
+  "generated_by": "cosmos bench --quick --out results/mbb.json",
+  "corpus": [
+    "synth:7"
+  ]
+}

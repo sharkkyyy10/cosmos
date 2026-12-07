@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Orbital: components behind boundary proxies that run in-process, serialized or remote, placed by placement.json and gated by fault-injection Visas.</Description>
+    <PackageTags>architecture;placement;resilience;fault-injection;dispatchproxy</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Cosmos.Orbital.Tests" />
+  </ItemGroup>
+</Project>

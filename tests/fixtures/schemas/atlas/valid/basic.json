@@ -1,0 +1,12 @@
+{
+  "atlas_version": 1,
+  "repos": [
+    {
+      "name": "synth-7",
+      "files": [
+        "orrery.json"
+      ],
+      "synthetic": true
+    }
+  ]
+}

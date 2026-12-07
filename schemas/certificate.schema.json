@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sharkkyyy10/cosmos/schemas/certificate.schema.json",
+  "title": "Cosmos certificate",
+  "description": "A replayable claim: re-running `command` with `seed` must reproduce `result` byte for byte.",
+  "type": "object",
+  "required": ["kind", "claim", "inputs", "seed", "command", "cosmos_version", "result", "verdict", "sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": ["windtunnel", "limit", "hubble", "holes", "redshift", "strata", "horizon", "visa", "seismo", "unification", "weather", "liquid"]
+    },
+    "claim": { "type": "string", "minLength": 1 },
+    "inputs": {
+      "type": "object",
+      "required": ["repo", "commit_range", "data_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "repo": { "type": "string", "minLength": 1 },
+        "commit_range": { "type": "string" },
+        "data_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "seed": { "type": "integer" },
+    "command": { "type": "string", "pattern": "^cosmos " },
+    "cosmos_version": { "type": "string" },
+    "result": { "type": "object" },
+    "verdict": { "enum": ["pass", "fail", "negative"] },
+    "quick": { "type": "boolean" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

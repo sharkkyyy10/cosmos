@@ -1,0 +1,38 @@
+{
+  "mbb_version": 1,
+  "protocol": "cosmos",
+  "protocol_version": "0.1.0",
+  "task": "t",
+  "quality_metric": "q",
+  "budget_unit": "tokens",
+  "runs": [
+    {
+      "method": "ours",
+      "points": [
+        {
+          "budget": 1,
+          "quality": 0.5,
+          "ci_low": 0.4,
+          "ci_high": 0.6,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "method": "baseline:x",
+      "points": [
+        {
+          "budget": 1,
+          "quality": 0.5,
+          "ci_low": 0.4,
+          "ci_high": 0.6,
+          "n": 3
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "seed": 1
+  },
+  "generated_by": "cosmos bench"
+}

@@ -1,0 +1,12 @@
+{
+  "atlas_version": 1,
+  "generated_by": "cosmos export-site",
+  "repos": [
+    {
+      "name": "synth-7",
+      "files": [
+        "orrery.json"
+      ]
+    }
+  ]
+}

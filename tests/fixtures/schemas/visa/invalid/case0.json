@@ -1,0 +1,23 @@
+{
+  "visa_version": 1,
+  "caller": "cart",
+  "callee": "catalog",
+  "verdict": "maybe",
+  "seed": 7,
+  "faults": [
+    "latency",
+    "timeout"
+  ],
+  "results": [
+    {
+      "scenario": "S.Run",
+      "fault": "latency",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "scenario_suite_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "caller_assembly_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "callee_assembly_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "command": "cosmos-tool visa"
+}

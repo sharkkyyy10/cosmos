@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Visa: fault-injection certificates for Orbital component edges. Orbital refuses a Remote edge without one.</Description>
+    <PackageTags>resilience;fault-injection;certificate;orbital</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cosmos.Orbital\Cosmos.Orbital.csproj" />
+  </ItemGroup>
+</Project>

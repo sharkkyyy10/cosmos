@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Seismograph: perturbs what crosses Orbital component boundaries to find hidden assumptions, and pins each one as a contract test.</Description>
+    <PackageTags>contract-testing;serialization;assumptions;orbital</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cosmos.Orbital\Cosmos.Orbital.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,60 @@
+{
+  "ledger_version": 1,
+  "generated_by": "cosmos ledger synth:7",
+  "repos": [
+    {
+      "repo": "synth:7",
+      "note": "as-built map (9 modules); observed history, 319 commits",
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 254.254,
+          "ci_low": 254.254,
+          "ci_high": 254.254,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity + cohesion L(history | A)",
+          "mean": 5764.966,
+          "ci_low": 5764.966,
+          "ci_high": 5764.966,
+          "unit": "bits",
+          "note": "observed commits, not a forecast"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "unit": "bits",
+          "note": "not computed yet"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "unit": "bits",
+          "note": "not computed yet"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "unit": "bits",
+          "note": "not computed yet"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "unit": "bits",
+          "note": "not computed yet"
+        }
+      ]
+    }
+  ]
+}

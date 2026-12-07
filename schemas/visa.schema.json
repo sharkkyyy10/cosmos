@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sharkkyyy10/cosmos/schemas/visa.schema.json",
+  "title": "Cosmos Visa",
+  "description": "Fault-injection certificate for one caller -> callee edge. Granted only if every scenario passes under every fault.",
+  "type": "object",
+  "required": [
+    "visa_version", "caller", "callee", "verdict", "seed", "faults", "results",
+    "scenario_suite_sha256", "caller_assembly_sha256", "callee_assembly_sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "visa_version": { "const": 1 },
+    "caller": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "callee": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "verdict": { "enum": ["granted", "denied"] },
+    "seed": { "type": "integer" },
+    "faults": {
+      "type": "array",
+      "items": { "enum": ["latency", "timeout", "http503", "connection-reset", "duplicate-delivery", "out-of-order"] },
+      "uniqueItems": true
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario", "fault", "passed"],
+        "additionalProperties": false,
+        "properties": {
+          "scenario": { "type": "string" },
+          "fault": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "detail": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "scenario_suite_sha256": { "$ref": "#/$defs/sha" },
+    "caller_assembly_sha256": { "$ref": "#/$defs/sha" },
+    "callee_assembly_sha256": { "$ref": "#/$defs/sha" },
+    "command": { "type": "string" }
+  },
+  "$defs": { "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+}

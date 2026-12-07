@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>cosmos-tool</AssemblyName>
+    <RootNamespace>Cosmos.Tool</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cosmos.Orbital\Cosmos.Orbital.csproj" />
+    <ProjectReference Include="..\Cosmos.Seismograph\Cosmos.Seismograph.csproj" />
+    <ProjectReference Include="..\Cosmos.Visa\Cosmos.Visa.csproj" />
+    <ProjectReference Include="..\..\samples\Constellation\Constellation.csproj" />
+  </ItemGroup>
+</Project>

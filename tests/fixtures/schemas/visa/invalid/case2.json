@@ -1,0 +1,22 @@
+{
+  "visa_version": 1,
+  "caller": "cart",
+  "callee": "catalog",
+  "verdict": "granted",
+  "seed": 7,
+  "faults": [
+    "meteor"
+  ],
+  "results": [
+    {
+      "scenario": "S.Run",
+      "fault": "latency",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "scenario_suite_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "caller_assembly_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "callee_assembly_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "command": "cosmos-tool visa"
+}

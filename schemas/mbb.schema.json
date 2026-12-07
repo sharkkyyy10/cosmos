@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sharkkyyy10/cosmos/schemas/mbb.schema.json",
+  "title": "Meaning Budget Benchmark result",
+  "type": "object",
+  "required": ["mbb_version", "protocol", "protocol_version", "task", "quality_metric", "budget_unit", "runs", "environment", "generated_by"],
+  "properties": {
+    "mbb_version": { "const": 1 },
+    "protocol": { "type": "string" },
+    "protocol_version": { "type": "string" },
+    "task": { "type": "string" },
+    "quality_metric": { "type": "string" },
+    "budget_unit": { "enum": ["tokens", "bits", "bytes", "bits_per_byte", "percent_kv"] },
+    "runs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["method", "points"],
+        "properties": {
+          "method": { "type": "string" },
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["budget", "quality", "ci_low", "ci_high", "n"],
+              "properties": {
+                "budget": { "type": "number" },
+                "quality": { "type": "number" },
+                "ci_low": { "type": "number" },
+                "ci_high": { "type": "number" },
+                "n": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "environment": { "type": "object", "required": ["seed"], "properties": { "seed": { "type": "integer" } } },
+    "generated_by": { "type": "string" }
+  }
+}

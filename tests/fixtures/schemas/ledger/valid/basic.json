@@ -1,0 +1,18 @@
+{
+  "ledger_version": 1,
+  "generated_by": "cosmos ledger",
+  "repos": [
+    {
+      "repo": "synth:7",
+      "terms": [
+        {
+          "name": "gravity",
+          "mean": 1.0,
+          "ci_low": 0.5,
+          "ci_high": 1.5,
+          "unit": "bits"
+        }
+      ]
+    }
+  ]
+}

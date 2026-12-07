@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sharkkyyy10/cosmos/schemas/ledger.schema.json",
+  "title": "Cosmos Bits Ledger",
+  "description": "The unified energy E in bits, always reported as a table of named terms, each with its own interval.",
+  "type": "object",
+  "required": ["ledger_version", "repos", "generated_by"],
+  "additionalProperties": false,
+  "properties": {
+    "ledger_version": { "const": 1 },
+    "generated_by": { "type": "string" },
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo", "terms"],
+        "additionalProperties": false,
+        "properties": {
+          "repo": { "type": "string" },
+          "note": { "type": "string" },
+          "samples": { "type": "integer" },
+          "horizon_days": { "type": "number" },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "mean", "ci_low", "ci_high", "unit"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "mean": { "type": ["number", "null"] },
+                "ci_low": { "type": ["number", "null"] },
+                "ci_high": { "type": ["number", "null"] },
+                "unit": { "const": "bits" },
+                "note": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

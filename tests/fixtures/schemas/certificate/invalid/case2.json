@@ -1,0 +1,15 @@
+{
+  "kind": "limit",
+  "claim": "c",
+  "inputs": {
+    "repo": "synth:7",
+    "commit_range": "a..b",
+    "data_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "seed": 7,
+  "command": "cosmos limit synth:7",
+  "cosmos_version": "0.1.0",
+  "result": {},
+  "verdict": "pass",
+  "quick": true
+}

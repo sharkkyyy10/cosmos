@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Cosmos, please cite it as below."
+title: "Cosmos: a physics of software"
+abstract: "One forecast of how a codebase will change, measured in bits, drives architecture, memory, storage, context and cloud placement; every claim ships with a replayable certificate."
+authors:
+  - alias: sharkkyyy10
+type: software
+license: MIT
+version: 0.1.0
+date-released: 2026-12-08
+repository-code: "https://github.com/sharkkyyy10/cosmos"
+keywords:
+  - software architecture
+  - minimum description length
+  - Hawkes process
+  - persistent homology
+  - spectral graph theory

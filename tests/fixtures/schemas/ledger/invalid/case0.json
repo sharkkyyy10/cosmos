@@ -1,0 +1,18 @@
+{
+  "ledger_version": 1,
+  "generated_by": "cosmos ledger",
+  "repos": [
+    {
+      "repo": "x",
+      "terms": [
+        {
+          "name": "g",
+          "mean": 1,
+          "ci_low": 0,
+          "ci_high": 2,
+          "unit": "nats"
+        }
+      ]
+    }
+  ]
+}

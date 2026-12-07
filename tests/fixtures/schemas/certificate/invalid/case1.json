@@ -1,0 +1,16 @@
+{
+  "kind": "limit",
+  "claim": "c",
+  "inputs": {
+    "repo": "synth:7",
+    "commit_range": "a..b",
+    "data_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "seed": 7,
+  "command": "rm -rf /",
+  "cosmos_version": "0.1.0",
+  "result": {},
+  "verdict": "pass",
+  "quick": true,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

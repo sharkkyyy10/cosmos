@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sharkkyyy10/cosmos/schemas/atlas.schema.json",
+  "title": "Cosmos Atlas index",
+  "description": "The list of repositories with Atlas pages and the result files each one has.",
+  "type": "object",
+  "required": ["atlas_version", "repos"],
+  "additionalProperties": false,
+  "properties": {
+    "atlas_version": { "const": 1 },
+    "generated_by": { "type": "string" },
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "files"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+          "title": { "type": "string" },
+          "synthetic": { "type": "boolean" },
+          "commits": { "type": "integer" },
+          "files": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+\\.json$" } }
+        }
+      }
+    }
+  }
+}

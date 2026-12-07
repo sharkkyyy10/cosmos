@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'"
+    />
+    <title>Cosmos: your codebase has a forecast, a limit and a proof</title>
+    <meta
+      name="description"
+      content="Cosmos fits one forecast of how a codebase will change, prices architecture, memory, storage, context and placement in bits, and ships every claim with a certificate that can fail."
+    />
+    <meta name="theme-color" content="#FBFAF6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cosmos: your codebase has a forecast, a limit and a proof" />
+    <meta
+      property="og:description"
+      content="One forecast of change, measured in bits, drives architecture, memory, storage, context and cloud placement."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <header class="hero">
+        <p class="kicker">Meaning Budget Lab · Cosmos</p>
+        <h1>Your codebase has a forecast, a limit and a proof. Cosmos computes all three.</h1>
+        <p class="lede">
+          Cosmos treats a repository's history of change as its law of motion, fits one forecaster to it, and prices
+          architecture in bits. Every claim ships with a certificate anyone can re-run.
+        </p>
+      </header>
+      <section id="orrery" class="figure" aria-labelledby="orrery-title">
+        <h2 id="orrery-title">The Orrery</h2>
+        <p class="caption">
+          Modules are bodies, files are satellites. Drag a file to another module and watch the energy
+          <span class="mono">E</span> (bits) change.
+        </p>
+        <div class="orrery-wrap">
+          <svg id="orrery-svg" role="application" aria-label="Orrery: drag files between modules"></svg>
+          <dl class="readout" aria-live="polite">
+            <dt>E</dt>
+            <dd><output id="energy" data-testid="energy">…</output> bits</dd>
+            <dt>Moved</dt>
+            <dd><output id="moved" data-testid="moved">0</output> files</dd>
+          </dl>
+        </div>
+        <p class="note" id="orrery-note"></p>
+        <p class="kbd-help">Keyboard: focus a file with Tab, then press <kbd>]</kbd> or <kbd>[</kbd> to move it.</p>
+      </section>
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Results so far</h2>
+        <div id="results" data-testid="results"></div>
+      </section>
+      <section aria-labelledby="limits-title">
+        <h2 id="limits-title">Limits, stated plainly</h2>
+        <ul>
+          <li>Cosmos does not beat the Shannon limit. No lossless codec shrinks every input.</li>
+          <li>Cosmos does not provide infinite context. Token cost scales with information; the rest stays behind exact handles.</li>
+          <li>The Chandrasekhar Limit is a lower bound from a relaxation, not the optimum.</li>
+          <li>Every engine has a kill criterion. Failures are published as negative results.</li>
+        </ul>
+      </section>
+    </main>
+    <footer><p>Part of the Meaning Budget programme.</p></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

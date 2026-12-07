@@ -1,0 +1,20 @@
+{
+  "placement_version": 1,
+  "units": [
+    {
+      "name": "u0",
+      "components": [
+        "cart",
+        "catalog"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "caller": "cart",
+      "callee": "catalog",
+      "mode": "Teleport",
+      "visa": null
+    }
+  ]
+}

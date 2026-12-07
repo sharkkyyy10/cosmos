@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sharkkyyy10/cosmos/schemas/placement.schema.json",
+  "title": "Cosmos placement",
+  "description": "Which deployable unit each component runs in, and how each edge is called. Orbital refuses a Remote edge without a granted Visa matching the loaded assemblies.",
+  "type": "object",
+  "required": ["placement_version", "units", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "placement_version": { "const": 1 },
+    "allow_unvisaed": { "type": "boolean" },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "components"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "components": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["caller", "callee", "mode"],
+        "additionalProperties": false,
+        "properties": {
+          "caller": { "type": "string" },
+          "callee": { "type": "string" },
+          "mode": { "enum": ["Local", "LocalSerialized", "Remote"] },
+          "visa": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["verdict", "caller_assembly_sha256", "callee_assembly_sha256", "scenario_suite_sha256", "seed"],
+                "additionalProperties": false,
+                "properties": {
+                  "verdict": { "enum": ["granted", "denied"] },
+                  "caller_assembly_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  "callee_assembly_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  "scenario_suite_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  "seed": { "type": "integer" }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "evidence": { "type": "object" },
+    "generated_by": { "type": "string" }
+  }
+}

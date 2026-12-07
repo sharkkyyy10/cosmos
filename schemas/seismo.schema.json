@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sharkkyyy10/cosmos/schemas/seismo.schema.json",
+  "title": "Cosmos Seismograph findings",
+  "description": "Hidden assumptions that cross component boundaries: scenarios that pass at baseline and fail under a perturbation in every seeded repeat.",
+  "type": "object",
+  "required": ["seismo_version", "sample", "seed", "repeats", "scenarios", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "seismo_version": { "const": 1 },
+    "sample": { "type": "string" },
+    "seed": { "type": "integer" },
+    "repeats": { "type": "integer", "minimum": 1 },
+    "scenarios": { "type": "array", "items": { "type": "string" } },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "consumer", "perturbation", "scenarios", "contract_file"],
+        "additionalProperties": false,
+        "properties": {
+          "provider": { "type": "string" },
+          "consumer": { "type": "string" },
+          "perturbation": {
+            "enum": ["reorder-arrays", "unknown-property", "shuffle-properties", "numeric-spelling", "null-absent", "timestamp-jitter"]
+          },
+          "scenarios": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "contract_file": { "type": "string", "pattern": "^Contracts/[A-Za-z]+_[A-Za-z]+_[A-Za-z]+\\.contract\\.cs$" },
+          "detail": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "command": { "type": "string" }
+  }
+}
