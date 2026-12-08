@@ -9,6 +9,7 @@
         "hubble.json",
         "limit.json",
         "orrery.json",
+        "redshift.json",
         "weather.json",
         "windtunnel.json"
       ]

@@ -1,0 +1,133 @@
+{
+  "start_index": 6,
+  "files": 76,
+  "every": 1,
+  "questions_per_step": 4,
+  "methods": [
+    {
+      "method": "ours",
+      "accuracy": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "tokens": 435628,
+      "questions": 7812
+    },
+    {
+      "method": "baseline:always-reread",
+      "accuracy": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "tokens": 1384056,
+      "questions": 7812
+    },
+    {
+      "method": "baseline:age-ttl",
+      "accuracy": 0.992063,
+      "ci_low": 0.990012,
+      "ci_high": 0.993984,
+      "tokens": 663740,
+      "questions": 7812
+    },
+    {
+      "method": "baseline:never-reread",
+      "accuracy": 0.290707,
+      "ci_low": 0.280594,
+      "ci_high": 0.300698,
+      "tokens": 0,
+      "questions": 7812
+    }
+  ],
+  "accuracy_vs_always": 1.0,
+  "token_share_vs_always": 0.314747,
+  "ours_reads": {
+    "full": 818,
+    "diff": 3589
+  },
+  "store": {
+    "facts": 955,
+    "files": 76,
+    "levels": {
+      "L1": 80,
+      "L2": 271,
+      "L3": 604
+    },
+    "stale": 351
+  },
+  "by_rate": [
+    {
+      "every": 1,
+      "methods": [
+        {
+          "method": "ours",
+          "accuracy": 1.0,
+          "tokens": 435628
+        },
+        {
+          "method": "baseline:always-reread",
+          "accuracy": 1.0,
+          "tokens": 1384056
+        },
+        {
+          "method": "baseline:age-ttl",
+          "accuracy": 0.992063,
+          "tokens": 663740
+        },
+        {
+          "method": "baseline:never-reread",
+          "accuracy": 0.290707,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "every": 3,
+      "methods": [
+        {
+          "method": "ours",
+          "accuracy": 1.0,
+          "tokens": 303305
+        },
+        {
+          "method": "baseline:always-reread",
+          "accuracy": 1.0,
+          "tokens": 457140
+        },
+        {
+          "method": "baseline:age-ttl",
+          "accuracy": 0.99616,
+          "tokens": 332957
+        },
+        {
+          "method": "baseline:never-reread",
+          "accuracy": 0.285714,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "every": 10,
+      "methods": [
+        {
+          "method": "ours",
+          "accuracy": 1.0,
+          "tokens": 141082
+        },
+        {
+          "method": "baseline:always-reread",
+          "accuracy": 1.0,
+          "tokens": 136293
+        },
+        {
+          "method": "baseline:age-ttl",
+          "accuracy": 0.998718,
+          "tokens": 121432
+        },
+        {
+          "method": "baseline:never-reread",
+          "accuracy": 0.29359,
+          "tokens": 0
+        }
+      ]
+    }
+  ]
+}

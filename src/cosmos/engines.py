@@ -136,3 +136,17 @@ def holes(repo: str, split: str, seed: int) -> tuple[dict[str, Any], str, list[C
         result["planted_ring_reported"] = any(found)
         verdict = "pass" if found and found[0] and all(found) else "fail"
     return result, verdict, commits
+
+
+def redshift(repo: str, seed: int) -> tuple[dict[str, Any], str, list[Commit]]:
+    from cosmos.bench import redshift as rb
+    from cosmos.weather.forecast import auto_split, fit
+    from cosmos.weather.temperature import surprises
+
+    path, commits = load(repo)
+    w = fit(commits, auto_split(commits))
+    bits = surprises(commits, w)
+    start = 6 if truth_of(path) is not None else None
+    result = rb.run(path, commits, bits, seed, start)
+    ok = result["accuracy_vs_always"] >= 0.99 and result["token_share_vs_always"] <= 0.5
+    return result, "pass" if ok else "negative", commits

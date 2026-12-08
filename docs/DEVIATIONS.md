@@ -24,3 +24,9 @@ Each entry names what differs from `docs/BUILD_PLAN.md`, why, and which check pr
    The smoothing constant (2 decayed commits) was chosen on synthetic seeds 1-10; the corpus validation in
    P8 is the independent test. The ring reaches the 0.25 threshold on 9 of the 10 full-size seeds and on
    none of the small quick repository (0.248), where it is still the most persistent class.
+6. **Redshift's benchmark states its query rate.** The token saving depends on how often the memory is
+   consulted relative to how often code changes, which the plan leaves open. The claim is measured with the
+   memory consulted at every commit (4 questions per commit); the result file also reports every 3rd and
+   every 10th commit. At every 10th commit Redshift costs about as much as always re-reading (1.03x) and
+   the age-TTL baseline is cheaper; this is stated on the site. Re-observation pays for a `git diff
+   --numstat` and then for the diff or the file, whichever the numstat says is cheaper.

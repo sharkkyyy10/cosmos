@@ -16,6 +16,8 @@ schema_app = typer.Typer(no_args_is_help=True, help="Validate files against the 
 cert_app = typer.Typer(no_args_is_help=True, help="Certificates: replay every claim bit for bit.")
 app.add_typer(schema_app, name="schema")
 app.add_typer(cert_app, name="cert")
+redshift_app = typer.Typer(no_args_is_help=True, help="Redshift: memory with measured staleness.")
+app.add_typer(redshift_app, name="redshift")
 
 ROOT = Path.cwd()
 
@@ -246,14 +248,14 @@ def _emit(
     result: dict[str, Any],
     verdict: str,
     commits: list[Any],
+    verb: str | None = None,
 ) -> None:
     from cosmos.cert import canon_value
     from cosmos.engines import certify
 
     write_json(out, canon_value(result))
-    path = certify(
-        kind, claim, repo, commits, seed, f"cosmos {kind} {repo} {args}", result, verdict, cert_dir, name
-    )
+    command = f"cosmos {verb or kind} {repo} {args}"
+    path = certify(kind, claim, repo, commits, seed, command, result, verdict, cert_dir, name)
     typer.echo(f"wrote {out} and {path} ({verdict})")
 
 
@@ -378,6 +380,49 @@ def holes_cmd(
         verdict,
         commits,
     )
+
+
+@redshift_app.command("bench")
+def redshift_bench(
+    repo: Repo,
+    seed: Seed = 7,
+    name: Name = None,
+    out: Out = None,
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Replay history and score the memory against always/never/age-TTL re-reading."""
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.redshift(repo, seed)
+    claim = "Redshift answers with at least 99% of always-reread accuracy using at most 50% of its tokens"
+    _emit(
+        "redshift",
+        claim,
+        repo,
+        f"--seed {seed}",
+        seed,
+        out or Path("results/atlas") / page / "redshift.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+        verb="redshift bench",
+    )
+
+
+@redshift_app.command("serve")
+def redshift_serve(
+    repo: Annotated[Path, typer.Option(help="Repository the memory is about")] = Path("."),
+    store: Annotated[
+        Path | None, typer.Option(help="Fact store (default <repo>/.cosmos/redshift.json)")
+    ] = None,
+) -> None:
+    """Line-delimited JSON-RPC 2.0 on stdio: observe, recall, stats."""
+    from cosmos.redshift.serve import Server
+
+    Server(repo, store or repo / ".cosmos" / "redshift.json").serve()
 
 
 @app.command()

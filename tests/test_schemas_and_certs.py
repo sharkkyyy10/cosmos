@@ -64,3 +64,15 @@ def test_tampering_is_detected(tmp_path):
 
 def test_empty_directory_verifies_trivially(tmp_path):
     assert cert.verify_dir(tmp_path, quick=True) == []
+
+
+def test_every_committed_certificate_command_is_a_real_cli_command():
+    from typer.testing import CliRunner
+
+    from cosmos.cli import app
+
+    for p in sorted((Path(__file__).parents[1] / "results" / "certificates").glob("*.json")):
+        argv = json.loads(p.read_text())["command"].split()[1:]
+        words = [a for a in argv if not a.startswith("--")][:2]
+        res = CliRunner().invoke(app, [*words[: 2 if words[0] == "redshift" else 1], "--help"])
+        assert res.exit_code == 0, (p.name, res.output)
