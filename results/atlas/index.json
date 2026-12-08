@@ -5,7 +5,8 @@
     {
       "name": "synth-7",
       "files": [
-        "orrery.json"
+        "orrery.json",
+        "weather.json"
       ]
     }
   ]

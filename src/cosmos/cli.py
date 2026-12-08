@@ -182,6 +182,49 @@ def refresh_index(root: Path) -> None:
     )
 
 
+def page_name(repo: str, name: str | None) -> str:
+    return name or repo.replace(":", "-").rstrip("/").rsplit("/", 1)[-1]
+
+
+@app.command()
+def weather(
+    repo: Annotated[str, typer.Argument(help="Repository path or synth:SEED")],
+    split: Annotated[str, typer.Option(help="Split date (YYYY-MM-DD) or auto")] = "auto",
+    name: Annotated[str | None, typer.Option(help="Atlas page name")] = None,
+    out: Annotated[Path | None, typer.Option(help="Output JSON (default: the Atlas page)")] = None,
+) -> None:
+    """Fit Weather (Hawkes + resample fallback) and write parameters and the temperature series."""
+    from cosmos.mining import mine as do_mine
+    from cosmos.synth import resolve_repo
+    from cosmos.weather.forecast import fit, split_at
+    from cosmos.weather.temperature import moving_average, surprises
+
+    commits, stats = do_mine(resolve_repo(repo))
+    sp = split_at(split, commits)
+    w = fit(commits, sp)
+    bits = surprises(commits, w)
+    avg = moving_average(bits)
+    step = max(1, len(avg) // 400)
+    doc = {
+        "repo": repo,
+        "split_unix": sp,
+        "mining": {"commits": len(commits), **stats.to_json()},
+        "weather": w.to_json(),
+        "temperature": {
+            "window": 30,
+            "unit": "bits per commit",
+            "t": [c.t for c in commits][::step],
+            "bits": [round(b, 3) for b in avg][::step],
+            "mean_bits": round(float(sum(bits) / max(len(bits), 1)), 4),
+        },
+    }
+    from cosmos.cert import canon_value
+
+    target = out or Path("results/atlas") / page_name(repo, name) / "weather.json"
+    write_json(target, canon_value(doc))
+    typer.echo(f"wrote {target}: {w.kind}, beta={w.model.beta:.4f}, {len(commits)} commits")
+
+
 @app.command()
 def ledger(
     repos: Annotated[list[str], typer.Argument(help="Repository paths or synth:SEED")],

@@ -28,7 +28,7 @@ from cosmos.gitio import git_env
 from cosmos.rng import rng
 from cosmos.weather.hawkes import Hawkes, simulate
 
-SYNTH_VERSION = 4
+SYNTH_VERSION = 5
 GROUPS = (("core", "store", "query"), ("web", "auth", "jobs"))
 MODULES = tuple(m for g in GROUPS for m in g)
 EPOCH = 1_672_531_200  # 2023-01-01T00:00:00Z
@@ -114,7 +114,7 @@ def planted_hawkes(scale: float = 1.0) -> Hawkes:
     return Hawkes(mu=mu, alpha=alpha, beta=1.0 / 7.0)
 
 
-SIZES = {"quick": (730.0, 0.62), "full": (1460.0, 2.07), "tiny": (240.0, 1.0)}
+SIZES = {"quick": (730.0, 0.62), "full": (1460.0, 1.75), "tiny": (240.0, 1.0)}
 
 
 @dataclass
