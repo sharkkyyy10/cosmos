@@ -1,0 +1,36 @@
+{
+  "claim": "RatioCut of every map is at least the sum of the k smallest Laplacian eigenvalues",
+  "command": "cosmos limit synth:7:full --split auto --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "ac8f08571e7f..caca99d98014",
+    "data_sha256": "374e9a9986d206edea2eb10d0af234a595331968add1763a39e561c736ba59b4",
+    "repo": "synth:7:full"
+  },
+  "kind": "limit",
+  "quick": true,
+  "result": {
+    "files": 78,
+    "maps": {
+      "as-built": {
+        "bound": 71.6752,
+        "debt_ratio": 2.20379,
+        "holds": true,
+        "k": 9,
+        "ratio_cut": 157.957
+      },
+      "windtunnel": {
+        "bound": 42.0251,
+        "debt_ratio": 1.95323,
+        "holds": true,
+        "k": 7,
+        "ratio_cut": 82.0849
+      }
+    },
+    "restriction": "all files",
+    "split_unix": 1767095433
+  },
+  "seed": 7,
+  "sha256": "56c43794b91ead3432120326ece94fe916df2b675edd049eb2f4a933aa151d7a",
+  "verdict": "pass"
+}

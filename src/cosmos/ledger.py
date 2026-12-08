@@ -8,7 +8,9 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from cosmos.code_length import map_length, module_sizes, stream_length
+import numpy as np
+
+from cosmos.code_length import commit_parts, map_length, module_sizes, stream_length
 from cosmos.mining import Commit, as_built_map
 
 PENDING = "not computed yet"
@@ -33,6 +35,47 @@ def history_entry(repo: str, commits: Sequence[Commit]) -> dict[str, Any]:
         "terms": [
             term("map L(A)", la, la, la, "bits to name every file's module"),
             term("gravity + cohesion L(history | A)", ld, ld, ld, "observed commits, not a forecast"),
+            term("storage (Strata)", None, None, None, PENDING),
+            term("context (Event Horizon packs)", None, None, None, PENDING),
+            term("transmutation (placement barriers)", None, None, None, PENDING),
+            term("redshift (stale memories)", None, None, None, PENDING),
+        ],
+    }
+
+
+def forecast_entry(repo: str, commits: Sequence[Commit], seed: int = 7, samples: int = 200) -> dict[str, Any]:
+    """Architecture terms of ``E`` over sampled forecast years, with 95% intervals across samples."""
+    from cosmos.weather.forecast import YEAR_DAYS, auto_split, fit
+
+    split = auto_split(commits)
+    train = [c for c in commits if c.t < split]
+    assign = as_built_map(f for c in train for f in c.files)
+    weather = fit(commits, split, assign=assign)
+    sizes = module_sizes(assign)
+    grav, coh = [], []
+    for future in weather.futures(samples, YEAR_DAYS, seed):
+        g = c = 0.0
+        for _, fp in future:
+            a, b = commit_parts(fp, assign, sizes)
+            g += a
+            c += b
+        grav.append(g)
+        coh.append(c)
+    la = map_length(assign)
+
+    def iv(xs: list[float]) -> tuple[float, float, float]:
+        arr = np.asarray(xs, dtype=np.float64)
+        return float(arr.mean()), float(np.percentile(arr, 2.5)), float(np.percentile(arr, 97.5))
+
+    return {
+        "repo": repo,
+        "note": f"as-built map ({len(sizes)} modules); {weather.kind} forecast of the year after the split",
+        "samples": samples,
+        "horizon_days": YEAR_DAYS,
+        "terms": [
+            term("map L(A)", la, la, la, "bits to name every file's module"),
+            term("gravity", *iv(grav), "which modules each forecast commit touches"),
+            term("cohesion", *iv(coh), "which files inside the touched modules"),
             term("storage (Strata)", None, None, None, PENDING),
             term("context (Event Horizon packs)", None, None, None, PENDING),
             term("transmutation (placement barriers)", None, None, None, PENDING),

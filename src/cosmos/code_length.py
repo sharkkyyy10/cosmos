@@ -58,6 +58,26 @@ def commit_length_counts(k: int, touched: Iterable[tuple[int, int]]) -> float:
     return bits
 
 
+def commit_parts_counts(k: int, touched: Iterable[tuple[int, int]]) -> tuple[float, float]:
+    """``L(F | A)`` split into gravity (which modules: ``gamma(|M|) + log2 C(k, |M|)``) and cohesion
+    (which files inside them: ``sum gamma(f_m) + log2 C(n_m, f_m)``)."""
+    pairs = list(touched)
+    s = len(pairs)
+    if s == 0:
+        raise ValueError("a commit touches at least one file")
+    gravity = gamma(s) + log2_comb(k, s)
+    cohesion = sum(gamma(f_m) + log2_comb(n_m, f_m) for n_m, f_m in pairs)
+    return gravity, cohesion
+
+
+def commit_parts(
+    files: Iterable[str], assign: Mapping[str, str], sizes: Mapping[str, int] | None = None
+) -> tuple[float, float]:
+    sizes = module_sizes(assign) if sizes is None else sizes
+    per: Counter[str] = Counter(assign[f] for f in files)
+    return commit_parts_counts(len(sizes), ((sizes[m], f) for m, f in per.items()))
+
+
 def commit_length(
     files: Iterable[str], assign: Mapping[str, str], sizes: Mapping[str, int] | None = None
 ) -> float:

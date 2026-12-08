@@ -5,8 +5,10 @@
     {
       "name": "synth-7",
       "files": [
+        "limit.json",
         "orrery.json",
-        "weather.json"
+        "weather.json",
+        "windtunnel.json"
       ]
     }
   ]

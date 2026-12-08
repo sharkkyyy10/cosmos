@@ -124,9 +124,13 @@ def pooled(futures: Sequence[Future]) -> list[tuple[tuple[str, ...], float]]:
 
 def cochange_matrix(futures: Sequence[Future], files: Sequence[str]) -> np.ndarray:
     """``W[u, v]`` = expected number of commits touching both ``u`` and ``v`` per forecast horizon."""
+    return cochange_from_pool(pooled(futures), files)
+
+
+def cochange_from_pool(pool: Sequence[tuple[tuple[str, ...], float]], files: Sequence[str]) -> np.ndarray:
     index = {f: i for i, f in enumerate(files)}
     w = np.zeros((len(files), len(files)))
-    for fp, weight in pooled(futures):
+    for fp, weight in pool:
         idx = [index[f] for f in fp if f in index]
         for a in range(len(idx)):
             for b in range(a + 1, len(idx)):

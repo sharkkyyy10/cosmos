@@ -4,7 +4,9 @@
   "repos": [
     {
       "repo": "synth:7",
-      "note": "as-built map (9 modules); observed history, 319 commits",
+      "note": "as-built map (9 modules); resample forecast of the year after the split",
+      "samples": 200,
+      "horizon_days": 365.0,
       "terms": [
         {
           "name": "map L(A)",
@@ -15,12 +17,20 @@
           "note": "bits to name every file's module"
         },
         {
-          "name": "gravity + cohesion L(history | A)",
-          "mean": 5764.966,
-          "ci_low": 5764.966,
-          "ci_high": 5764.966,
+          "name": "gravity",
+          "mean": 1009.429,
+          "ci_low": 841.786,
+          "ci_high": 1162.371,
           "unit": "bits",
-          "note": "observed commits, not a forecast"
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 1988.991,
+          "ci_low": 1666.625,
+          "ci_high": 2304.22,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
         },
         {
           "name": "storage (Strata)",

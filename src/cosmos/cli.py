@@ -225,6 +225,100 @@ def weather(
     typer.echo(f"wrote {target}: {w.kind}, beta={w.model.beta:.4f}, {len(commits)} commits")
 
 
+Repo = Annotated[str, typer.Argument(help="Repository path or synth:SEED[:SIZE]")]
+Split = Annotated[str, typer.Option(help="Split date (YYYY-MM-DD) or auto")]
+Seed = Annotated[int, typer.Option(help="Seed for sampled futures and searches")]
+Samples = Annotated[int, typer.Option(help="Sampled futures (one forecast year each)")]
+Name = Annotated[str | None, typer.Option(help="Atlas page name")]
+Out = Annotated[Path | None, typer.Option(help="Result file (default: the Atlas page)")]
+CertDir = Annotated[Path, typer.Option(help="Where to write the certificate")]
+
+
+def _emit(
+    kind: str,
+    claim: str,
+    repo: str,
+    args: str,
+    seed: int,
+    out: Path,
+    cert_dir: Path,
+    name: str,
+    result: dict[str, Any],
+    verdict: str,
+    commits: list[Any],
+) -> None:
+    from cosmos.cert import canon_value
+    from cosmos.engines import certify
+
+    write_json(out, canon_value(result))
+    path = certify(
+        kind, claim, repo, commits, seed, f"cosmos {kind} {repo} {args}", result, verdict, cert_dir, name
+    )
+    typer.echo(f"wrote {out} and {path} ({verdict})")
+
+
+@app.command("windtunnel")
+def windtunnel_cmd(
+    repo: Repo,
+    split: Split = "auto",
+    seed: Seed = 7,
+    samples: Samples = 200,
+    name: Name = None,
+    out: Out = None,
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Propose module boundaries from the forecast and certify them on the held-out year."""
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.windtunnel(repo, split, seed, samples)
+    claim = "Wind Tunnel boundaries cost fewer bits per held-out commit than the alternatives"
+    _emit(
+        "windtunnel",
+        claim,
+        repo,
+        f"--split {split} --seed {seed} --samples {samples}",
+        seed,
+        out or Path("results/atlas") / page / "windtunnel.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+    )
+
+
+@app.command("limit")
+def limit_cmd(
+    repo: Repo,
+    split: Split = "auto",
+    seed: Seed = 7,
+    samples: Samples = 200,
+    name: Name = None,
+    out: Out = None,
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Compute the spectral floor B_k and the architectural debt ratio D_k."""
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.limit(repo, split, seed, samples)
+    claim = "RatioCut of every map is at least the sum of the k smallest Laplacian eigenvalues"
+    _emit(
+        "limit",
+        claim,
+        repo,
+        f"--split {split} --seed {seed} --samples {samples}",
+        seed,
+        out or Path("results/atlas") / page / "limit.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+    )
+
+
 @app.command()
 def ledger(
     repos: Annotated[list[str], typer.Argument(help="Repository paths or synth:SEED")],
@@ -236,7 +330,7 @@ def ledger(
     from cosmos.schemas import errors
     from cosmos.synth import resolve_repo
 
-    entries = [lg.history_entry(r, mine(resolve_repo(r))[0]) for r in repos]
+    entries = [lg.forecast_entry(r, mine(resolve_repo(r))[0]) for r in repos]
     doc = {"ledger_version": 1, "generated_by": "cosmos ledger " + " ".join(repos), "repos": entries}
     errs = errors("ledger", doc)
     if errs:
