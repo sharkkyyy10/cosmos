@@ -59,3 +59,9 @@ Each entry names what differs from `docs/BUILD_PLAN.md`, why, and which check pr
     (support recall at 1,000 tokens). Wind Tunnel: training-year co-change clustering (held-out bits per
     commit). Liquid Topology: directory split (multi-unit deploys). Wins need non-overlapping 95% bootstrap
     intervals of the per-repository means; paired differences are reported alongside.
+14. **Three deploy-toolkit fixes (Appendix A), each proven by a failing deploy.** Cloudflare answers asset bucket
+    uploads with HTTP 202, which `deploy.sh` rejected; the SPA smoke check piped `curl` into `grep -q`, which
+    exits at the first match and makes `curl` fail under `pipefail`; and assets were served without passing
+    through the worker, so the frame-blocking headers of deviation 1 were missing on every asset.
+    `deploy.sh` now accepts 202, lets `grep` read the whole page, and checks the header; `cf-assets.mjs` sets
+    `run_worker_first: true`.

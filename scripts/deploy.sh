@@ -122,7 +122,7 @@ else
       form+=(-F "$hash=<$WORK/b64/$hash.b64;type=$mime")
     done
     log "uploading bucket $i/$BUCKETS ($(( ${#form[@]} / 2 )) files)"
-    cf "$WORK/upload.json" "200|201" -H "Authorization: Bearer $UPLOAD_JWT" -X POST "${form[@]}" \
+    cf "$WORK/upload.json" "200|201|202" -H "Authorization: Bearer $UPLOAD_JWT" -X POST "${form[@]}" \
       "$ACC/workers/assets/upload?base64=true"
     node "$HELPER" check "$WORK/upload.json" "asset upload"
     if jwt="$(node "$HELPER" get "$WORK/upload.json" result.jwt)"; then COMPLETION_JWT="$jwt"; fi
@@ -159,7 +159,13 @@ for _ in $(seq 1 15); do
 done
 [[ "$ok" == 1 ]] || die "home page did not come up at $URL"
 curl -fsS "$URL/healthz" | grep -qx "ok" || die "/healthz failed"
-curl -fsS -H "Sec-Fetch-Mode: navigate" -H "Accept: text/html" "$URL/__spa/route/check" | grep -q "<title>$DISPLAY_NAME" \
+hdr=0
+for _ in $(seq 1 15); do
+  if curl -fsSI "$URL/" | grep -i "^x-frame-options: DENY" >/dev/null; then hdr=1; break; fi
+  sleep 3
+done
+[[ "$hdr" == 1 ]] || die "home page is missing the frame-blocking header"
+curl -fsS -H "Sec-Fetch-Mode: navigate" -H "Accept: text/html" "$URL/__spa/route/check" | grep "<title>$DISPLAY_NAME" >/dev/null \
   || die "SPA route fallback failed"
 for p in $SMOKE_PATHS; do
   size="$(curl -fsS -o /dev/null -w '%{size_download}' "$URL$p")" || die "smoke path $p failed"
