@@ -32,6 +32,7 @@ test("dragging a file into another module changes the E readout", async ({ page 
   await ready(page);
   const energy = page.getByTestId("energy");
   const before = await energy.getAttribute("data-bits");
+  await page.locator("#orrery-svg").scrollIntoViewIfNeeded();
   const file = page.getByTestId("file-0");
   const box = await file.boundingBox();
   const target = await page.locator("[data-module] circle.body").last().boundingBox();

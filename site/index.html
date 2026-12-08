@@ -27,48 +27,160 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <nav class="top" aria-label="Sections">
+      <a href="#orrery">Orrery</a> <a href="#abstract">Abstract</a> <a href="#method">Method</a>
+      <a href="#atlas">Atlas</a> <a href="#results">Results</a> <a href="#constellation">Seismograph &amp; Visa</a>
+      <a href="#limits">Limits</a> <a href="#prior-art">Prior art</a> <a href="#reproduce">Reproduce</a>
+    </nav>
     <main id="main">
       <header class="hero">
         <p class="kicker">Meaning Budget Lab · Cosmos</p>
         <h1>Your codebase has a forecast, a limit and a proof. Cosmos computes all three.</h1>
         <p class="lede">
           Cosmos treats a repository's history of change as its law of motion, fits one forecaster to it, and prices
-          architecture in bits. Every claim ships with a certificate anyone can re-run.
+          architecture, storage, context and staleness in one currency, bits, while each engine is judged by its own
+          held-out metric. Every claim ships with a
+          certificate anyone can re-run, and every engine has a criterion under which it is declared a failure.
         </p>
       </header>
+
       <section id="orrery" class="figure" aria-labelledby="orrery-title">
         <h2 id="orrery-title">The Orrery</h2>
         <p class="caption">
-          Modules are bodies, files are satellites. Drag a file to another module and watch the energy
-          <span class="mono">E</span> (bits) change.
+          Modules are bodies, files are satellites, forecast co-change is gravity. Drag a file to another module and
+          watch the energy <span class="mono">E</span>, the debt ratio <span class="mono">D_k</span> and the Holes
+          update. The arithmetic runs in WebAssembly, compiled from the same Rust kernels that are tested against the
+          Python reference.
         </p>
         <div class="orrery-wrap">
           <svg id="orrery-svg" role="application" aria-label="Orrery: drag files between modules"></svg>
           <dl class="readout" aria-live="polite">
             <dt>E</dt>
-            <dd><output id="energy" data-testid="energy">…</output> bits</dd>
+            <dd><output id="energy" data-testid="energy">…</output> bits per forecast year</dd>
+            <dt>D_k</dt>
+            <dd><output id="debt" data-testid="debt">…</output></dd>
             <dt>Moved</dt>
             <dd><output id="moved" data-testid="moved">0</output> files</dd>
+            <dt>Holes</dt>
+            <dd><output id="holes" data-testid="holes">…</output></dd>
           </dl>
+          <p class="controls">
+            <button type="button" id="reset" data-testid="reset">Reset to the directories</button>
+            <button type="button" id="proposal" data-testid="proposal">Apply the Wind Tunnel proposal</button>
+          </p>
         </div>
         <p class="note" id="orrery-note"></p>
         <p class="kbd-help">Keyboard: focus a file with Tab, then press <kbd>]</kbd> or <kbd>[</kbd> to move it.</p>
       </section>
-      <section aria-labelledby="results-title">
-        <h2 id="results-title">Results so far</h2>
-        <div id="results" data-testid="results"></div>
+
+      <section id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>
+          Prediction and lossless compression are the same thing, so a model that forecasts how a repository will
+          change also prices it. Cosmos fits a Hawkes-process forecaster to a repository's history and uses it, in
+          bits, to propose module boundaries, bound how well any boundaries could do, find missing abstractions as
+          persistent rings of co-change, tell an agent which memories went stale, compress the history losslessly,
+          pack context under a token budget and decide what may be deployed apart. The engines are tested on
+          planted-truth synthetic universes and on the held-out year of twelve public repositories (Redshift on
+          eleven), the .NET engines on a sample application; negative results are reported as such.
+        </p>
       </section>
-      <section aria-labelledby="limits-title">
+
+      <section id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <figure class="diagram">
+          <svg viewBox="0 0 680 250" role="img" aria-label="Weather feeds eight engines whose terms add up in the Bits Ledger; each writes a certificate.">
+            <rect x="20" y="100" width="130" height="50" rx="6" class="box-main"></rect>
+            <text x="85" y="122" text-anchor="middle" class="box-t">Weather</text>
+            <text x="85" y="140" text-anchor="middle" class="box-s">one forecast</text>
+            <g class="engines">
+              <rect x="220" y="10" width="200" height="26" rx="4"></rect><text x="320" y="28" text-anchor="middle">Wind Tunnel · Limit · Hubble</text>
+              <rect x="220" y="46" width="200" height="26" rx="4"></rect><text x="320" y="64" text-anchor="middle">Holes</text>
+              <rect x="220" y="82" width="200" height="26" rx="4"></rect><text x="320" y="100" text-anchor="middle">Redshift (memory)</text>
+              <rect x="220" y="118" width="200" height="26" rx="4"></rect><text x="320" y="136" text-anchor="middle">Strata (storage)</text>
+              <rect x="220" y="154" width="200" height="26" rx="4"></rect><text x="320" y="172" text-anchor="middle">Event Horizon (context)</text>
+              <rect x="220" y="190" width="200" height="26" rx="4"></rect><text x="320" y="208" text-anchor="middle">Liquid Topology · Visa</text>
+            </g>
+            <path d="M150 125 C185 125 185 23 220 23 M150 125 C185 125 185 59 220 59 M150 125 C185 125 185 95 220 95 M150 125 L220 131 M150 125 C185 125 185 167 220 167 M150 125 C185 125 185 203 220 203" class="flow"></path>
+            <rect x="490" y="100" width="170" height="50" rx="6" class="box-main"></rect>
+            <text x="575" y="122" text-anchor="middle" class="box-t">Bits Ledger</text>
+            <text x="575" y="140" text-anchor="middle" class="box-s">E, term by term</text>
+            <path d="M420 23 C455 23 455 125 490 125 M420 95 L490 125 M420 131 L490 125 M420 167 L490 125 M420 203 C455 203 455 125 490 125" class="flow"></path>
+            <text x="575" y="190" text-anchor="middle" class="box-s">every claim: a replayable certificate</text>
+          </svg>
+          <figcaption>
+            Weather fits a multivariate Hawkes process over modules to the training years and samples 200 forecast
+            years. The engines read those futures and price change in bits under one code (an Elias-gamma two-part MDL
+            code that never under-counts). Certificates record the command and seed; <code>cosmos cert verify</code>
+            re-runs them and requires byte-identical results.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="atlas" aria-labelledby="atlas-title">
+        <h2 id="atlas-title">The Atlas</h2>
+        <p>
+          <label for="atlas-repo">Repository</label>
+          <select id="atlas-repo" data-testid="atlas-repo"></select>
+        </p>
+        <div id="atlas-root" data-testid="atlas-root"></div>
+      </section>
+
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <div id="results-root" data-testid="results"></div>
+      </section>
+
+      <section id="constellation" aria-labelledby="constellation-title">
+        <h2 id="constellation-title">Seismograph &amp; Visa</h2>
+        <p>
+          Constellation is a four-component .NET sample (Catalog, Pricing, Cart, Checkout) with three planted hidden
+          assumptions and one planted resilience bug. Seismograph perturbs what crosses each boundary (array order,
+          unknown properties, property order, number spelling, null against absent, timestamp jitter) and pins every
+          assumption it finds as a contract test. Visa runs each edge remotely under six faults; Orbital refuses to
+          start a remote edge without a granted Visa for the assemblies it has loaded.
+        </p>
+        <div id="constellation-root" data-testid="constellation"></div>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-title">
         <h2 id="limits-title">Limits, stated plainly</h2>
         <ul>
-          <li>Cosmos does not beat the Shannon limit. No lossless codec shrinks every input.</li>
-          <li>Cosmos does not provide infinite context. Token cost scales with information; the rest stays behind exact handles.</li>
-          <li>The Chandrasekhar Limit is a lower bound from a relaxation, not the optimum.</li>
-          <li>Every engine has a kill criterion. Failures are published as negative results.</li>
+          <li>Cosmos does not beat the Shannon limit. No lossless codec shrinks every input, and an average code length cannot go below the source's entropy. Strata models code history better, and counts its own model's bytes.</li>
+          <li>Cosmos does not provide infinite context. Event Horizon makes token cost follow information; everything else stays behind exact, lossless handles.</li>
+          <li>The Chandrasekhar Limit is a lower bound from a relaxation, not the optimum: the best real architecture lies between the floor and the current one, and the floor can be very loose.</li>
+          <li>Support recall counts a file when one verbatim, cited line of it is in the pack. Counting whole files only, Event Horizon is below BM25 on the corpus at every budget (0.096 against 0.139 at 1,000 tokens).</li>
+          <li>Redshift saves tokens when the memory is consulted more often than the code changes; consulted every tenth commit it costs 4% more than re-reading on the synthetic universe.</li>
+          <li>The public repositories have no runtime, so Liquid Topology's replay there uses change independence alone; Visas are exercised on the Constellation sample.</li>
+          <li>Several test years are small (a few dozen commits), and two repositories are tested on an earlier year because they were quiet in 2025.</li>
+          <li>Every engine has a kill criterion, and the Results section lists every verdict, including the negative ones.</li>
         </ul>
       </section>
+
+      <section id="prior-art" aria-labelledby="prior-title">
+        <h2 id="prior-title">Prior art and what is different</h2>
+        <div id="prior-root"></div>
+      </section>
+
+      <section id="reproduce" aria-labelledby="reproduce-title">
+        <h2 id="reproduce-title">Reproduce</h2>
+        <pre><code>git clone https://github.com/sharkkyyy10/cosmos &amp;&amp; cd cosmos
+bash scripts/setup.sh            # Python, .NET, Rust and Node toolchains
+bash scripts/check.sh            # the full quality gate, about five minutes
+.venv/bin/cosmos bench --quick   # the synthetic MBB bench, seconds
+.venv/bin/cosmos bench --full    # the twelve-repository protocol, about two hours
+.venv/bin/cosmos cert verify results/certificates --quick
+.venv/bin/cosmos cert verify results/certificates   # replays every certificate</code></pre>
+      </section>
+
+      <section id="cite" aria-labelledby="cite-title">
+        <h2 id="cite-title">Cite</h2>
+        <pre><code>sharkkyyy10. Cosmos: a physics of software. 2026. https://github.com/sharkkyyy10/cosmos (CITATION.cff)</code></pre>
+      </section>
     </main>
-    <footer><p>Part of the Meaning Budget programme.</p></footer>
+    <footer>
+      <p>Part of the Meaning Budget programme. MIT licensed. Every number on this page is read from a committed result file.</p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
