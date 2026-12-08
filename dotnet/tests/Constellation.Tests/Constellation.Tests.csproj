@@ -13,6 +13,7 @@
     <ProjectReference Include="..\..\src\Cosmos.Seismograph\Cosmos.Seismograph.csproj" />
     <ProjectReference Include="..\..\src\Cosmos.Visa\Cosmos.Visa.csproj" />
     <ProjectReference Include="..\..\samples\Constellation\Constellation.csproj" />
+    <ProjectReference Include="..\..\src\Cosmos.Tool\Cosmos.Tool.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

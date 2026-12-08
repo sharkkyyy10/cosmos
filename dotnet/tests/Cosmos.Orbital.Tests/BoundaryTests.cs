@@ -24,7 +24,8 @@ public sealed class BoundaryTests
             await cart.Add(s, CancellationToken.None);
         }
 
-        Assert.Equal(["Chair", "Lamp"], await cart.Names(CancellationToken.None));
+        Assert.Equal("Chair", await cart.Newest(CancellationToken.None));
+        Assert.Equal("2 items, total 76.10 EUR", await cart.Summary(CancellationToken.None));
     }
 
     [Fact]
@@ -39,7 +40,7 @@ public sealed class BoundaryTests
         });
         var cart = host.Get<ICart>();
         await cart.Add("sku-2", CancellationToken.None);
-        Assert.Equal(["Desk"], await cart.Names(CancellationToken.None));
+        Assert.Equal("Desk", await cart.Newest(CancellationToken.None));
         var edge = Assert.Single(host.Runtime.Telemetry.Snapshot());
         Assert.Equal(("cart", "catalog", 1L), (edge.Caller, edge.Callee, edge.Calls));
         Assert.True(edge.Bytes > 0);
@@ -66,5 +67,31 @@ public sealed class BoundaryTests
             [new PlacementEdge("cart", "catalog", BoundaryMode.Local)]);
         var errors = PlacementRules.Validate(placement, new Dictionary<string, Type> { ["cart"] = typeof(Cart), ["catalog"] = typeof(Catalog) }, false);
         Assert.Contains(errors, e => e.Contains("must be Remote", StringComparison.Ordinal));
+    }
+}
+
+public sealed class PlacementLoadingTests
+{
+    [Fact]
+    public void Placement_json_written_by_the_python_reference_loads()
+    {
+        const string json = """
+            {"placement_version": 1, "units": [{"name": "unit-0", "components": ["cart", "catalog"]}],
+             "edges": [{"caller": "cart", "callee": "catalog", "mode": "Local", "visa": null}],
+             "evidence": {"theta_mi_bits": 0.05}, "generated_by": "cosmos place --synthetic --seed 7"}
+            """;
+        var p = Placement.Parse(json);
+        Assert.Equal(BoundaryMode.Local, Assert.Single(p.Edges).Mode);
+        Assert.Equal(["cart", "catalog"], Assert.Single(p.Units).Components);
+        Assert.Empty(PlacementRules.Validate(p, new Dictionary<string, Type> { ["cart"] = typeof(Constellation.Cart), ["catalog"] = typeof(Constellation.Catalog) }, false));
+    }
+
+    [Fact]
+    public void Unknown_and_unplaced_components_are_violations()
+    {
+        var p = new Placement(1, [new PlacementUnit("u", ["cart", "ghost"])], []);
+        var errors = PlacementRules.Validate(p, new Dictionary<string, Type> { ["cart"] = typeof(Constellation.Cart), ["catalog"] = typeof(Constellation.Catalog) }, false);
+        Assert.Contains(errors, e => e.Contains("unknown component 'ghost'", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.Contains("'catalog' is not placed", StringComparison.Ordinal));
     }
 }

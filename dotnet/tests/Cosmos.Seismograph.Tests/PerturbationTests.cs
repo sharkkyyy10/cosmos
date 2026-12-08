@@ -58,3 +58,31 @@ public sealed class PerturbationTests
         Assert.False(Perturbations.Declared(Perturbation.TimestampJitter, typeof(Basket)));
     }
 }
+
+public sealed class MorePerturbationTests
+{
+    public sealed record Stamp(string Id, [property: Tolerance(250)] DateTimeOffset At, DateTimeOffset Exact);
+
+    [Fact]
+    public void Shuffle_changes_property_order_only()
+    {
+        var node = JsonNode.Parse("""{"id":"a","at":"2026-01-01T00:00:00+00:00","exact":"2026-01-01T00:00:00+00:00"}""")!;
+        var (shuffled, changed) = Perturbations.Apply(Perturbation.ShuffleProperties, node, typeof(Stamp), null, new Random(3));
+        Assert.True(changed);
+        Assert.NotEqual(node.ToJsonString(), shuffled!.ToJsonString());
+        Assert.Equal(PinnedAssumption.Project(Perturbation.ReorderArrays, node), PinnedAssumption.Project(Perturbation.ReorderArrays, shuffled));
+    }
+
+    [Fact]
+    public void Timestamp_jitter_moves_only_declared_timestamps_within_tolerance()
+    {
+        Assert.True(Perturbations.Declared(Perturbation.TimestampJitter, typeof(Stamp)));
+        var node = JsonNode.Parse("""{"id":"a","at":"2026-01-01T00:00:00+00:00","exact":"2026-01-01T00:00:00+00:00"}""")!;
+        var (j, changed) = Perturbations.Apply(Perturbation.TimestampJitter, node, typeof(Stamp), null, new Random(5));
+        Assert.True(changed);
+        var at = j!["at"]!.GetValue<DateTimeOffset>();
+        var delta = Math.Abs((at - new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero)).TotalMilliseconds);
+        Assert.InRange(delta, 1, 250);
+        Assert.Equal("2026-01-01T00:00:00+00:00", j["exact"]!.GetValue<string>());
+    }
+}
