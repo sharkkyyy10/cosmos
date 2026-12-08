@@ -83,3 +83,56 @@ def limit(repo: str, split: str, seed: int, samples: int) -> tuple[dict[str, Any
     result["split_unix"] = sp
     verdict = "pass" if all(m["holds"] for m in result["maps"].values()) else "fail"
     return result, verdict, commits
+
+
+def _levels(truth: Truth, files: list[str]) -> tuple[list[str], list[str]]:
+    groups = {m: str(g) for g, members in enumerate(truth.groups) for m in members}
+    lvl1 = [truth.modules.get(f, "?") for f in files]
+    return lvl1, [groups.get(m, "?") for m in lvl1]
+
+
+def hubble(repo: str, split: str, seed: int, samples: int) -> tuple[dict[str, Any], str, list[Commit]]:
+    from cosmos import hubble as hb
+    from cosmos import windtunnel as wt
+    from cosmos.weather.forecast import cochange_from_pool
+
+    path, commits = load(repo)
+    sp = split_at(split, commits)
+    _, maps, pool = wt.run(commits, sp, seed, samples)
+    files = sorted(maps["as-built"])
+    result, parts = hb.run(cochange_from_pool(pool, files), files, maps["as-built"], seed)
+    result["split_unix"] = sp
+    verdict = "pass"
+    truth = truth_of(path)
+    if truth is not None:
+        lvl1, lvl2 = _levels(truth, result["files_list"])
+        matches = []
+        for p in result["plateaus"]:
+            lab = [str(x) for x in parts[result["taus"].index(p["from_tau"])]]
+            matches.append(
+                {
+                    "vs_modules": wt.adjusted_rand_index(lab, lvl1),
+                    "vs_groups": wt.adjusted_rand_index(lab, lvl2),
+                }
+            )
+        result["planted_levels"] = matches
+        ok = len(matches) == 2 and matches[0]["vs_modules"] >= 0.8 and matches[1]["vs_groups"] >= 0.8
+        verdict = "pass" if ok else "fail"
+    return result, verdict, commits
+
+
+def holes(repo: str, split: str, seed: int) -> tuple[dict[str, Any], str, list[Commit]]:
+    from cosmos.holes.report import find
+
+    path, commits = load(repo)
+    sp = split_at(split, commits) if split != "none" else commits[-1].t + 1
+    result, _, _ = find([c for c in commits if c.t < sp])
+    result["split_unix"] = sp
+    verdict = "pass"
+    truth = truth_of(path)
+    if truth is not None:
+        ring = set(truth.ring)
+        found = [set(h["files"]) == ring for h in result["holes"]]
+        result["planted_ring_reported"] = any(found)
+        verdict = "pass" if found and found[0] and all(found) else "fail"
+    return result, verdict, commits

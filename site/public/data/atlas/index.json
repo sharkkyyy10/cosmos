@@ -5,6 +5,8 @@
     {
       "name": "synth-7",
       "files": [
+        "holes.json",
+        "hubble.json",
         "limit.json",
         "orrery.json",
         "weather.json",

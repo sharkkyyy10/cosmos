@@ -319,6 +319,67 @@ def limit_cmd(
     )
 
 
+@app.command("hubble")
+def hubble_cmd(
+    repo: Repo,
+    split: Split = "auto",
+    seed: Seed = 7,
+    samples: Samples = 200,
+    name: Name = None,
+    out: Out = None,
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Find the scales at which the code has real structure (the Hubble diagram)."""
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.hubble(repo, split, seed, samples)
+    claim = "Diffusion-scale partitions show plateaus at the natural scales of the codebase"
+    _emit(
+        "hubble",
+        claim,
+        repo,
+        f"--split {split} --seed {seed} --samples {samples}",
+        seed,
+        out or Path("results/atlas") / page / "hubble.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+    )
+
+
+@app.command("holes")
+def holes_cmd(
+    repo: Repo,
+    split: Split = "none",
+    seed: Seed = 7,
+    name: Name = None,
+    out: Out = None,
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Find missing abstractions: persistent rings in the co-change complex, with a filler for each."""
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.holes(repo, split, seed)
+    claim = "Every reported hole is an H1 class of the co-change complex with persistence of at least 0.25"
+    _emit(
+        "holes",
+        claim,
+        repo,
+        f"--split {split} --seed {seed}",
+        seed,
+        out or Path("results/atlas") / page / "holes.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+    )
+
+
 @app.command()
 def ledger(
     repos: Annotated[list[str], typer.Argument(help="Repository paths or synth:SEED")],

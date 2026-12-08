@@ -11,3 +11,16 @@ Each entry names what differs from `docs/BUILD_PLAN.md`, why, and which check pr
    smallest sample that keeps the gate meaningful has one edge (`cart -> catalog`).
 3. **Credentials.** There is no `../.env`; Cloudflare credentials are read from a sibling project's `.env`
    and the GitHub token from `gh auth token`, as the task allows.
+4. **Hubble plateaus need a minimum length (6 of 32 scales).** The plan defines a plateau as a run of
+   consecutive partitions with VI < 0.05 but gives no minimum length. On the synthetic universes the true
+   levels last 9-17 scales, while transitional partitions between them (modules of a group merging one
+   pair at a time) last up to 5. Six scales (about a fifth of the log-tau range) gives exactly two plateaus
+   on all eight seeds checked. Louvain robustness across seeds did not separate them, so it is not used.
+5. **Holes normalise each simplex by its weakest face, with +2 smoothing.** "Time-decayed co-change frequency
+   normalised to [0, 1]" was first implemented as division by the strongest edge: one always-together pair
+   (the planted hidden coupling) squashed every other strength and no hole was found. Dividing an edge by its
+   least active file and a triangle by its weakest edge (a conditional frequency) makes the planted ring the
+   most persistent H1 class on all 11 synthetic repositories checked, with no in-module cycle above 0.25.
+   The smoothing constant (2 decayed commits) was chosen on synthetic seeds 1-10; the corpus validation in
+   P8 is the independent test. The ring reaches the 0.25 threshold on 9 of the 10 full-size seeds and on
+   none of the small quick repository (0.248), where it is still the most persistent class.
