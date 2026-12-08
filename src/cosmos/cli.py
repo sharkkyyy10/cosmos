@@ -16,6 +16,8 @@ schema_app = typer.Typer(no_args_is_help=True, help="Validate files against the 
 cert_app = typer.Typer(no_args_is_help=True, help="Certificates: replay every claim bit for bit.")
 app.add_typer(schema_app, name="schema")
 app.add_typer(cert_app, name="cert")
+strata_app = typer.Typer(no_args_is_help=True, help="Strata: lossless, verified history compression.")
+app.add_typer(strata_app, name="strata")
 redshift_app = typer.Typer(no_args_is_help=True, help="Redshift: memory with measured staleness.")
 app.add_typer(redshift_app, name="redshift")
 
@@ -423,6 +425,72 @@ def redshift_serve(
     from cosmos.redshift.serve import Server
 
     Server(repo, store or repo / ".cosmos" / "redshift.json").serve()
+
+
+Allow = Annotated[
+    bool, typer.Option("--allow-generators", help="Run generators declared in cosmos.strata.toml")
+]
+
+
+@strata_app.command("pack")
+def strata_pack(
+    repo: Annotated[Path, typer.Argument(help="Repository")],
+    out: Annotated[Path, typer.Argument(help="Archive to write")],
+    allow_generators: Allow = False,
+) -> None:
+    """Pack a repository's history into one Strata archive and verify it by round trip."""
+    from cosmos.strata import codec
+
+    stats = codec.pack(repo, out, allow_generators)
+    checked = codec.verify(repo, out, allow_generators)
+    typer.echo(
+        f"wrote {out}: {stats.total} bytes, {stats.commits} commits, {checked} blobs verified by SHA-1"
+    )
+
+
+@strata_app.command("unpack")
+def strata_unpack(
+    archive: Annotated[Path, typer.Argument(help="Strata archive")],
+    out: Annotated[Path, typer.Argument(help="Directory for blobs/ and manifest.jsonl")],
+    allow_generators: Allow = False,
+) -> None:
+    """Unpack every blob version (content-addressed) and a per-commit manifest."""
+    from cosmos.strata import codec
+
+    info = codec.unpack(archive, out, allow_generators)
+    typer.echo(f"unpacked {info['commits']} commits into {out}")
+
+
+@strata_app.command("bench")
+def strata_bench(
+    repo: Repo,
+    seed: Seed = 7,
+    allow_generators: Allow = False,
+    name: Name = None,
+    out: Out = None,
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Strata against git gc --aggressive and zstd -19 --long, with a round-trip check."""
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.strata(repo, seed, allow_generators)
+    claim = "Strata reproduces every blob by SHA-1 and is no larger than git gc --aggressive, model included"
+    flag = " --allow-generators" if allow_generators else ""
+    _emit(
+        "strata",
+        claim,
+        repo,
+        f"--seed {seed}{flag}",
+        seed,
+        out or Path("results/atlas") / page / "strata.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+        verb="strata bench",
+    )
 
 
 @app.command()

@@ -74,5 +74,5 @@ def test_every_committed_certificate_command_is_a_real_cli_command():
     for p in sorted((Path(__file__).parents[1] / "results" / "certificates").glob("*.json")):
         argv = json.loads(p.read_text())["command"].split()[1:]
         words = [a for a in argv if not a.startswith("--")][:2]
-        res = CliRunner().invoke(app, [*words[: 2 if words[0] == "redshift" else 1], "--help"])
+        res = CliRunner().invoke(app, [*words[: 2 if words[0] in ("redshift", "strata") else 1], "--help"])
         assert res.exit_code == 0, (p.name, res.output)

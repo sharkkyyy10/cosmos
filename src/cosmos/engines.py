@@ -150,3 +150,35 @@ def redshift(repo: str, seed: int) -> tuple[dict[str, Any], str, list[Commit]]:
     result = rb.run(path, commits, bits, seed, start)
     ok = result["accuracy_vs_always"] >= 0.99 and result["token_share_vs_always"] <= 0.5
     return result, "pass" if ok else "negative", commits
+
+
+def strata(repo: str, seed: int, allow_generators: bool) -> tuple[dict[str, Any], str, list[Commit]]:
+    import tempfile
+
+    from cosmos.strata import baselines, codec
+
+    path, commits = load(repo)
+    with tempfile.TemporaryDirectory(prefix="strata-") as tmp:
+        archive = Path(tmp) / "history.strata"
+        stats = codec.pack(path, archive, allow_generators)
+        checked = codec.verify(path, archive, allow_generators)
+    gc = baselines.git_gc_aggressive(path)
+    tz = baselines.zstd_tar(path)
+    n = max(stats.commits, 1)
+    result = {
+        "commits": stats.commits,
+        "blob_versions": stats.blobs,
+        "blobs_verified_by_sha1": checked,
+        "derived_stored_as_generators": stats.derived,
+        "sections_bytes": stats.sections,
+        "methods": [
+            {"method": "strata", "bytes": stats.total, "bits_per_commit": stats.total * 8 / n},
+            {"method": "baseline:git-gc-aggressive", "bytes": gc, "bits_per_commit": gc * 8 / n},
+            {"method": "baseline:zstd-19-long-tar", "bytes": tz, "bits_per_commit": tz * 8 / n},
+        ],
+        "notes": "strata counts header, Hawkes parameters, coded stream, messages and contents; "
+        "the tar baseline holds blob contents only (no paths, times or messages); "
+        "git's pack also holds commit and tree objects",
+    }
+    ok = checked == stats.blobs and stats.total <= gc
+    return result, "pass" if ok else "negative", commits
