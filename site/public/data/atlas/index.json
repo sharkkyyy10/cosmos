@@ -6,6 +6,7 @@
       "name": "synth-7",
       "files": [
         "holes.json",
+        "horizon.json",
         "hubble.json",
         "limit.json",
         "orrery.json",

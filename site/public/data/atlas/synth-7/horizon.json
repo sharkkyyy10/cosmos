@@ -1,0 +1,158 @@
+{
+  "tasks": 80,
+  "split_index": 239,
+  "budgets": [
+    1000,
+    2000,
+    4000,
+    8000,
+    16000
+  ],
+  "runs": [
+    {
+      "method": "ours",
+      "points": [
+        {
+          "budget": 1000,
+          "quality": 0.808542,
+          "ci_low": 0.758734,
+          "ci_high": 0.858339,
+          "n": 80
+        },
+        {
+          "budget": 2000,
+          "quality": 0.902292,
+          "ci_low": 0.858536,
+          "ci_high": 0.941667,
+          "n": 80
+        },
+        {
+          "budget": 4000,
+          "quality": 0.946042,
+          "ci_low": 0.91375,
+          "ci_high": 0.978125,
+          "n": 80
+        },
+        {
+          "budget": 8000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        },
+        {
+          "budget": 16000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        }
+      ]
+    },
+    {
+      "method": "baseline:bm25",
+      "points": [
+        {
+          "budget": 1000,
+          "quality": 0.598542,
+          "ci_low": 0.547078,
+          "ci_high": 0.646875,
+          "n": 80
+        },
+        {
+          "budget": 2000,
+          "quality": 0.75875,
+          "ci_low": 0.703536,
+          "ci_high": 0.81188,
+          "n": 80
+        },
+        {
+          "budget": 4000,
+          "quality": 0.860417,
+          "ci_low": 0.809979,
+          "ci_high": 0.905031,
+          "n": 80
+        },
+        {
+          "budget": 8000,
+          "quality": 0.944583,
+          "ci_low": 0.907083,
+          "ci_high": 0.977083,
+          "n": 80
+        },
+        {
+          "budget": 16000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        }
+      ]
+    },
+    {
+      "method": "baseline:recency",
+      "points": [
+        {
+          "budget": 1000,
+          "quality": 0.182917,
+          "ci_low": 0.1235,
+          "ci_high": 0.249812,
+          "n": 80
+        },
+        {
+          "budget": 2000,
+          "quality": 0.326667,
+          "ci_low": 0.252891,
+          "ci_high": 0.401255,
+          "n": 80
+        },
+        {
+          "budget": 4000,
+          "quality": 0.531667,
+          "ci_low": 0.449547,
+          "ci_high": 0.61688,
+          "n": 80
+        },
+        {
+          "budget": 8000,
+          "quality": 0.890208,
+          "ci_low": 0.840828,
+          "ci_high": 0.934172,
+          "n": 80
+        },
+        {
+          "budget": 16000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        }
+      ]
+    }
+  ],
+  "full_file_recall": {
+    "ours": {
+      "1000": 0.58375,
+      "2000": 0.802708,
+      "4000": 0.911667,
+      "8000": 0.959583,
+      "16000": 1.0
+    },
+    "baseline:bm25": {
+      "1000": 0.598542,
+      "2000": 0.75875,
+      "4000": 0.860417,
+      "8000": 0.944583,
+      "16000": 1.0
+    },
+    "baseline:recency": {
+      "1000": 0.182917,
+      "2000": 0.326667,
+      "4000": 0.531667,
+      "8000": 0.890208,
+      "16000": 1.0
+    }
+  },
+  "budget_overruns": 0,
+  "metric": "support recall: a touched file counts if its full text or at least one verbatim cited line (path:line) is in the pack; full_file_recall counts only whole files"
+}

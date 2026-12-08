@@ -493,6 +493,35 @@ def strata_bench(
     )
 
 
+@app.command("horizon")
+def horizon_cmd(
+    repo: Repo,
+    seed: Seed = 7,
+    name: Name = None,
+    out: Out = None,
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Event Horizon context packs against BM25 and recency on held-out commits."""
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.horizon(repo, seed)
+    claim = "Event Horizon is at least BM25 at every budget and strictly better at the two smallest"
+    _emit(
+        "horizon",
+        claim,
+        repo,
+        f"--seed {seed}",
+        seed,
+        out or Path("results/atlas") / page / "horizon.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+    )
+
+
 @app.command()
 def ledger(
     repos: Annotated[list[str], typer.Argument(help="Repository paths or synth:SEED")],

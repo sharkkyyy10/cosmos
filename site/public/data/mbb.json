@@ -7,6 +7,46 @@
   "budget_unit": "tokens",
   "runs": [
     {
+      "method": "ours",
+      "points": [
+        {
+          "budget": 1000,
+          "quality": 0.808542,
+          "ci_low": 0.758734,
+          "ci_high": 0.858339,
+          "n": 80
+        },
+        {
+          "budget": 2000,
+          "quality": 0.902292,
+          "ci_low": 0.858536,
+          "ci_high": 0.941667,
+          "n": 80
+        },
+        {
+          "budget": 4000,
+          "quality": 0.946042,
+          "ci_low": 0.91375,
+          "ci_high": 0.978125,
+          "n": 80
+        },
+        {
+          "budget": 8000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        },
+        {
+          "budget": 16000,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 80
+        }
+      ]
+    },
+    {
       "method": "baseline:bm25",
       "points": [
         {

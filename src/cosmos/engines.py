@@ -182,3 +182,57 @@ def strata(repo: str, seed: int, allow_generators: bool) -> tuple[dict[str, Any]
     }
     ok = checked == stats.blobs and stats.total <= gc
     return result, "pass" if ok else "negative", commits
+
+
+def horizon(repo: str, seed: int, limit: int | None = None) -> tuple[dict[str, Any], str, list[Commit]]:
+    """Event Horizon on held-out commits: support recall (the MBB metric) and strict full-file recall."""
+    import numpy as np
+
+    from cosmos.bench.mbb import BUDGETS, run_points
+    from cosmos.bench.quick import SPLIT_FRACTION, ours_for
+    from cosmos.gitio import BlobReader
+    from cosmos.horizon import baseline_bm25, baseline_recency, build_tasks, support_recall
+
+    path, commits = load(repo)
+    split = int(len(commits) * SPLIT_FRACTION)
+    tasks = build_tasks(path, commits, split, limit)
+    methods = {
+        "ours": ours_for(commits, split, seed),
+        "baseline:bm25": baseline_bm25,
+        "baseline:recency": baseline_recency,
+    }
+    runs, strict, over = [], {}, 0
+    with BlobReader(path) as blobs:
+        for name, fn in methods.items():
+            support: dict[int, list[float]] = {}
+            full: dict[int, float] = {}
+            for b in BUDGETS:
+                packs = [(t, fn(t, b, blobs)) for t in tasks]
+                over += sum(p.used > b for _, p in packs)
+                support[b] = [support_recall(t, p) for t, p in packs]
+                files = [
+                    sum(1 for x in t.targets if any(i.kind == "file" and i.path == x for i in p.items))
+                    / len(t.targets)
+                    for t, p in packs
+                ]
+                full[b] = float(np.mean(files)) if files else 0.0
+            runs.append(run_points(name, support, seed))
+            strict[name] = {str(b): v for b, v in full.items()}
+    q: dict[str, dict[int, dict[str, Any]]] = {}
+    for r in runs:
+        points: list[dict[str, Any]] = r["points"]  # type: ignore[assignment]
+        q[str(r["method"])] = {int(p["budget"]): p for p in points}
+    ours, bm = q["ours"], q["baseline:bm25"]
+    ok = all(ours[b]["quality"] >= bm[b]["quality"] for b in BUDGETS)
+    ok = ok and all(ours[b]["ci_low"] > bm[b]["ci_high"] for b in BUDGETS[:2]) and over == 0
+    result = {
+        "tasks": len(tasks),
+        "split_index": split,
+        "budgets": list(BUDGETS),
+        "runs": runs,
+        "full_file_recall": strict,
+        "budget_overruns": over,
+        "metric": "support recall: a touched file counts if its full text or at least one verbatim cited "
+        "line (path:line) is in the pack; full_file_recall counts only whole files",
+    }
+    return result, "pass" if ok else "negative", commits

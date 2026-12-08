@@ -30,3 +30,10 @@ Each entry names what differs from `docs/BUILD_PLAN.md`, why, and which check pr
    every 10th commit. At every 10th commit Redshift costs about as much as always re-reading (1.03x) and
    the age-TTL baseline is cheaper; this is stated on the site. Re-observation pays for a `git diff
    --numstat` and then for the diff or the file, whichever the numstat says is cheaper.
+7. **Event Horizon reports a strict metric next to support recall, and its summary share was chosen off the
+   benchmark.** Support recall counts a file when a single verbatim cited line of it is in the pack, so
+   module summaries raise it cheaply. `horizon.json` therefore also reports full-file recall. The share of
+   the budget summaries may take (0.4) was chosen on synthetic seeds 3 and 11 by a declared rule (the
+   largest share whose full-file recall stays within 5 points of BM25 at the two smallest budgets) and then
+   applied unchanged to the benchmark repository (seed 7). There, full-file recall is 1.5 points below BM25
+   at 1,000 tokens and above it from 2,000 tokens.

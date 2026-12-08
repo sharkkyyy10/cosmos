@@ -833,6 +833,172 @@
       "command": "cosmos holes synth:7:full --split none --seed 7"
     },
     {
+      "file": "horizon-synth-7.json",
+      "kind": "horizon",
+      "claim": "Event Horizon is at least BM25 at every budget and strictly better at the two smallest",
+      "verdict": "pass",
+      "repo": "synth:7",
+      "result": {
+        "budget_overruns": 0,
+        "budgets": [
+          1000,
+          2000,
+          4000,
+          8000,
+          16000
+        ],
+        "full_file_recall": {
+          "baseline:bm25": {
+            "1000": 0.598542,
+            "16000": 1.0,
+            "2000": 0.75875,
+            "4000": 0.860417,
+            "8000": 0.944583
+          },
+          "baseline:recency": {
+            "1000": 0.182917,
+            "16000": 1.0,
+            "2000": 0.326667,
+            "4000": 0.531667,
+            "8000": 0.890208
+          },
+          "ours": {
+            "1000": 0.58375,
+            "16000": 1.0,
+            "2000": 0.802708,
+            "4000": 0.911667,
+            "8000": 0.959583
+          }
+        },
+        "metric": "support recall: a touched file counts if its full text or at least one verbatim cited line (path:line) is in the pack; full_file_recall counts only whole files",
+        "runs": [
+          {
+            "method": "ours",
+            "points": [
+              {
+                "budget": 1000,
+                "ci_high": 0.858339,
+                "ci_low": 0.758734,
+                "n": 80,
+                "quality": 0.808542
+              },
+              {
+                "budget": 2000,
+                "ci_high": 0.941667,
+                "ci_low": 0.858536,
+                "n": 80,
+                "quality": 0.902292
+              },
+              {
+                "budget": 4000,
+                "ci_high": 0.978125,
+                "ci_low": 0.91375,
+                "n": 80,
+                "quality": 0.946042
+              },
+              {
+                "budget": 8000,
+                "ci_high": 1.0,
+                "ci_low": 1.0,
+                "n": 80,
+                "quality": 1.0
+              },
+              {
+                "budget": 16000,
+                "ci_high": 1.0,
+                "ci_low": 1.0,
+                "n": 80,
+                "quality": 1.0
+              }
+            ]
+          },
+          {
+            "method": "baseline:bm25",
+            "points": [
+              {
+                "budget": 1000,
+                "ci_high": 0.646875,
+                "ci_low": 0.547078,
+                "n": 80,
+                "quality": 0.598542
+              },
+              {
+                "budget": 2000,
+                "ci_high": 0.81188,
+                "ci_low": 0.703536,
+                "n": 80,
+                "quality": 0.75875
+              },
+              {
+                "budget": 4000,
+                "ci_high": 0.905031,
+                "ci_low": 0.809979,
+                "n": 80,
+                "quality": 0.860417
+              },
+              {
+                "budget": 8000,
+                "ci_high": 0.977083,
+                "ci_low": 0.907083,
+                "n": 80,
+                "quality": 0.944583
+              },
+              {
+                "budget": 16000,
+                "ci_high": 1.0,
+                "ci_low": 1.0,
+                "n": 80,
+                "quality": 1.0
+              }
+            ]
+          },
+          {
+            "method": "baseline:recency",
+            "points": [
+              {
+                "budget": 1000,
+                "ci_high": 0.249812,
+                "ci_low": 0.1235,
+                "n": 80,
+                "quality": 0.182917
+              },
+              {
+                "budget": 2000,
+                "ci_high": 0.401255,
+                "ci_low": 0.252891,
+                "n": 80,
+                "quality": 0.326667
+              },
+              {
+                "budget": 4000,
+                "ci_high": 0.61688,
+                "ci_low": 0.449547,
+                "n": 80,
+                "quality": 0.531667
+              },
+              {
+                "budget": 8000,
+                "ci_high": 0.934172,
+                "ci_low": 0.840828,
+                "n": 80,
+                "quality": 0.890208
+              },
+              {
+                "budget": 16000,
+                "ci_high": 1.0,
+                "ci_low": 1.0,
+                "n": 80,
+                "quality": 1.0
+              }
+            ]
+          }
+        ],
+        "split_index": 239,
+        "tasks": 80
+      },
+      "command": "cosmos horizon synth:7 --seed 7"
+    },
+    {
       "file": "hubble-synth-7.json",
       "kind": "hubble",
       "claim": "Diffusion-scale partitions show plateaus at the natural scales of the codebase",
