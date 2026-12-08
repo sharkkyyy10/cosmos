@@ -99,3 +99,46 @@ def test_redshift_matches_always_reread_accuracy_at_under_half_the_tokens():
     assert res["token_share_vs_always"] <= 0.5
     never = next(m for m in res["methods"] if m["method"] == "baseline:never-reread")
     assert never["accuracy"] < 0.9, "the benchmark must be able to tell stale from fresh"
+
+
+def test_replay_follows_the_first_parent_chain_on_branchy_histories(tmp_path):
+    import os
+
+    repo = tmp_path / "r"
+    env = dict(
+        os.environ,
+        GIT_AUTHOR_NAME="t",
+        GIT_AUTHOR_EMAIL="t@e.invalid",
+        GIT_COMMITTER_NAME="t",
+        GIT_COMMITTER_EMAIL="t@e.invalid",
+    )
+    clock = [1_700_000_000]
+
+    def run(*args: str) -> None:
+        clock[0] += 3600
+        e = dict(env, GIT_AUTHOR_DATE=f"{clock[0]} +0000", GIT_COMMITTER_DATE=f"{clock[0]} +0000")
+        subprocess.run(
+            ["git", "-C", str(repo), "-c", "core.hooksPath=/dev/null", *args],
+            check=True,
+            env=e,
+            capture_output=True,
+        )
+
+    def write(name: str, body: str) -> None:
+        (repo / name).write_text(body)
+        run("add", name)
+
+    subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
+    write("a.py", "def f(x):\n    return x\n")
+    run("commit", "-q", "-m", "one")
+    run("checkout", "-q", "-b", "side")
+    write("a.py", "def f(x, y):\n    return x\n")
+    run("commit", "-q", "-m", "side change")
+    run("checkout", "-q", "main")
+    write("b.py", "def g():\n    return 1\n")
+    run("commit", "-q", "-m", "main change")
+    run("merge", "-q", "--no-ff", "side", "-m", "merge side")
+    steps = rb.first_parent_steps(repo)
+    assert [s.paths for s in steps] == [("a.py",), ("b.py",), ("a.py",)]
+    commits, _ = mine(repo)
+    assert len(commits) == 3, "mining lists non-merge commits only"

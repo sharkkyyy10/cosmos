@@ -1,0 +1,15 @@
+{
+  "split_unix": 1735689600,
+  "test_commits": 40,
+  "modules": 6,
+  "chosen": "hawkes",
+  "beta_per_day": 0.0333333,
+  "heldout_loglik_per_event": {
+    "hawkes": -3.93692,
+    "poisson": -4.43839
+  },
+  "brier_weekly_module_pairs": {
+    "resample": 0.00862887,
+    "last_year_frequency": 0.00890039
+  }
+}

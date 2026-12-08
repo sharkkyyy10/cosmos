@@ -1,0 +1,85 @@
+{
+  "claim": "Wind Tunnel costs fewer held-out bits per commit than co-change clustering",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "windtunnel",
+  "quick": false,
+  "result": {
+    "cochange_minus_windtunnel_bits": [
+      2.67731,
+      1.80552,
+      3.52921
+    ],
+    "per_repo": {
+      "axum": {
+        "as-built": 25.5743,
+        "co-change": 27.1353,
+        "windtunnel": 23.4146
+      },
+      "click": {
+        "as-built": 15.7072,
+        "co-change": 14.8255,
+        "windtunnel": 13.5744
+      },
+      "cobra": {
+        "as-built": 15.0991,
+        "co-change": 13.5938,
+        "windtunnel": 12.592
+      },
+      "express": {
+        "as-built": 18.1495,
+        "co-change": 18.9935,
+        "windtunnel": 16.7465
+      },
+      "flask": {
+        "as-built": 29.3345,
+        "co-change": 30.0367,
+        "windtunnel": 26.3982
+      },
+      "gin": {
+        "as-built": 18.2228,
+        "co-change": 16.4774,
+        "windtunnel": 14.2402
+      },
+      "jekyll": {
+        "as-built": 16.922,
+        "co-change": 19.062,
+        "windtunnel": 13.0382
+      },
+      "junit4": {
+        "as-built": 26.3852,
+        "co-change": 24.9618,
+        "windtunnel": 24.1274
+      },
+      "okhttp": {
+        "as-built": 27.0224,
+        "co-change": 29.4272,
+        "windtunnel": 24.849
+      },
+      "requests": {
+        "as-built": 15.4212,
+        "co-change": 15.5488,
+        "windtunnel": 14.3686
+      },
+      "ripgrep": {
+        "as-built": 21.4418,
+        "co-change": 19.4638,
+        "windtunnel": 16.8276
+      },
+      "sinatra": {
+        "as-built": 27.3585,
+        "co-change": 25.6662,
+        "windtunnel": 22.8876
+      }
+    },
+    "repos_won": 12
+  },
+  "seed": 7,
+  "sha256": "8736d080e8ce2f6915198c86a24912554267b4574b7a0bf29f4994d698299c72",
+  "verdict": "pass"
+}

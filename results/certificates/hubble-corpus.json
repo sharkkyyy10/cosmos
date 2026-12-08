@@ -1,0 +1,20 @@
+{
+  "claim": "Boundary persistence separates boundaries later merged or removed from survivors (AUC >= 0.6)",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "hubble",
+  "quick": false,
+  "result": {
+    "auc": 0.548457,
+    "boundaries": 768,
+    "positives": 340
+  },
+  "seed": 7,
+  "sha256": "a32843784c26633f2186baa5be28caa2442cfca9cec5fcf2d3e767fe25b4bf81",
+  "verdict": "negative"
+}

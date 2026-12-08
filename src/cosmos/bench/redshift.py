@@ -29,7 +29,7 @@ AGE_TTL = 20
 HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 DIFF_HEADER_BYTES = 120  # 'diff --git', 'index', '---', '+++' lines
 HUNK_BYTES = 30  # one '@@ -a,b +c,d @@' line per changed run
-DEFLINE = re.compile(r"^\s*(?:async\s+def|def|class|fn|func|function)\b")
+DEFLINE = re.compile(r"^\s*(?:async\s+def|def|class|fn|fun|func|function)\b")
 
 
 class Replay:
@@ -211,7 +211,7 @@ def run_once(
     files = sorted(
         p
         for p in replay.tree(start)
-        if extract(p, "") is not None and p.endswith((".py", ".rs", ".go", ".js", ".ts", ".rb"))
+        if extract(p, "") is not None and p.endswith((".py", ".rs", ".go", ".js", ".ts", ".rb", ".kt"))
     )
     hot = hot_files(commits[: start + 1])
     methods: list[Method] = [
@@ -227,7 +227,9 @@ def run_once(
             m.on_commit(idx, commits[idx], float(bits[idx]))
         if (idx - start) % every:
             continue
-        candidates = [p for p in replay.tree(idx) if p.endswith((".py", ".rs", ".go", ".js", ".ts", ".rb"))]
+        candidates = [
+            p for p in replay.tree(idx) if p.endswith((".py", ".rs", ".go", ".js", ".ts", ".rb", ".kt"))
+        ]
         asked = 0
         for _ in range(QUESTIONS * 5):
             if asked >= QUESTIONS or not candidates:
@@ -271,7 +273,7 @@ def run_once(
     }
 
 
-def run(
+def _run_rates(
     repo: Path, commits: Sequence[Commit], bits: Sequence[float], seed: int, start: int | None = None
 ) -> dict[str, Any]:
     """The claim at ``EVERY`` plus the accuracy/token trade-off at every rate in ``RATES``."""
@@ -287,3 +289,44 @@ def run(
         for r in RATES
     ]
     return main
+
+
+def first_parent_steps(repo: Path) -> list[Commit]:
+    """HEAD's first-parent chain, merges included, each with the paths changed against its first parent.
+
+    Replaying this chain sees every change to the tree. Replaying all non-merge commits in date order would
+    jump between branches without any commit "touching" the files that differ."""
+    from cosmos.mining import _unquote
+
+    raw = git(
+        repo,
+        "-c",
+        "core.quotePath=false",
+        "log",
+        "--first-parent",
+        "--reverse",
+        "--diff-merges=first-parent",
+        "--name-only",
+        "--format=%x01%H%x00%ct",
+        "HEAD",
+    ).decode("utf-8", errors="surrogateescape")
+    out = []
+    for block in raw.split("\x01")[1:]:
+        lines = block.split("\n")
+        sha, t = lines[0].split("\x00")
+        paths = tuple(sorted({_unquote(x) for x in lines[1:] if x.strip()}))
+        out.append(Commit(sha, int(t), paths, "", paths))
+    return out
+
+
+def run(
+    repo: Path, commits: Sequence[Commit], bits: Sequence[float], seed: int, start: int | None = None
+) -> dict[str, Any]:
+    """Replay over the first-parent chain covering ``commits``' time span (surprise bits from the mined
+    commits; merge commits get the mean surprise)."""
+    known = {c.sha: float(b) for c, b in zip(commits, bits, strict=True)}
+    mean_bits = float(np.mean(bits)) if len(bits) else 1.0
+    begin = commits[start if start is not None else max(1, len(commits) // 10)].t
+    steps = [c for c in first_parent_steps(repo) if c.t <= commits[-1].t and c.paths]
+    s0 = max(0, sum(1 for c in steps if c.t < begin) - 1)
+    return _run_rates(repo, steps, [known.get(c.sha, mean_bits) for c in steps], seed, s0)

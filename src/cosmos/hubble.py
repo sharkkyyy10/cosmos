@@ -22,7 +22,6 @@ from typing import Any
 
 import networkx as nx
 import numpy as np
-from scipy.sparse.linalg import expm_multiply
 
 SCALES = 32
 VI_PLATEAU = 0.05
@@ -63,9 +62,11 @@ def partitions(w: np.ndarray, seed: int) -> tuple[np.ndarray, list[list[int]]]:
     edges = list(zip(*np.nonzero(np.triu(w, 1)), strict=True))
     root = np.sqrt(d)
     out: list[list[int]] = []
-    eye = np.eye(w.shape[0])
+    # exp(-tau L) for every scale from one eigendecomposition of the symmetric normalised Laplacian:
+    # the same operator expm_multiply would apply, without its cost growing with tau * ||L||.
+    lam, vec = np.linalg.eigh(lap)
     for tau in taus:
-        heat = expm_multiply(-float(tau) * lap, eye)
+        heat = (vec * np.exp(-float(tau) * lam)) @ vec.T
         flow = root[:, None] * heat * root[None, :]
         g: nx.Graph[int] = nx.Graph()
         g.add_nodes_from(range(w.shape[0]))

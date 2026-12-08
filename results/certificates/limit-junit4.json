@@ -1,0 +1,36 @@
+{
+  "claim": "RatioCut of every map is at least the sum of the k smallest Laplacian eigenvalues",
+  "command": "cosmos limit corpus:junit4 --split 2021-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "b6a0693454ac..890f3c972647",
+    "data_sha256": "5ed5b9b327575502b666002c883a28591ac9b9c5393dc956f84e6c5c98b349d2",
+    "repo": "corpus:junit4"
+  },
+  "kind": "limit",
+  "quick": false,
+  "result": {
+    "files": 974,
+    "maps": {
+      "as-built": {
+        "bound": 0.3549,
+        "debt_ratio": 65.6156,
+        "holds": true,
+        "k": 11,
+        "ratio_cut": 23.287
+      },
+      "windtunnel": {
+        "bound": 0.636732,
+        "debt_ratio": 161.307,
+        "holds": true,
+        "k": 15,
+        "ratio_cut": 102.709
+      }
+    },
+    "restriction": "largest connected component (974 of 979 files; 5 components)",
+    "split_unix": 1609459200
+  },
+  "seed": 7,
+  "sha256": "86fa592a93c322aedfd76102480097fbd8757d75805ca132b766f96554ae1e1f",
+  "verdict": "pass"
+}

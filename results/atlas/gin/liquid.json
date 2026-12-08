@@ -1,0 +1,56 @@
+{
+  "split_unix": 1735689600,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 9,
+      "commits": 139,
+      "multi_unit_deploys": 0.0791367,
+      "blast_radius": 116.108
+    },
+    "baseline:directories": {
+      "units": 11,
+      "commits": 139,
+      "multi_unit_deploys": 0.107914,
+      "blast_radius": 66.0
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 139,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 220.0
+    }
+  },
+  "units": [
+    [
+      ".",
+      "binding",
+      "render"
+    ],
+    [
+      ".github"
+    ],
+    [
+      "Godeps"
+    ],
+    [
+      "docs"
+    ],
+    [
+      "examples"
+    ],
+    [
+      "ginS"
+    ],
+    [
+      "internal"
+    ],
+    [
+      "testdata"
+    ],
+    [
+      "tools"
+    ]
+  ],
+  "max_mi_bits": 0.0989023
+}

@@ -1,0 +1,79 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:ripgrep --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "9d1e619ff359..3e85c6c148fd",
+    "data_sha256": "f9aed0d0f30338ef865a9698bd639f3a57b47c84034c5554c5d9dd774ad0af17",
+    "repo": "corpus:ripgrep"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.313561,
+    "split_unix": 1735689600,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 116.571,
+        "commits": 154,
+        "multi_unit_deploys": 0.396104,
+        "units": 17
+      },
+      "baseline:monolith": {
+        "blast_radius": 296.0,
+        "commits": 154,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 225.994,
+        "commits": 154,
+        "multi_unit_deploys": 0.0519481,
+        "units": 10
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        "ci",
+        "crates",
+        "doc",
+        "pkg",
+        "src",
+        "tests"
+      ],
+      [
+        ".cargo"
+      ],
+      [
+        ".github"
+      ],
+      [
+        "benches"
+      ],
+      [
+        "benchsuite"
+      ],
+      [
+        "grep"
+      ],
+      [
+        "grep2"
+      ],
+      [
+        "ignore"
+      ],
+      [
+        "scripts"
+      ],
+      [
+        "termcolor",
+        "wincolor"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "b04262d2a7c38ed1a0b905a4db6574074dac4ea0f88a29393b4fc770b63be0af",
+  "verdict": "pass"
+}

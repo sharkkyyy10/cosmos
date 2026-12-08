@@ -1,0 +1,2492 @@
+{
+  "claim": "Every reported hole is an H1 class of the co-change complex with persistence of at least 0.25",
+  "command": "cosmos holes corpus:axum --split 2025-01-01 --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "07294378b39f..fc42041259aa",
+    "data_sha256": "76c554092b41f5414401f099f776f7b94927d36942bff28ad7b9f7cdd17a7168",
+    "repo": "corpus:axum"
+  },
+  "kind": "holes",
+  "quick": false,
+  "result": {
+    "barcode_h1": [
+      [
+        0.607597,
+        0.948307
+      ],
+      [
+        0.702034,
+        null
+      ],
+      [
+        0.610899,
+        0.904716
+      ],
+      [
+        0.616257,
+        0.904716
+      ],
+      [
+        0.632283,
+        0.904716
+      ],
+      [
+        0.70369,
+        0.96347
+      ],
+      [
+        0.726874,
+        0.986185
+      ],
+      [
+        0.654262,
+        0.900235
+      ],
+      [
+        0.659801,
+        0.904716
+      ],
+      [
+        0.661139,
+        0.904716
+      ],
+      [
+        0.672711,
+        0.912861
+      ],
+      [
+        0.760956,
+        null
+      ],
+      [
+        0.669168,
+        0.904716
+      ],
+      [
+        0.684712,
+        0.904716
+      ],
+      [
+        0.741594,
+        0.960862
+      ],
+      [
+        0.786003,
+        null
+      ],
+      [
+        0.512009,
+        0.713046
+      ],
+      [
+        0.549777,
+        0.748752
+      ],
+      [
+        0.760709,
+        0.959625
+      ],
+      [
+        0.53683,
+        0.729517
+      ],
+      [
+        0.810026,
+        null
+      ],
+      [
+        0.576429,
+        0.764546
+      ],
+      [
+        0.814863,
+        null
+      ],
+      [
+        0.814863,
+        null
+      ],
+      [
+        0.570604,
+        0.748752
+      ],
+      [
+        0.728558,
+        0.904716
+      ],
+      [
+        0.573291,
+        0.748752
+      ],
+      [
+        0.782535,
+        0.956394
+      ],
+      [
+        0.576213,
+        0.748752
+      ],
+      [
+        0.548351,
+        0.720862
+      ],
+      [
+        0.581082,
+        0.748752
+      ],
+      [
+        0.733735,
+        0.899237
+      ],
+      [
+        0.817461,
+        0.982758
+      ],
+      [
+        0.554795,
+        0.719819
+      ],
+      [
+        0.835197,
+        null
+      ],
+      [
+        0.785753,
+        0.950299
+      ],
+      [
+        0.549957,
+        0.71411
+      ],
+      [
+        0.742535,
+        0.904716
+      ],
+      [
+        0.587766,
+        0.748752
+      ],
+      [
+        0.823433,
+        0.982409
+      ],
+      [
+        0.578425,
+        0.737071
+      ],
+      [
+        0.572707,
+        0.729561
+      ],
+      [
+        0.748744,
+        0.904716
+      ],
+      [
+        0.74092,
+        0.895646
+      ],
+      [
+        0.595881,
+        0.748752
+      ],
+      [
+        0.595881,
+        0.748752
+      ],
+      [
+        0.595881,
+        0.748752
+      ],
+      [
+        0.631309,
+        0.783362
+      ],
+      [
+        0.596968,
+        0.748752
+      ],
+      [
+        0.597316,
+        0.748752
+      ],
+      [
+        0.59811,
+        0.748752
+      ],
+      [
+        0.59811,
+        0.748752
+      ],
+      [
+        0.59811,
+        0.748752
+      ],
+      [
+        0.59811,
+        0.748752
+      ],
+      [
+        0.567589,
+        0.71411
+      ],
+      [
+        0.594114,
+        0.737071
+      ],
+      [
+        0.540963,
+        0.683739
+      ],
+      [
+        0.816526,
+        0.958147
+      ],
+      [
+        0.815273,
+        0.956394
+      ],
+      [
+        0.60862,
+        0.748752
+      ],
+      [
+        0.60862,
+        0.748752
+      ],
+      [
+        0.597576,
+        0.737071
+      ],
+      [
+        0.558963,
+        0.697307
+      ],
+      [
+        0.558963,
+        0.697307
+      ],
+      [
+        0.559047,
+        0.697307
+      ],
+      [
+        0.861949,
+        null
+      ],
+      [
+        0.600784,
+        0.737071
+      ],
+      [
+        0.612465,
+        0.748752
+      ],
+      [
+        0.613117,
+        0.748752
+      ],
+      [
+        0.599623,
+        0.735186
+      ],
+      [
+        0.821313,
+        0.955716
+      ],
+      [
+        0.616282,
+        0.748752
+      ],
+      [
+        0.618652,
+        0.748752
+      ],
+      [
+        0.618652,
+        0.748752
+      ],
+      [
+        0.782282,
+        0.909827
+      ],
+      [
+        0.594283,
+        0.719819
+      ],
+      [
+        0.874825,
+        null
+      ],
+      [
+        0.821361,
+        0.944649
+      ],
+      [
+        0.821361,
+        0.944649
+      ],
+      [
+        0.818406,
+        0.941547
+      ],
+      [
+        0.826224,
+        0.949201
+      ],
+      [
+        0.62586,
+        0.748752
+      ],
+      [
+        0.816774,
+        0.939401
+      ],
+      [
+        0.784047,
+        0.904716
+      ],
+      [
+        0.550391,
+        0.671054
+      ],
+      [
+        0.616854,
+        0.737071
+      ],
+      [
+        0.773865,
+        0.894007
+      ],
+      [
+        0.821878,
+        0.941493
+      ],
+      [
+        0.600705,
+        0.719819
+      ],
+      [
+        0.5895,
+        0.70847
+      ],
+      [
+        0.630048,
+        0.748752
+      ],
+      [
+        0.630662,
+        0.748752
+      ],
+      [
+        0.630812,
+        0.748752
+      ],
+      [
+        0.827966,
+        0.945897
+      ],
+      [
+        0.787267,
+        0.904716
+      ],
+      [
+        0.631725,
+        0.748752
+      ],
+      [
+        0.632352,
+        0.748752
+      ],
+      [
+        0.788521,
+        0.904716
+      ],
+      [
+        0.788521,
+        0.904716
+      ],
+      [
+        0.788521,
+        0.904716
+      ],
+      [
+        0.788521,
+        0.904716
+      ],
+      [
+        0.63278,
+        0.748752
+      ],
+      [
+        0.632902,
+        0.748752
+      ],
+      [
+        0.598524,
+        0.71411
+      ],
+      [
+        0.607842,
+        0.723345
+      ],
+      [
+        0.621659,
+        0.737071
+      ],
+      [
+        0.622809,
+        0.737071
+      ],
+      [
+        0.823661,
+        0.937666
+      ],
+      [
+        0.631497,
+        0.745449
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.635746,
+        0.748752
+      ],
+      [
+        0.63577,
+        0.748752
+      ],
+      [
+        0.79174,
+        0.904716
+      ],
+      [
+        0.635911,
+        0.748752
+      ],
+      [
+        0.84032,
+        0.952495
+      ],
+      [
+        0.636785,
+        0.748752
+      ],
+      [
+        0.57272,
+        0.683739
+      ],
+      [
+        0.793746,
+        0.904716
+      ],
+      [
+        0.638274,
+        0.748752
+      ],
+      [
+        0.638274,
+        0.748752
+      ],
+      [
+        0.638274,
+        0.748752
+      ],
+      [
+        0.626692,
+        0.737071
+      ],
+      [
+        0.626692,
+        0.737071
+      ],
+      [
+        0.626692,
+        0.737071
+      ],
+      [
+        0.843872,
+        0.954052
+      ],
+      [
+        0.627194,
+        0.737071
+      ],
+      [
+        0.639047,
+        0.748752
+      ],
+      [
+        0.639047,
+        0.748752
+      ],
+      [
+        0.639047,
+        0.748752
+      ],
+      [
+        0.639047,
+        0.748752
+      ],
+      [
+        0.639427,
+        0.748752
+      ],
+      [
+        0.754178,
+        0.863466
+      ],
+      [
+        0.890938,
+        null
+      ],
+      [
+        0.760659,
+        0.869691
+      ],
+      [
+        0.574801,
+        0.683739
+      ],
+      [
+        0.574801,
+        0.683739
+      ],
+      [
+        0.852514,
+        0.960862
+      ],
+      [
+        0.628966,
+        0.737071
+      ],
+      [
+        0.628966,
+        0.737071
+      ],
+      [
+        0.628966,
+        0.737071
+      ],
+      [
+        0.628966,
+        0.737071
+      ],
+      [
+        0.628966,
+        0.737071
+      ],
+      [
+        0.629004,
+        0.737071
+      ],
+      [
+        0.796653,
+        0.904716
+      ],
+      [
+        0.641028,
+        0.748752
+      ],
+      [
+        0.641028,
+        0.748752
+      ],
+      [
+        0.641028,
+        0.748752
+      ],
+      [
+        0.641028,
+        0.748752
+      ],
+      [
+        0.629459,
+        0.737071
+      ],
+      [
+        0.629512,
+        0.737071
+      ],
+      [
+        0.761525,
+        0.869072
+      ],
+      [
+        0.797313,
+        0.904716
+      ],
+      [
+        0.8469,
+        0.954052
+      ],
+      [
+        0.641642,
+        0.748752
+      ],
+      [
+        0.849544,
+        0.956394
+      ],
+      [
+        0.84961,
+        0.955995
+      ],
+      [
+        0.798388,
+        0.904716
+      ],
+      [
+        0.577576,
+        0.683739
+      ],
+      [
+        0.631123,
+        0.737071
+      ],
+      [
+        0.631123,
+        0.737071
+      ],
+      [
+        0.631123,
+        0.737071
+      ],
+      [
+        0.61418,
+        0.720119
+      ],
+      [
+        0.799208,
+        0.904716
+      ],
+      [
+        0.60961,
+        0.714966
+      ],
+      [
+        0.853211,
+        0.958147
+      ],
+      [
+        0.853486,
+        0.958147
+      ],
+      [
+        0.800129,
+        0.904716
+      ],
+      [
+        0.644493,
+        0.748752
+      ],
+      [
+        0.693908,
+        0.797771
+      ],
+      [
+        0.633491,
+        0.737071
+      ],
+      [
+        0.616586,
+        0.720061
+      ],
+      [
+        0.852097,
+        0.955365
+      ],
+      [
+        0.634461,
+        0.737071
+      ],
+      [
+        0.85304,
+        0.955123
+      ],
+      [
+        0.61799,
+        0.720061
+      ],
+      [
+        0.802826,
+        0.904716
+      ],
+      [
+        0.856328,
+        0.958147
+      ],
+      [
+        0.854687,
+        0.956394
+      ],
+      [
+        0.737042,
+        0.838409
+      ],
+      [
+        0.647585,
+        0.748752
+      ],
+      [
+        0.899237,
+        null
+      ],
+      [
+        0.64807,
+        0.748752
+      ],
+      [
+        0.648959,
+        0.748752
+      ],
+      [
+        0.819413,
+        0.91912
+      ],
+      [
+        0.857043,
+        0.956394
+      ],
+      [
+        0.650624,
+        0.748752
+      ],
+      [
+        0.85829,
+        0.956394
+      ],
+      [
+        0.766941,
+        0.864923
+      ],
+      [
+        0.8069,
+        0.904716
+      ],
+      [
+        0.807101,
+        0.904716
+      ],
+      [
+        0.625788,
+        0.723345
+      ],
+      [
+        0.7486,
+        0.845675
+      ],
+      [
+        0.662475,
+        0.75949
+      ]
+    ],
+    "files": 607,
+    "h0_components": 4,
+    "h1_bars": 9763,
+    "holes": [
+      {
+        "birth": 0.607597,
+        "death": 0.948307,
+        "edges": [
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum-extra/CHANGELOG.md",
+            "commits": [
+              "1a78e093ed5336992003680348ec05dacb61b997",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4f6e86f026ec8d49d165f6f1d957664bba50bf28",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "8ff275499bd97df73aa5cbabfde0fb8a43570d2d",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "b1ef0be1a73f1f75ffc8c66455bbe61e09086592",
+              "b214e395813067e29563dfa0ee7cd087425e9fc8",
+              "b315b60bca6416d6bf13656e44ea0f49ac0bd6f7",
+              "b7d14d3602c401c7f0ece6b51e995d82ddccb1e1",
+              "bc3c35ea5aa4e7c3272c322ed118422832913615",
+              "d7860ea9e22b907bdde12f94c2ecfca0a58b73a3"
+            ]
+          },
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum-extra/Cargo.toml",
+            "commits": [
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "ab36eda6aaad629ca48e9ec64ca81f1dbcea24f7",
+              "b315b60bca6416d6bf13656e44ea0f49ac0bd6f7",
+              "b7d14d3602c401c7f0ece6b51e995d82ddccb1e1",
+              "bc3c35ea5aa4e7c3272c322ed118422832913615",
+              "d7860ea9e22b907bdde12f94c2ecfca0a58b73a3",
+              "e39d053d2f7ab22c8ef8ca49229eaa37b7b88aa4",
+              "e3aaeb3cb7be5ae694c1d9c7a414790de7a23d30",
+              "fe56a310efbb30b3b178059c48a31d1000ed5f62",
+              "fe89ab5592fe243a2a80d87b5c8d658ecf857f71"
+            ]
+          },
+          {
+            "a": "axum-extra/CHANGELOG.md",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "03e8bc77f10e9a38b516a75a696fb884ba3e2eeb",
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "178e1801e98bcf4a32d1fff225242fe6b51ba0b8",
+              "1a78e093ed5336992003680348ec05dacb61b997",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "3bb12abc8d1467febd1c88d994f31e6a1cb1b005",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4f6e86f026ec8d49d165f6f1d957664bba50bf28",
+              "50a4be999dfc501e5000a47b55e3a019190a4bf4",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "562fa206f09514e7503e898decf73024f5ce6fd4",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "72ccde59001fe79e7b4fa6167599de3842ed2da4",
+              "7cbb7cf1354fe3ea4c8c2774bf7616e382caf8d0",
+              "822db3b1af766b7372541e7a490ab21a8e748e10",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3"
+            ]
+          },
+          {
+            "a": "axum-extra/Cargo.toml",
+            "b": "axum-extra/src/response/erased_json.rs",
+            "commits": [
+              "031e0fd472a5163347baeb31252c267e06023192",
+              "4b4dac4d868bd7b21e8ac9b2d6d64d2072cf6ed4",
+              "5a5800c1ae4695eaeea52b188c0da9dce7b72ea2",
+              "7df611319e2f9a2fa691215553f35efa19b7a49a",
+              "b43b9ed69df8b404c70454ccecf1f893a157fa3d",
+              "b71d4fa557fe6dfd00ab0b2f6010de4c40fc99a0"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/form.rs",
+            "b": "axum-extra/src/extract/query.rs",
+            "commits": [
+              "0b06f0c54ef659ce1f23be137a5c719d1697495c",
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "2ec68d6c4dab10b83b9195c3acd4ccc7c26d0e8a",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "73041c8988f348e35d02175e04f7e100277832cc",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "7ea7e9f6185523196b60dc604d79d83052f5aea8",
+              "9cd5cc4fc1d86b01ce2e9ed733e3bf238955a204",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "c6fd8528446e8738d14a0e6e916acea51f951330",
+              "e0ef641e5fc12048b1632cf2feebddac19a2f8ad",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/form.rs",
+            "b": "axum/src/form.rs",
+            "commits": [
+              "178e1801e98bcf4a32d1fff225242fe6b51ba0b8",
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "73041c8988f348e35d02175e04f7e100277832cc",
+              "7ea7e9f6185523196b60dc604d79d83052f5aea8",
+              "9cd5cc4fc1d86b01ce2e9ed733e3bf238955a204",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "e0ef641e5fc12048b1632cf2feebddac19a2f8ad",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/optional_path.rs",
+            "b": "axum-extra/src/typed_header.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "7ea7e9f6185523196b60dc604d79d83052f5aea8",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/optional_path.rs",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "59a2960e42ed2568a16bb3798c9b74cfaa28c765",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/query.rs",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "3bb12abc8d1467febd1c88d994f31e6a1cb1b005",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "73041c8988f348e35d02175e04f7e100277832cc",
+              "9cd5cc4fc1d86b01ce2e9ed733e3bf238955a204",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "e0ef641e5fc12048b1632cf2feebddac19a2f8ad",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum-extra/src/protobuf.rs",
+            "b": "axum-extra/src/typed_header.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "7ea7e9f6185523196b60dc604d79d83052f5aea8",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "c6fd8528446e8738d14a0e6e916acea51f951330",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-extra/src/protobuf.rs",
+            "b": "axum/src/json.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "7ea7e9f6185523196b60dc604d79d83052f5aea8",
+              "90dbd52ee4d497a4e9871eeeeb156677f6a82c5f",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-extra/src/response/erased_json.rs",
+            "b": "axum/src/json.rs",
+            "commits": [
+              "2b6dba49cbca33d7a66b5092c3335cc492e8b352",
+              "4b4dac4d868bd7b21e8ac9b2d6d64d2072cf6ed4",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5a5800c1ae4695eaeea52b188c0da9dce7b72ea2",
+              "b71d4fa557fe6dfd00ab0b2f6010de4c40fc99a0",
+              "dfb06e721c509f5fdb785b125156bd7bb8983d68",
+              "f12ab072c52ad549d5f790162a13306664c9ce86"
+            ]
+          },
+          {
+            "a": "axum/CHANGELOG.md",
+            "b": "axum/src/form.rs",
+            "commits": [
+              "178e1801e98bcf4a32d1fff225242fe6b51ba0b8",
+              "184ea656c0c7e6324ae35e6445ea7b190e6f26d0",
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "2f64064650c02d447f5a05fcf9259a691d619236",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5a5800c1ae4695eaeea52b188c0da9dce7b72ea2",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "73041c8988f348e35d02175e04f7e100277832cc",
+              "9cd5cc4fc1d86b01ce2e9ed733e3bf238955a204",
+              "b80d1261377a59d7a498f1f3b8f8d160e1c61d9e",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "cd86f7ec7a8bb2089f8af07c64651572da6c8918",
+              "e0ef641e5fc12048b1632cf2feebddac19a2f8ad",
+              "e84d563b261f7e32c882db2383fc7b36c1b0cf9a"
+            ]
+          }
+        ],
+        "explanation": "These 12 files change in pairs around a loop (axum-core/CHANGELOG.md -> axum-extra/CHANGELOG.md -> axum/CHANGELOG.md -> axum-extra/src/extract/optional_path.rs -> axum-extra/src/typed_header.rs -> axum-extra/src/protobuf.rs -> axum/src/json.rs -> axum-extra/src/response/erased_json.rs -> axum-extra/Cargo.toml -> axum-extra/src/extract/form.rs -> axum-extra/src/extract/query.rs -> axum/src/form.rs -> axum-core/CHANGELOG.md), yet no three of them ever change in one commit. A concern is spread around the ring and no module owns it. Extract it into one shared abstraction (shared/CHANGELOG_Cargo_erased_json_etc.py) that every file on the ring depends on: the ring then changes through one place, and the loop is filled.",
+        "files": [
+          "axum-core/CHANGELOG.md",
+          "axum-extra/CHANGELOG.md",
+          "axum/CHANGELOG.md",
+          "axum-extra/src/extract/optional_path.rs",
+          "axum-extra/src/typed_header.rs",
+          "axum-extra/src/protobuf.rs",
+          "axum/src/json.rs",
+          "axum-extra/src/response/erased_json.rs",
+          "axum-extra/Cargo.toml",
+          "axum-extra/src/extract/form.rs",
+          "axum-extra/src/extract/query.rs",
+          "axum/src/form.rs"
+        ],
+        "filler": "shared/CHANGELOG_Cargo_erased_json_etc.py",
+        "persistence": 0.340709
+      },
+      {
+        "birth": 0.702034,
+        "death": null,
+        "edges": [
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum-extra/CHANGELOG.md",
+            "commits": [
+              "1a78e093ed5336992003680348ec05dacb61b997",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4f6e86f026ec8d49d165f6f1d957664bba50bf28",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "8ff275499bd97df73aa5cbabfde0fb8a43570d2d",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "b1ef0be1a73f1f75ffc8c66455bbe61e09086592",
+              "b214e395813067e29563dfa0ee7cd087425e9fc8",
+              "b315b60bca6416d6bf13656e44ea0f49ac0bd6f7",
+              "b7d14d3602c401c7f0ece6b51e995d82ddccb1e1",
+              "bc3c35ea5aa4e7c3272c322ed118422832913615",
+              "d7860ea9e22b907bdde12f94c2ecfca0a58b73a3"
+            ]
+          },
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "1191b58083b1a4684ed5367ca427292de5e102f6",
+              "1681ecf4387ae7d09766be473650da25e42024bb",
+              "184ea656c0c7e6324ae35e6445ea7b190e6f26d0",
+              "1a78e093ed5336992003680348ec05dacb61b997",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "25a46fbe79edc437595a1478faf27b90c6332d24",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4f6e86f026ec8d49d165f6f1d957664bba50bf28",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5ac0b2b3d7abe4946277ee17cfdb3c6594344d80",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "7e13d696395a4cf61bd1bb4fcf453630a564656b",
+              "8084b242d5b78e53267e63c693dadf71e313320c",
+              "88974f429965c67db356f11096be8a781a5532e1"
+            ]
+          },
+          {
+            "a": "axum-extra/CHANGELOG.md",
+            "b": "axum-extra/Cargo.toml",
+            "commits": [
+              "01a4c88d7a42a6ce410833e23a1a27d339a6d316",
+              "03e8bc77f10e9a38b516a75a696fb884ba3e2eeb",
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "178e1801e98bcf4a32d1fff225242fe6b51ba0b8",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "1d7878c3c8e961156a1ba151918ffc7f30a70531",
+              "2121979a487b1bdb3c40892212548c33dbf25ab6",
+              "2ec68d6c4dab10b83b9195c3acd4ccc7c26d0e8a",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "3747650ae98580d74d403a1af237b03624dd716f",
+              "37922ab84061b6bd91d2ac7dc8cb7b72e5d3ba08",
+              "3b3bbb24039bcef8cba16c288e4f57f546f0b7d9",
+              "405e3f8c44ce76c3922fa25db13491ea375c3e8e",
+              "43b2d52403eeae3373313c185add642a6eaeec64",
+              "4b4dac4d868bd7b21e8ac9b2d6d64d2072cf6ed4",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "56159b0d4e0db46b45d471bc291ab270c1e1dd77",
+              "562fa206f09514e7503e898decf73024f5ce6fd4",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6"
+            ]
+          },
+          {
+            "a": "axum-extra/Cargo.toml",
+            "b": "axum-macros/Cargo.toml",
+            "commits": [
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "141198ce1983ce5db900ddcb88280c558b8f1efa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "46e6d3493bf991a8279fb060e7bf22001cfdac66",
+              "47791cb593688883ab1ded104778242673233950",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "562fa206f09514e7503e898decf73024f5ce6fd4",
+              "56c709b33da44a0a2a3434f5cbf0965fb6d065f6",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "5d0a7b440c15c2eda5b1e90b512c29167c440c32",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "7a228a584b5e6a7a7fbd22b2ae095f212038b615",
+              "7cbb7cf1354fe3ea4c8c2774bf7616e382caf8d0",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "8e1eb8979f58552dc5fefe3b09aa7da21ed48b8b",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "99c0224a7c6cc95405476e872dd65e3ce8f01cae",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6"
+            ]
+          },
+          {
+            "a": "axum-macros/Cargo.toml",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "141198ce1983ce5db900ddcb88280c558b8f1efa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "1be25d9496c550837994b812afa9d847197cdbd5",
+              "2966407dc14e442de9fffa00d9ef3db52b7ba2ce",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "47791cb593688883ab1ded104778242673233950",
+              "4a5dc4391cc94640eca5eab61de7d5fb508b0145",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "562fa206f09514e7503e898decf73024f5ce6fd4",
+              "56c709b33da44a0a2a3434f5cbf0965fb6d065f6",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "6067223fcc40e33f64408e1e151d004e357bfb67",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "7cbb7cf1354fe3ea4c8c2774bf7616e382caf8d0",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "878ae73e6da1a50e9bab37ba13f6be0a8966d00a",
+              "8e1eb8979f58552dc5fefe3b09aa7da21ed48b8b",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab"
+            ]
+          },
+          {
+            "a": "axum-macros/rust-toolchain",
+            "b": "axum-macros/tests/debug_handler/fail/argument_not_extractor.stderr",
+            "commits": [
+              "2f6200dfbde7d3944c7785d873ecbe6b7c402483",
+              "3569950a2e5a8ccee481a1b7632638a976a0cd7d",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "8b1cad656fc847c4bc570e1cb53de42d333d07bf",
+              "d5de3bc7e3f7c3d956081dbff129e2fce390a8c2"
+            ]
+          },
+          {
+            "a": "axum-macros/rust-toolchain",
+            "b": "axum-macros/tests/debug_handler/fail/wrong_return_tuple.stderr",
+            "commits": [
+              "3569950a2e5a8ccee481a1b7632638a976a0cd7d",
+              "8b1cad656fc847c4bc570e1cb53de42d333d07bf"
+            ]
+          },
+          {
+            "a": "axum-macros/src/lib.rs",
+            "b": "axum-macros/src/typed_path.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "7a228a584b5e6a7a7fbd22b2ae095f212038b615",
+              "7ecf8bd6cfa81f10a262ffa22e83747fe6dc49bc",
+              "bb05dea6729827da7b8def39e2d6c465811214e1",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "d84136e1e4da054f74f207c7841ed624ce0d8462",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-macros/src/lib.rs",
+            "b": "axum-macros/tests/from_request/fail/parts_extracting_body.stderr",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "2f6200dfbde7d3944c7785d873ecbe6b7c402483",
+              "33b353def85b9dffec1b615af8323b8e1d9111ec",
+              "64960bb19cebf87b25f4faca6d5fda2fc6ef49a3",
+              "7705ef666131a11ae77ed8998ea9bb78bfb2f62b",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "d5de3bc7e3f7c3d956081dbff129e2fce390a8c2",
+              "f98bc1186aaab3e6faa1dd71b237767aa644630a"
+            ]
+          },
+          {
+            "a": "axum-macros/src/typed_path.rs",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "d84136e1e4da054f74f207c7841ed624ce0d8462"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/debug_handler/fail/argument_not_extractor.stderr",
+            "b": "axum-macros/tests/from_request/fail/parts_extracting_body.stderr",
+            "commits": [
+              "12e8c6219d76ad0ee19f02758f734bdd4fb87c0e",
+              "15781fe22b7b100075bf2be176976598a1402ed1",
+              "2f6200dfbde7d3944c7785d873ecbe6b7c402483",
+              "33b353def85b9dffec1b615af8323b8e1d9111ec",
+              "3569950a2e5a8ccee481a1b7632638a976a0cd7d",
+              "5b0729600148d4a7e09bfe60c40b8ad034432271",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "896ffc5fbaf708e0e989a450ffd32b974f41dd44",
+              "8b1cad656fc847c4bc570e1cb53de42d333d07bf",
+              "c100650464e96cc9b48a37290760f288d6311ed8",
+              "d5de3bc7e3f7c3d956081dbff129e2fce390a8c2",
+              "f98bc1186aaab3e6faa1dd71b237767aa644630a",
+              "ff9764574c2e03ef72c0649445046769aee7b60c"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/debug_handler/fail/output_tuple_too_many.rs",
+            "b": "axum-macros/tests/debug_handler/fail/wrong_return_tuple.stderr",
+            "commits": [
+              "9ddb25f0897f7334e4e85ca26a81db272df1f02f",
+              "d2cea5cdbd90d06e06bbda481869d4249ff06c80"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/debug_handler/fail/output_tuple_too_many.rs",
+            "b": "axum-macros/tests/from_request/fail/enum_from_request_ident_in_variant.rs",
+            "commits": [
+              "9ddb25f0897f7334e4e85ca26a81db272df1f02f"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/debug_handler/fail/too_many_extractors.rs",
+            "b": "axum-macros/tests/debug_handler/pass/impl_into_response.rs",
+            "commits": [
+              "9ddb25f0897f7334e4e85ca26a81db272df1f02f",
+              "f6fc5ed80c1aef13ea04dfb0440a11fffa85457c"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/debug_handler/fail/too_many_extractors.rs",
+            "b": "axum-macros/tests/from_request/fail/enum_from_request_ident_in_variant.rs",
+            "commits": [
+              "9ddb25f0897f7334e4e85ca26a81db272df1f02f"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/debug_handler/pass/impl_into_response.rs",
+            "b": "axum-macros/tests/from_request/pass/named.rs",
+            "commits": [
+              "9ddb25f0897f7334e4e85ca26a81db272df1f02f",
+              "f6fc5ed80c1aef13ea04dfb0440a11fffa85457c"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/from_request/pass/named.rs",
+            "b": "axum-macros/tests/from_request/pass/tuple_same_type_twice.rs",
+            "commits": [
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "9ddb25f0897f7334e4e85ca26a81db272df1f02f",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "e4c389c94d59479d7dce9af587efe647e32d5778",
+              "f6fc5ed80c1aef13ea04dfb0440a11fffa85457c"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/from_request/pass/tuple_same_type_twice.rs",
+            "b": "axum-macros/tests/typed_path/pass/result_handler.rs",
+            "commits": [
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "9ddb25f0897f7334e4e85ca26a81db272df1f02f",
+              "be624306f44df2b94d861f33e75804b5c217fb29"
+            ]
+          },
+          {
+            "a": "axum-macros/tests/typed_path/pass/result_handler.rs",
+            "b": "axum/src/docs/extract.md",
+            "commits": [
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum/CHANGELOG.md",
+            "b": "axum/src/docs/extract.md",
+            "commits": [
+              "0a0e438a8be03283525939d9bf7f9fc8ef07e884",
+              "184ea656c0c7e6324ae35e6445ea7b190e6f26d0",
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "2de202da40410ddd55c9b350c76d3e7391cf5fcb",
+              "3bb12abc8d1467febd1c88d994f31e6a1cb1b005",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "437fe5b931e5f1528c8456f972222100e661c798",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "6b106f4babfa0417952134040cc0618f2fd60c7c",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "ac50d7daafad8e0afd206d5aeaca5e33851dc57b",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "ea6dd51e980a23998aed97ec1732bfd926301e19",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          }
+        ],
+        "explanation": "These 20 files change in pairs around a loop (axum-core/CHANGELOG.md -> axum-extra/CHANGELOG.md -> axum-extra/Cargo.toml -> axum-macros/Cargo.toml -> axum/Cargo.toml -> axum-macros/src/typed_path.rs -> axum-macros/src/lib.rs -> axum-macros/tests/from_request/fail/parts_extracting_body.stderr -> axum-macros/tests/debug_handler/fail/argument_not_extractor.stderr -> axum-macros/rust-toolchain -> axum-macros/tests/debug_handler/fail/wrong_return_tuple.stderr -> axum-macros/tests/debug_handler/fail/output_tuple_too_many.rs -> axum-macros/tests/from_request/fail/enum_from_request_ident_in_variant.rs -> axum-macros/tests/debug_handler/fail/too_many_extractors.rs -> axum-macros/tests/debug_handler/pass/impl_into_response.rs -> axum-macros/tests/from_request/pass/named.rs -> axum-macros/tests/from_request/pass/tuple_same_type_twice.rs -> axum-macros/tests/typed_path/pass/result_handler.rs -> axum/src/docs/extract.md -> axum/CHANGELOG.md -> axum-core/CHANGELOG.md), yet no three of them ever change in one commit. A concern is spread around the ring and no module owns it. Extract it into one shared abstraction (shared/CHANGELOG_Cargo_argument_not_extractor_etc.py) that every file on the ring depends on: the ring then changes through one place, and the loop is filled.",
+        "files": [
+          "axum-core/CHANGELOG.md",
+          "axum-extra/CHANGELOG.md",
+          "axum-extra/Cargo.toml",
+          "axum-macros/Cargo.toml",
+          "axum/Cargo.toml",
+          "axum-macros/src/typed_path.rs",
+          "axum-macros/src/lib.rs",
+          "axum-macros/tests/from_request/fail/parts_extracting_body.stderr",
+          "axum-macros/tests/debug_handler/fail/argument_not_extractor.stderr",
+          "axum-macros/rust-toolchain",
+          "axum-macros/tests/debug_handler/fail/wrong_return_tuple.stderr",
+          "axum-macros/tests/debug_handler/fail/output_tuple_too_many.rs",
+          "axum-macros/tests/from_request/fail/enum_from_request_ident_in_variant.rs",
+          "axum-macros/tests/debug_handler/fail/too_many_extractors.rs",
+          "axum-macros/tests/debug_handler/pass/impl_into_response.rs",
+          "axum-macros/tests/from_request/pass/named.rs",
+          "axum-macros/tests/from_request/pass/tuple_same_type_twice.rs",
+          "axum-macros/tests/typed_path/pass/result_handler.rs",
+          "axum/src/docs/extract.md",
+          "axum/CHANGELOG.md"
+        ],
+        "filler": "shared/CHANGELOG_Cargo_argument_not_extractor_etc.py",
+        "persistence": 0.297966
+      },
+      {
+        "birth": 0.610899,
+        "death": 0.904716,
+        "edges": [
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum-core/Cargo.toml",
+            "commits": [
+              "0702c59c7dfa88828278abb846648f55fede2baa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "598e6935df0e27b9b268b7d06d039a847181546a",
+              "5bb924b3a202589dcdcffc0dd243685bf57725cd",
+              "5be73c106437789f95e8dc85c13abf8ea1e3d873",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "7deaff7e1ece0e5d0ba99043fe2bf4b807433ea1",
+              "8e1341d1f6a8410040d8a52f048e3cb0c0c47ef5",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "a9eb4ac527c828bab227e4ccc5f88c0fc85f3e5e"
+            ]
+          },
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "1191b58083b1a4684ed5367ca427292de5e102f6",
+              "1681ecf4387ae7d09766be473650da25e42024bb",
+              "184ea656c0c7e6324ae35e6445ea7b190e6f26d0",
+              "1a78e093ed5336992003680348ec05dacb61b997",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "25a46fbe79edc437595a1478faf27b90c6332d24",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4f6e86f026ec8d49d165f6f1d957664bba50bf28",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5ac0b2b3d7abe4946277ee17cfdb3c6594344d80",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "7e13d696395a4cf61bd1bb4fcf453630a564656b",
+              "8084b242d5b78e53267e63c693dadf71e313320c",
+              "88974f429965c67db356f11096be8a781a5532e1"
+            ]
+          },
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "axum-extra/Cargo.toml",
+            "commits": [
+              "141198ce1983ce5db900ddcb88280c558b8f1efa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "28d8d9b747efa9adc24aafb404b45790a1e85269",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "47791cb593688883ab1ded104778242673233950",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "56c709b33da44a0a2a3434f5cbf0965fb6d065f6",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "652e59b0c0d6b4b65d071f1b21c58eedfa89542c",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "8e1eb8979f58552dc5fefe3b09aa7da21ed48b8b",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "ab36eda6aaad629ca48e9ec64ca81f1dbcea24f7"
+            ]
+          },
+          {
+            "a": "axum-extra/Cargo.toml",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "141198ce1983ce5db900ddcb88280c558b8f1efa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "269565ff931b133d850e20491983baf6b2f8c115",
+              "26daec2b17b8100ed6dfed48e6c26f3003308fa4",
+              "28d8d9b747efa9adc24aafb404b45790a1e85269",
+              "2c9d2dea0e9b4dd12e4731535fd3250d0aef9df9",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "47791cb593688883ab1ded104778242673233950",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "562fa206f09514e7503e898decf73024f5ce6fd4",
+              "56c709b33da44a0a2a3434f5cbf0965fb6d065f6",
+              "5a5800c1ae4695eaeea52b188c0da9dce7b72ea2",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "652e59b0c0d6b4b65d071f1b21c58eedfa89542c",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "72ccde59001fe79e7b4fa6167599de3842ed2da4",
+              "79f6cde3b1a56f6d154785bba22e3725831a59ea"
+            ]
+          },
+          {
+            "a": "axum/CHANGELOG.md",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "04fee944adc7a11c9b5e474de662c9aaefea0742",
+              "061e66c236ed1278c0dc4e67edffa8b36a8bb646",
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "09bcd8862d4d008f482c6383d21e4507f85ed0b9",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "12e8c6219d76ad0ee19f02758f734bdd4fb87c0e",
+              "185804398f6d784eeb2eee5c9e522181b2298f84",
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "1e2567c39fb9964a19574eed3465ded05eba5265",
+              "211de92d24a0d6e1ffc0c76b75c26c53c7eb09d3",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "277be8f8136000f3b2624a910ded9e7cdaeab73d",
+              "2966407dc14e442de9fffa00d9ef3db52b7ba2ce",
+              "2ce382f0ab18bee084b2eda2248d163d79bd8fc7",
+              "2f585ac9b770360c32da28d02f4460d1706419ed",
+              "31638a2b2227b6c7f2d48c928948f07654b8a956",
+              "316e20fbd96d9255814445a3a02a53b5a71bb2c5",
+              "37478772bc16c210afdd04a6af4b990844cd1cba",
+              "3ba74aa2f5e73017086e8a56fa2a3c34607b70b1"
+            ]
+          },
+          {
+            "a": "axum/Cargo.toml",
+            "b": "examples/http-proxy/Cargo.toml",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "4fc0641874fa73d34b64b89e715937498eaec0ee",
+              "8def6782fbea89b236cc3356a24377d99333b960",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "968ee4463112f495cfe9a5b27590d525f1e9778e",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db",
+              "ef50e5c18012b1788d798eede7776157fe59ca1b"
+            ]
+          },
+          {
+            "a": "axum/Cargo.toml",
+            "b": "examples/testing-websockets/Cargo.toml",
+            "commits": [
+              "26daec2b17b8100ed6dfed48e6c26f3003308fa4",
+              "2f585ac9b770360c32da28d02f4460d1706419ed",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "6dfd0037bf332b19d9ee78fe73d20474181b16d8",
+              "96e071c8fba443ed3bebcee5320da32b46bf4a59",
+              "a6a849bb5b96a2f641fa077fe76f70ad4d20341c"
+            ]
+          },
+          {
+            "a": "examples/graceful-shutdown/Cargo.toml",
+            "b": "examples/key-value-store/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db"
+            ]
+          },
+          {
+            "a": "examples/graceful-shutdown/Cargo.toml",
+            "b": "examples/websockets/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db"
+            ]
+          },
+          {
+            "a": "examples/handle-head-request/Cargo.toml",
+            "b": "examples/http-proxy/Cargo.toml",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "8def6782fbea89b236cc3356a24377d99333b960"
+            ]
+          },
+          {
+            "a": "examples/handle-head-request/Cargo.toml",
+            "b": "examples/key-value-store/Cargo.toml",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "8def6782fbea89b236cc3356a24377d99333b960"
+            ]
+          },
+          {
+            "a": "examples/testing-websockets/Cargo.toml",
+            "b": "examples/websockets/Cargo.toml",
+            "commits": [
+              "26daec2b17b8100ed6dfed48e6c26f3003308fa4",
+              "2f585ac9b770360c32da28d02f4460d1706419ed",
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "6dfd0037bf332b19d9ee78fe73d20474181b16d8",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "96e071c8fba443ed3bebcee5320da32b46bf4a59",
+              "a6a849bb5b96a2f641fa077fe76f70ad4d20341c"
+            ]
+          }
+        ],
+        "explanation": "These 11 files change in pairs around a loop (axum-core/CHANGELOG.md -> axum-core/Cargo.toml -> axum-extra/Cargo.toml -> axum/Cargo.toml -> axum/CHANGELOG.md -> examples/graceful-shutdown/Cargo.toml -> examples/handle-head-request/Cargo.toml -> examples/http-proxy/Cargo.toml -> examples/key-value-store/Cargo.toml -> examples/testing-websockets/Cargo.toml -> examples/websockets/Cargo.toml -> axum-core/CHANGELOG.md), yet no three of them ever change in one commit. A concern is spread around the ring and no module owns it. Extract it into one shared abstraction (shared/CHANGELOG_Cargo.py) that every file on the ring depends on: the ring then changes through one place, and the loop is filled.",
+        "files": [
+          "axum-core/CHANGELOG.md",
+          "axum-core/Cargo.toml",
+          "axum-extra/Cargo.toml",
+          "axum/Cargo.toml",
+          "axum/CHANGELOG.md",
+          "examples/graceful-shutdown/Cargo.toml",
+          "examples/handle-head-request/Cargo.toml",
+          "examples/http-proxy/Cargo.toml",
+          "examples/key-value-store/Cargo.toml",
+          "examples/testing-websockets/Cargo.toml",
+          "examples/websockets/Cargo.toml"
+        ],
+        "filler": "shared/CHANGELOG_Cargo.py",
+        "persistence": 0.293817
+      },
+      {
+        "birth": 0.616257,
+        "death": 0.904716,
+        "edges": [
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "axum-extra/Cargo.toml",
+            "commits": [
+              "141198ce1983ce5db900ddcb88280c558b8f1efa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "28d8d9b747efa9adc24aafb404b45790a1e85269",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "47791cb593688883ab1ded104778242673233950",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "56c709b33da44a0a2a3434f5cbf0965fb6d065f6",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "652e59b0c0d6b4b65d071f1b21c58eedfa89542c",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "8e1eb8979f58552dc5fefe3b09aa7da21ed48b8b",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "ab36eda6aaad629ca48e9ec64ca81f1dbcea24f7"
+            ]
+          },
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "examples/validator/Cargo.toml",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "8e1eb8979f58552dc5fefe3b09aa7da21ed48b8b",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab"
+            ]
+          },
+          {
+            "a": "axum-extra/Cargo.toml",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "141198ce1983ce5db900ddcb88280c558b8f1efa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "269565ff931b133d850e20491983baf6b2f8c115",
+              "26daec2b17b8100ed6dfed48e6c26f3003308fa4",
+              "28d8d9b747efa9adc24aafb404b45790a1e85269",
+              "2c9d2dea0e9b4dd12e4731535fd3250d0aef9df9",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "47791cb593688883ab1ded104778242673233950",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "562fa206f09514e7503e898decf73024f5ce6fd4",
+              "56c709b33da44a0a2a3434f5cbf0965fb6d065f6",
+              "5a5800c1ae4695eaeea52b188c0da9dce7b72ea2",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "652e59b0c0d6b4b65d071f1b21c58eedfa89542c",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "72ccde59001fe79e7b4fa6167599de3842ed2da4",
+              "79f6cde3b1a56f6d154785bba22e3725831a59ea"
+            ]
+          },
+          {
+            "a": "axum/Cargo.toml",
+            "b": "examples/http-proxy/Cargo.toml",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "4fc0641874fa73d34b64b89e715937498eaec0ee",
+              "8def6782fbea89b236cc3356a24377d99333b960",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "968ee4463112f495cfe9a5b27590d525f1e9778e",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db",
+              "ef50e5c18012b1788d798eede7776157fe59ca1b"
+            ]
+          },
+          {
+            "a": "examples/compression/Cargo.toml",
+            "b": "examples/diesel-postgres/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28"
+            ]
+          },
+          {
+            "a": "examples/compression/Cargo.toml",
+            "b": "examples/testing/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "8def6782fbea89b236cc3356a24377d99333b960"
+            ]
+          },
+          {
+            "a": "examples/diesel-postgres/Cargo.toml",
+            "b": "examples/validator/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28"
+            ]
+          },
+          {
+            "a": "examples/handle-head-request/Cargo.toml",
+            "b": "examples/http-proxy/Cargo.toml",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "8def6782fbea89b236cc3356a24377d99333b960"
+            ]
+          },
+          {
+            "a": "examples/handle-head-request/Cargo.toml",
+            "b": "examples/key-value-store/Cargo.toml",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "8def6782fbea89b236cc3356a24377d99333b960"
+            ]
+          },
+          {
+            "a": "examples/key-value-store/Cargo.toml",
+            "b": "examples/testing/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "513c5a694d17b72b7de11ad842a659644150e83d",
+              "66c5142d0c3651b35dc741b4460a7ee1c3e7ae69",
+              "6c9651c14af9d0e3fafda5f5187a7747f748003e",
+              "79f6cde3b1a56f6d154785bba22e3725831a59ea",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "8def6782fbea89b236cc3356a24377d99333b960",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "968ee4463112f495cfe9a5b27590d525f1e9778e",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db",
+              "f726f16b6d795e123effbb80556c39a442ea5697"
+            ]
+          }
+        ],
+        "explanation": "These 10 files change in pairs around a loop (axum-core/Cargo.toml -> axum-extra/Cargo.toml -> axum/Cargo.toml -> examples/http-proxy/Cargo.toml -> examples/handle-head-request/Cargo.toml -> examples/key-value-store/Cargo.toml -> examples/testing/Cargo.toml -> examples/compression/Cargo.toml -> examples/diesel-postgres/Cargo.toml -> examples/validator/Cargo.toml -> axum-core/Cargo.toml), yet no three of them ever change in one commit. A concern is spread around the ring and no module owns it. Extract it into one shared abstraction (shared/Cargo.py) that every file on the ring depends on: the ring then changes through one place, and the loop is filled.",
+        "files": [
+          "axum-core/Cargo.toml",
+          "axum-extra/Cargo.toml",
+          "axum/Cargo.toml",
+          "examples/http-proxy/Cargo.toml",
+          "examples/handle-head-request/Cargo.toml",
+          "examples/key-value-store/Cargo.toml",
+          "examples/testing/Cargo.toml",
+          "examples/compression/Cargo.toml",
+          "examples/diesel-postgres/Cargo.toml",
+          "examples/validator/Cargo.toml"
+        ],
+        "filler": "shared/Cargo.py",
+        "persistence": 0.288459
+      },
+      {
+        "birth": 0.632283,
+        "death": 0.904716,
+        "edges": [
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum-core/Cargo.toml",
+            "commits": [
+              "0702c59c7dfa88828278abb846648f55fede2baa",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "598e6935df0e27b9b268b7d06d039a847181546a",
+              "5bb924b3a202589dcdcffc0dd243685bf57725cd",
+              "5be73c106437789f95e8dc85c13abf8ea1e3d873",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "7deaff7e1ece0e5d0ba99043fe2bf4b807433ea1",
+              "8e1341d1f6a8410040d8a52f048e3cb0c0c47ef5",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "a9eb4ac527c828bab227e4ccc5f88c0fc85f3e5e"
+            ]
+          },
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "1191b58083b1a4684ed5367ca427292de5e102f6",
+              "1681ecf4387ae7d09766be473650da25e42024bb",
+              "184ea656c0c7e6324ae35e6445ea7b190e6f26d0",
+              "1a78e093ed5336992003680348ec05dacb61b997",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "25a46fbe79edc437595a1478faf27b90c6332d24",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4f6e86f026ec8d49d165f6f1d957664bba50bf28",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5ac0b2b3d7abe4946277ee17cfdb3c6594344d80",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "7e13d696395a4cf61bd1bb4fcf453630a564656b",
+              "8084b242d5b78e53267e63c693dadf71e313320c",
+              "88974f429965c67db356f11096be8a781a5532e1"
+            ]
+          },
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "0702c59c7dfa88828278abb846648f55fede2baa",
+              "141198ce1983ce5db900ddcb88280c558b8f1efa",
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "28d8d9b747efa9adc24aafb404b45790a1e85269",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "47791cb593688883ab1ded104778242673233950",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "5201798d4e4d4759c208ef83e30ce85820c07baa",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "56c709b33da44a0a2a3434f5cbf0965fb6d065f6",
+              "5be73c106437789f95e8dc85c13abf8ea1e3d873",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "6067223fcc40e33f64408e1e151d004e357bfb67",
+              "652e59b0c0d6b4b65d071f1b21c58eedfa89542c",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6b106f4babfa0417952134040cc0618f2fd60c7c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "7deaff7e1ece0e5d0ba99043fe2bf4b807433ea1"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/cached.rs",
+            "b": "axum-extra/src/typed_header.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "2b6dba49cbca33d7a66b5092c3335cc492e8b352",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "c6fd8528446e8738d14a0e6e916acea51f951330",
+              "dfb06e721c509f5fdb785b125156bd7bb8983d68",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/cached.rs",
+            "b": "axum/src/extract/ws.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "2b6dba49cbca33d7a66b5092c3335cc492e8b352",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "b1ef0be1a73f1f75ffc8c66455bbe61e09086592",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "c6fd8528446e8738d14a0e6e916acea51f951330",
+              "dfb06e721c509f5fdb785b125156bd7bb8983d68",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/optional_path.rs",
+            "b": "axum-extra/src/typed_header.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "7ea7e9f6185523196b60dc604d79d83052f5aea8",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/optional_path.rs",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "59a2960e42ed2568a16bb3798c9b74cfaa28c765",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/optional_path.rs",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum-extra/src/extract/optional_path.rs",
+            "b": "axum/src/docs/extract.md",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "ec75ee38274ed5423ece5f3ae0b6e947a7e6ec43"
+            ]
+          },
+          {
+            "a": "axum-extra/src/handler/mod.rs",
+            "b": "axum/src/docs/extract.md",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "34d1fbc052f2a12d139836c54b78f120fe272847",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843"
+            ]
+          },
+          {
+            "a": "axum-extra/src/handler/mod.rs",
+            "b": "axum/src/lib.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "52fd139a862bfed2e910352dc93eeb142c2f83c9",
+              "6318b57fda6b524b4d3c7909e07946e2b246ebd2",
+              "be624306f44df2b94d861f33e75804b5c217fb29"
+            ]
+          },
+          {
+            "a": "axum/CHANGELOG.md",
+            "b": "axum/Cargo.toml",
+            "commits": [
+              "04fee944adc7a11c9b5e474de662c9aaefea0742",
+              "061e66c236ed1278c0dc4e67edffa8b36a8bb646",
+              "08bac36519d134b99340c13fa7783f01f10b8b69",
+              "09bcd8862d4d008f482c6383d21e4507f85ed0b9",
+              "1133425d6b755ffd57494c95c3e1d4d771d3f13d",
+              "12e8c6219d76ad0ee19f02758f734bdd4fb87c0e",
+              "185804398f6d784eeb2eee5c9e522181b2298f84",
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "1e2567c39fb9964a19574eed3465ded05eba5265",
+              "211de92d24a0d6e1ffc0c76b75c26c53c7eb09d3",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "277be8f8136000f3b2624a910ded9e7cdaeab73d",
+              "2966407dc14e442de9fffa00d9ef3db52b7ba2ce",
+              "2ce382f0ab18bee084b2eda2248d163d79bd8fc7",
+              "2f585ac9b770360c32da28d02f4460d1706419ed",
+              "31638a2b2227b6c7f2d48c928948f07654b8a956",
+              "316e20fbd96d9255814445a3a02a53b5a71bb2c5",
+              "37478772bc16c210afdd04a6af4b990844cd1cba",
+              "3ba74aa2f5e73017086e8a56fa2a3c34607b70b1"
+            ]
+          },
+          {
+            "a": "axum/CHANGELOG.md",
+            "b": "axum/src/handler/service.rs",
+            "commits": [
+              "31638a2b2227b6c7f2d48c928948f07654b8a956",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "84c3960639bde8a178e276d9808ba13fefa60957",
+              "9196c09fe829753705290a4d21108e33e4a2a374",
+              "c97967252de9741b602f400dc2b25c8a33216039"
+            ]
+          },
+          {
+            "a": "axum/Cargo.toml",
+            "b": "axum/src/extract/ws.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "1be25d9496c550837994b812afa9d847197cdbd5",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "2b608c45329bb9cf7e949a65a0af9022e40e70c6",
+              "2c9d2dea0e9b4dd12e4731535fd3250d0aef9df9",
+              "31638a2b2227b6c7f2d48c928948f07654b8a956",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "4ccc4bea71a55ecddaeb2c60a6f7650310fb7c66",
+              "64e6edac0566baa727d96d220083600e18a7e9ff",
+              "6b106f4babfa0417952134040cc0618f2fd60c7c",
+              "71eedc6d6cd5fc706ae8d0bcabb49b74e46050f8",
+              "8854e660e9ab07404e5bb8e30b92311d3848de05",
+              "8e1eb8979f58552dc5fefe3b09aa7da21ed48b8b",
+              "96e071c8fba443ed3bebcee5320da32b46bf4a59",
+              "a6a849bb5b96a2f641fa077fe76f70ad4d20341c",
+              "b34715fe81bea0a3650782c38e9ae8922d74f73c",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db",
+              "c6fd8528446e8738d14a0e6e916acea51f951330",
+              "c97967252de9741b602f400dc2b25c8a33216039"
+            ]
+          },
+          {
+            "a": "axum/src/box_clone_service.rs",
+            "b": "axum/src/lib.rs",
+            "commits": [
+              "52fd139a862bfed2e910352dc93eeb142c2f83c9",
+              "8def6782fbea89b236cc3356a24377d99333b960",
+              "d84136e1e4da054f74f207c7841ed624ce0d8462"
+            ]
+          },
+          {
+            "a": "axum/src/box_clone_service.rs",
+            "b": "axum/src/middleware/from_fn.rs",
+            "commits": [
+              "52fd139a862bfed2e910352dc93eeb142c2f83c9",
+              "8def6782fbea89b236cc3356a24377d99333b960"
+            ]
+          },
+          {
+            "a": "axum/src/handler/mod.rs",
+            "b": "axum/src/middleware/from_fn.rs",
+            "commits": [
+              "0b26411f39fcb58b7ef062c81e52d70a5e6c7b55",
+              "19fe93262fc14862f828b1db8b434fd8608a2a87",
+              "1be25d9496c550837994b812afa9d847197cdbd5",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "52fd139a862bfed2e910352dc93eeb142c2f83c9",
+              "64960bb19cebf87b25f4faca6d5fda2fc6ef49a3",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "69d64cecc3707d4c7897e7f8abb2111f305c5419",
+              "6efcb75d99a437fa80c81e2308ec8234b023e1a7",
+              "b30cdcfbead0be1048258cbcaf13663e5fcf9f03",
+              "be624306f44df2b94d861f33e75804b5c217fb29",
+              "bf341fd034f742aeb04316115cdae5360c84da30",
+              "c5a451d94ba063e026d3b450795abf39744bd1c5",
+              "f9dc96fdcef1c7dbd668d0731a76ea3f7079984d"
+            ]
+          },
+          {
+            "a": "axum/src/handler/mod.rs",
+            "b": "examples/unix-domain-socket/src/main.rs",
+            "commits": [
+              "21552fe434741454f13587ea4c6a088d31ae17a8",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "5c123288924bbda5eb193927607112677b0f8ac9",
+              "6efcb75d99a437fa80c81e2308ec8234b023e1a7",
+              "7692baf83728775afbb7ed7f1a178d741ca74c40",
+              "97b53768ba7fec445a5ea91ae7299790a68bf459",
+              "9c77ee02952a4336c00241f5966870f7928ebf23",
+              "b30cdcfbead0be1048258cbcaf13663e5fcf9f03",
+              "c5a451d94ba063e026d3b450795abf39744bd1c5",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "ca4d9a2bb99746c291ca8ad28dd0c5574fa46893",
+              "d9a06ef14b424eef27bf32843084f1a85a62ed6b"
+            ]
+          },
+          {
+            "a": "axum/src/handler/service.rs",
+            "b": "examples/unix-domain-socket/src/main.rs",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "84c3960639bde8a178e276d9808ba13fefa60957",
+              "c97967252de9741b602f400dc2b25c8a33216039"
+            ]
+          }
+        ],
+        "explanation": "These 16 files change in pairs around a loop (axum-core/CHANGELOG.md -> axum-core/Cargo.toml -> axum/Cargo.toml -> axum-extra/src/extract/optional_path.rs -> axum-extra/src/typed_header.rs -> axum-extra/src/extract/cached.rs -> axum/src/extract/ws.rs -> axum-extra/src/handler/mod.rs -> axum/CHANGELOG.md -> axum/src/box_clone_service.rs -> axum/src/docs/extract.md -> axum/src/handler/mod.rs -> axum/src/handler/service.rs -> axum/src/lib.rs -> axum/src/middleware/from_fn.rs -> examples/unix-domain-socket/src/main.rs -> axum-core/CHANGELOG.md), yet no three of them ever change in one commit. A concern is spread around the ring and no module owns it. Extract it into one shared abstraction (shared/CHANGELOG_Cargo_box_clone_service_etc.py) that every file on the ring depends on: the ring then changes through one place, and the loop is filled.",
+        "files": [
+          "axum-core/CHANGELOG.md",
+          "axum-core/Cargo.toml",
+          "axum/Cargo.toml",
+          "axum-extra/src/extract/optional_path.rs",
+          "axum-extra/src/typed_header.rs",
+          "axum-extra/src/extract/cached.rs",
+          "axum/src/extract/ws.rs",
+          "axum-extra/src/handler/mod.rs",
+          "axum/CHANGELOG.md",
+          "axum/src/box_clone_service.rs",
+          "axum/src/docs/extract.md",
+          "axum/src/handler/mod.rs",
+          "axum/src/handler/service.rs",
+          "axum/src/lib.rs",
+          "axum/src/middleware/from_fn.rs",
+          "examples/unix-domain-socket/src/main.rs"
+        ],
+        "filler": "shared/CHANGELOG_Cargo_box_clone_service_etc.py",
+        "persistence": 0.272433
+      },
+      {
+        "birth": 0.70369,
+        "death": 0.96347,
+        "edges": [
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum-core/src/response/into_response.rs",
+            "commits": [
+              "5bb924b3a202589dcdcffc0dd243685bf57725cd",
+              "6e1835074c1dd3e1beb631c87cf0096c8624fa6f",
+              "8dd607057473ab3b43dd5077f0e703dcf4ab5824",
+              "afcefb4a70a4570adbb435ea0af0d42fa95ec1ca",
+              "b214e395813067e29563dfa0ee7cd087425e9fc8",
+              "de9290a8b7fc225360b0214fb9b6bd6059dd8935",
+              "e4c6d76bca5067269c21d37c7e886e07875fa0f5",
+              "f12ab072c52ad549d5f790162a13306664c9ce86"
+            ]
+          },
+          {
+            "a": "axum-core/CHANGELOG.md",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "1191b58083b1a4684ed5367ca427292de5e102f6",
+              "1681ecf4387ae7d09766be473650da25e42024bb",
+              "184ea656c0c7e6324ae35e6445ea7b190e6f26d0",
+              "1a78e093ed5336992003680348ec05dacb61b997",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "25a46fbe79edc437595a1478faf27b90c6332d24",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "4f6e86f026ec8d49d165f6f1d957664bba50bf28",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "5606ea3f9ecb738c1cd4321fa0bedc4fc2adc29f",
+              "5ac0b2b3d7abe4946277ee17cfdb3c6594344d80",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "7e13d696395a4cf61bd1bb4fcf453630a564656b",
+              "8084b242d5b78e53267e63c693dadf71e313320c",
+              "88974f429965c67db356f11096be8a781a5532e1"
+            ]
+          },
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "axum-core/src/extract/request_parts.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "28d8d9b747efa9adc24aafb404b45790a1e85269",
+              "42003c08b56b74a9776d49ce1492ba5dfe4b7325",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "f1723890cba9d4602268de21533bddad70b91488"
+            ]
+          },
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "axum/CHANGELOG.md",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "1b6780cf6cfe28fa24744bb2d9581cd01577c464",
+              "254d8fde17555cb526f42052d23ffd4955284e98",
+              "352cf9a266153d9480d832bde6243e0cef0903a0",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "51edc9c8958b155259e7b0ec1fc3a04864203461",
+              "54d8439e35f05c346c7f30b9c974b18fa9becb68",
+              "5cdd8a4f184d2843bd1f970803fdbb31b47d61d6",
+              "689ca1aea278c4f40468884d82157a1a4a9e1f2c",
+              "6b106f4babfa0417952134040cc0618f2fd60c7c",
+              "6ff6b36293b4a24f3be8a8ab7d33981705cd2d86",
+              "759e9887473b2c6fee3cb5650b286a0a72215150",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3",
+              "8e1341d1f6a8410040d8a52f048e3cb0c0c47ef5",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "9a69e415fb9049ba1333a5d66ee3121dbe201da6",
+              "9ebd105d0410dcb8a4133374c32415b5a6950371",
+              "a63843d6c5039ee843469d1e0f9542205150b4fa",
+              "a73dab417d592aa46a013342388340b6fe719bac",
+              "ab36eda6aaad629ca48e9ec64ca81f1dbcea24f7"
+            ]
+          },
+          {
+            "a": "axum-core/src/extract/from_ref.rs",
+            "b": "axum-core/src/extract/request_parts.rs",
+            "commits": [
+              "33b353def85b9dffec1b615af8323b8e1d9111ec",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27"
+            ]
+          },
+          {
+            "a": "axum-core/src/extract/from_ref.rs",
+            "b": "axum-core/src/response/mod.rs",
+            "commits": [
+              "33b353def85b9dffec1b615af8323b8e1d9111ec"
+            ]
+          },
+          {
+            "a": "axum-core/src/response/into_response.rs",
+            "b": "axum-core/src/response/mod.rs",
+            "commits": [
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "84c725a1ae40ee3ae4dce83da4250447a3242215",
+              "afcefb4a70a4570adbb435ea0af0d42fa95ec1ca",
+              "b214e395813067e29563dfa0ee7cd087425e9fc8",
+              "de9290a8b7fc225360b0214fb9b6bd6059dd8935",
+              "f12ab072c52ad549d5f790162a13306664c9ce86"
+            ]
+          }
+        ],
+        "explanation": "These 7 files change in pairs around a loop (axum-core/CHANGELOG.md -> axum-core/src/response/into_response.rs -> axum-core/src/response/mod.rs -> axum-core/src/extract/from_ref.rs -> axum-core/src/extract/request_parts.rs -> axum-core/Cargo.toml -> axum/CHANGELOG.md -> axum-core/CHANGELOG.md), yet no three of them ever change in one commit. A concern is spread around the ring and no module owns it. Extract it into one shared abstraction (shared/CHANGELOG_Cargo_from_ref_etc.py) that every file on the ring depends on: the ring then changes through one place, and the loop is filled.",
+        "files": [
+          "axum-core/CHANGELOG.md",
+          "axum-core/src/response/into_response.rs",
+          "axum-core/src/response/mod.rs",
+          "axum-core/src/extract/from_ref.rs",
+          "axum-core/src/extract/request_parts.rs",
+          "axum-core/Cargo.toml",
+          "axum/CHANGELOG.md"
+        ],
+        "filler": "shared/CHANGELOG_Cargo_from_ref_etc.py",
+        "persistence": 0.25978
+      },
+      {
+        "birth": 0.726874,
+        "death": 0.986185,
+        "edges": [
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "axum-core/src/ext_traits/request.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "1aa357c879c65e7885b267057de8292774e5109a",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "877e3fe4deeb76cdba6b3a1699056219f5c44dd3"
+            ]
+          },
+          {
+            "a": "axum-core/Cargo.toml",
+            "b": "examples/consume-body-in-extractor-or-middleware/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "f726f16b6d795e123effbb80556c39a442ea5697"
+            ]
+          },
+          {
+            "a": "axum-core/src/ext_traits/request.rs",
+            "b": "examples/consume-body-in-extractor-or-middleware/src/main.rs",
+            "commits": [
+              "19101f624d471856b71b273a01189a0dcb4468c7",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "4e4c29175f51c7db681a2527c21f258c83d5c831",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49"
+            ]
+          },
+          {
+            "a": "examples/chat/src/main.rs",
+            "b": "examples/customize-extractor-error/src/main.rs",
+            "commits": [
+              "1fe45583626a4c9c890cc01131d38c57f8728686",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "6c133be5b7561e0de74d2b94dd2b17607ed99028",
+              "7692baf83728775afbb7ed7f1a178d741ca74c40",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "dc480f7b0e2eed98e2467afd4d39f59bbc0564d1",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/chat/src/main.rs",
+            "b": "examples/multipart-form/src/main.rs",
+            "commits": [
+              "1fe45583626a4c9c890cc01131d38c57f8728686",
+              "5c123288924bbda5eb193927607112677b0f8ac9",
+              "6c133be5b7561e0de74d2b94dd2b17607ed99028",
+              "6c9651c14af9d0e3fafda5f5187a7747f748003e",
+              "7692baf83728775afbb7ed7f1a178d741ca74c40",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96",
+              "97b53768ba7fec445a5ea91ae7299790a68bf459",
+              "9fbababc3a1d28603350814e072369533badc2b1",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "ca4d9a2bb99746c291ca8ad28dd0c5574fa46893",
+              "d9a06ef14b424eef27bf32843084f1a85a62ed6b",
+              "dc480f7b0e2eed98e2467afd4d39f59bbc0564d1",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/consume-body-in-extractor-or-middleware/Cargo.toml",
+            "b": "examples/graceful-shutdown/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab"
+            ]
+          },
+          {
+            "a": "examples/consume-body-in-extractor-or-middleware/src/main.rs",
+            "b": "examples/customize-extractor-error/src/main.rs",
+            "commits": [
+              "1fe45583626a4c9c890cc01131d38c57f8728686",
+              "423308de3c8f63cd50589ddc0b8fa414d28dbf27",
+              "6c133be5b7561e0de74d2b94dd2b17607ed99028",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "dc480f7b0e2eed98e2467afd4d39f59bbc0564d1",
+              "e7f1c88cd4691f829f26b8376cd0ba2812acd843",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/graceful-shutdown/Cargo.toml",
+            "b": "examples/key-value-store/Cargo.toml",
+            "commits": [
+              "2fb6cea732461c8f25b025fa37ac8d3375235a7b",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db"
+            ]
+          },
+          {
+            "a": "examples/http-proxy/src/main.rs",
+            "b": "examples/key-value-store/src/main.rs",
+            "commits": [
+              "0b26411f39fcb58b7ef062c81e52d70a5e6c7b55",
+              "69d64cecc3707d4c7897e7f8abb2111f305c5419",
+              "6c133be5b7561e0de74d2b94dd2b17607ed99028",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/http-proxy/src/main.rs",
+            "b": "examples/print-request-response/src/main.rs",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "6703f8634c33ad9dd3ae1afb4460b99ad26ccd49",
+              "6c133be5b7561e0de74d2b94dd2b17607ed99028",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "dfb06e721c509f5fdb785b125156bd7bb8983d68",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/key-value-store/Cargo.toml",
+            "b": "examples/templates/Cargo.toml",
+            "commits": [
+              "513c5a694d17b72b7de11ad842a659644150e83d",
+              "6c9651c14af9d0e3fafda5f5187a7747f748003e",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "968ee4463112f495cfe9a5b27590d525f1e9778e",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db"
+            ]
+          },
+          {
+            "a": "examples/key-value-store/src/main.rs",
+            "b": "examples/multipart-form/src/main.rs",
+            "commits": [
+              "1fe45583626a4c9c890cc01131d38c57f8728686",
+              "3cd0c0fd4565eea5888bd8cbcf32f128012c61d0",
+              "5c123288924bbda5eb193927607112677b0f8ac9",
+              "68f826ef3bd58b14026ecebf3ccad8b398407c03",
+              "6c133be5b7561e0de74d2b94dd2b17607ed99028",
+              "6c9651c14af9d0e3fafda5f5187a7747f748003e",
+              "7692baf83728775afbb7ed7f1a178d741ca74c40",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96",
+              "896ffc5fbaf708e0e989a450ffd32b974f41dd44",
+              "97b53768ba7fec445a5ea91ae7299790a68bf459",
+              "9df57e6ff2ef6aaaac31ee37b686cab2e7175d83",
+              "9fbababc3a1d28603350814e072369533badc2b1",
+              "c97967252de9741b602f400dc2b25c8a33216039",
+              "ca4d9a2bb99746c291ca8ad28dd0c5574fa46893",
+              "d9a06ef14b424eef27bf32843084f1a85a62ed6b",
+              "dc480f7b0e2eed98e2467afd4d39f59bbc0564d1",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/print-request-response/src/main.rs",
+            "b": "examples/tls-graceful-shutdown/src/main.rs",
+            "commits": [
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/templates/Cargo.toml",
+            "b": "examples/tls-rustls/Cargo.toml",
+            "commits": [
+              "513c5a694d17b72b7de11ad842a659644150e83d",
+              "6c9651c14af9d0e3fafda5f5187a7747f748003e",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96",
+              "85b6fd49c7c65a9861e6297d65aede15b4f90e28",
+              "93251fa20321b3e93dd6c8c3a229ad005928bdab",
+              "ba4d8a2357702d58a00d8306f56b1e5cc7a963db"
+            ]
+          },
+          {
+            "a": "examples/tls-graceful-shutdown/src/main.rs",
+            "b": "examples/tls-rustls/src/main.rs",
+            "commits": [
+              "0ddc63f77ecf75e2b602886a6986c1e33d768da4",
+              "3497e5df9cc6c89e88b4ec2938846b4871c4432e",
+              "43b14a5f02d6be984416e094aaca79b84ac48792",
+              "786329d85d06549aa1b15f9e4c5d8225c658f468",
+              "ef1448a3f5ebbd70b684298161003c1e07271ea9"
+            ]
+          },
+          {
+            "a": "examples/tls-rustls/Cargo.toml",
+            "b": "examples/tls-rustls/src/main.rs",
+            "commits": [
+              "0ddc63f77ecf75e2b602886a6986c1e33d768da4",
+              "1a5f97789682f9582965fdaf8dd2876f1647c324",
+              "2507463706d0cea90007b5959c579a32d4b24cc4",
+              "4f010d9b2d2ffbe7394add5df5242b998de67786",
+              "6c9651c14af9d0e3fafda5f5187a7747f748003e",
+              "79b94b9bd651402d12624ec6de6c31fa0ceccf96"
+            ]
+          }
+        ],
+        "explanation": "These 16 files change in pairs around a loop (axum-core/Cargo.toml -> axum-core/src/ext_traits/request.rs -> examples/consume-body-in-extractor-or-middleware/src/main.rs -> examples/customize-extractor-error/src/main.rs -> examples/chat/src/main.rs -> examples/multipart-form/src/main.rs -> examples/key-value-store/src/main.rs -> examples/http-proxy/src/main.rs -> examples/print-request-response/src/main.rs -> examples/tls-graceful-shutdown/src/main.rs -> examples/tls-rustls/src/main.rs -> examples/tls-rustls/Cargo.toml -> examples/templates/Cargo.toml -> examples/key-value-store/Cargo.toml -> examples/graceful-shutdown/Cargo.toml -> examples/consume-body-in-extractor-or-middleware/Cargo.toml -> axum-core/Cargo.toml), yet no three of them ever change in one commit. A concern is spread around the ring and no module owns it. Extract it into one shared abstraction (shared/Cargo_main_request.py) that every file on the ring depends on: the ring then changes through one place, and the loop is filled.",
+        "files": [
+          "axum-core/Cargo.toml",
+          "axum-core/src/ext_traits/request.rs",
+          "examples/consume-body-in-extractor-or-middleware/src/main.rs",
+          "examples/customize-extractor-error/src/main.rs",
+          "examples/chat/src/main.rs",
+          "examples/multipart-form/src/main.rs",
+          "examples/key-value-store/src/main.rs",
+          "examples/http-proxy/src/main.rs",
+          "examples/print-request-response/src/main.rs",
+          "examples/tls-graceful-shutdown/src/main.rs",
+          "examples/tls-rustls/src/main.rs",
+          "examples/tls-rustls/Cargo.toml",
+          "examples/templates/Cargo.toml",
+          "examples/key-value-store/Cargo.toml",
+          "examples/graceful-shutdown/Cargo.toml",
+          "examples/consume-body-in-extractor-or-middleware/Cargo.toml"
+        ],
+        "filler": "shared/Cargo_main_request.py",
+        "persistence": 0.259311
+      }
+    ],
+    "min_persistence": 0.25,
+    "restriction": "all files; 26 commits over 40 files filled by cones",
+    "simplices": {
+      "0": 633,
+      "1": 38599,
+      "2": 174610
+    },
+    "split_unix": 1735689600
+  },
+  "seed": 7,
+  "sha256": "4c2097fdc2d4e96b1e8a5d772670ff5356bd2c6089404efeb99c04a83136ee89",
+  "verdict": "pass"
+}

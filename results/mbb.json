@@ -11,38 +11,38 @@
       "points": [
         {
           "budget": 1000,
-          "quality": 0.808542,
-          "ci_low": 0.758734,
-          "ci_high": 0.858339,
-          "n": 80
+          "quality": 0.157238,
+          "ci_low": 0.140169,
+          "ci_high": 0.173511,
+          "n": 1263
         },
         {
           "budget": 2000,
-          "quality": 0.902292,
-          "ci_low": 0.858536,
-          "ci_high": 0.941667,
-          "n": 80
+          "quality": 0.24714,
+          "ci_low": 0.225889,
+          "ci_high": 0.267732,
+          "n": 1263
         },
         {
           "budget": 4000,
-          "quality": 0.946042,
-          "ci_low": 0.91375,
-          "ci_high": 0.978125,
-          "n": 80
+          "quality": 0.368872,
+          "ci_low": 0.346874,
+          "ci_high": 0.393842,
+          "n": 1263
         },
         {
           "budget": 8000,
-          "quality": 1.0,
-          "ci_low": 1.0,
-          "ci_high": 1.0,
-          "n": 80
+          "quality": 0.459886,
+          "ci_low": 0.436457,
+          "ci_high": 0.485345,
+          "n": 1263
         },
         {
           "budget": 16000,
-          "quality": 1.0,
-          "ci_low": 1.0,
-          "ci_high": 1.0,
-          "n": 80
+          "quality": 0.555192,
+          "ci_low": 0.53175,
+          "ci_high": 0.579588,
+          "n": 1263
         }
       ]
     },
@@ -51,38 +51,38 @@
       "points": [
         {
           "budget": 1000,
-          "quality": 0.598542,
-          "ci_low": 0.547078,
-          "ci_high": 0.646875,
-          "n": 80
+          "quality": 0.138666,
+          "ci_low": 0.122508,
+          "ci_high": 0.155508,
+          "n": 1263
         },
         {
           "budget": 2000,
-          "quality": 0.75875,
-          "ci_low": 0.703536,
-          "ci_high": 0.81188,
-          "n": 80
+          "quality": 0.210148,
+          "ci_low": 0.191664,
+          "ci_high": 0.22888,
+          "n": 1263
         },
         {
           "budget": 4000,
-          "quality": 0.860417,
-          "ci_low": 0.809979,
-          "ci_high": 0.905031,
-          "n": 80
+          "quality": 0.355596,
+          "ci_low": 0.331303,
+          "ci_high": 0.380391,
+          "n": 1263
         },
         {
           "budget": 8000,
-          "quality": 0.944583,
-          "ci_low": 0.907083,
-          "ci_high": 0.977083,
-          "n": 80
+          "quality": 0.429662,
+          "ci_low": 0.40282,
+          "ci_high": 0.454606,
+          "n": 1263
         },
         {
           "budget": 16000,
-          "quality": 1.0,
-          "ci_low": 1.0,
-          "ci_high": 1.0,
-          "n": 80
+          "quality": 0.498456,
+          "ci_low": 0.474548,
+          "ci_high": 0.523947,
+          "n": 1263
         }
       ]
     },
@@ -91,38 +91,38 @@
       "points": [
         {
           "budget": 1000,
-          "quality": 0.182917,
-          "ci_low": 0.1235,
-          "ci_high": 0.249812,
-          "n": 80
+          "quality": 0.085443,
+          "ci_low": 0.072557,
+          "ci_high": 0.098643,
+          "n": 1263
         },
         {
           "budget": 2000,
-          "quality": 0.326667,
-          "ci_low": 0.252891,
-          "ci_high": 0.401255,
-          "n": 80
+          "quality": 0.135516,
+          "ci_low": 0.119434,
+          "ci_high": 0.152216,
+          "n": 1263
         },
         {
           "budget": 4000,
-          "quality": 0.531667,
-          "ci_low": 0.449547,
-          "ci_high": 0.61688,
-          "n": 80
+          "quality": 0.242746,
+          "ci_low": 0.220332,
+          "ci_high": 0.263817,
+          "n": 1263
         },
         {
           "budget": 8000,
-          "quality": 0.890208,
-          "ci_low": 0.840828,
-          "ci_high": 0.934172,
-          "n": 80
+          "quality": 0.298878,
+          "ci_low": 0.275943,
+          "ci_high": 0.322122,
+          "n": 1263
         },
         {
           "budget": 16000,
-          "quality": 1.0,
-          "ci_low": 1.0,
-          "ci_high": 1.0,
-          "n": 80
+          "quality": 0.360438,
+          "ci_low": 0.334148,
+          "ci_high": 0.384352,
+          "n": 1263
         }
       ]
     }
@@ -132,8 +132,33 @@
     "platform": "linux-x86_64",
     "seed": 7
   },
-  "generated_by": "cosmos bench --quick --out results/mbb.json",
+  "generated_by": "cosmos bench --full --out results/mbb.json",
   "corpus": [
-    "synth:7"
-  ]
+    "requests",
+    "flask",
+    "express",
+    "sinatra",
+    "junit4",
+    "okhttp",
+    "ripgrep",
+    "axum",
+    "cobra",
+    "gin",
+    "jekyll",
+    "click"
+  ],
+  "test_years": {
+    "requests": 2025,
+    "flask": 2025,
+    "express": 2025,
+    "sinatra": 2024,
+    "junit4": 2021,
+    "okhttp": 2025,
+    "ripgrep": 2025,
+    "axum": 2025,
+    "cobra": 2025,
+    "gin": 2025,
+    "jekyll": 2025,
+    "click": 2025
+  }
 }

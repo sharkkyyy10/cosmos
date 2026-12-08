@@ -1,0 +1,70 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:sinatra --split 2024-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "72be291da2bf..2e3f79139154",
+    "data_sha256": "01db45e9dfd6deb620479fb3c913f10b68f310055e06aebe95f8b5925d74daaf",
+    "repo": "corpus:sinatra"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.373157,
+    "split_unix": 1704067200,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 139.854,
+        "commits": 48,
+        "multi_unit_deploys": 0.416667,
+        "units": 12
+      },
+      "baseline:monolith": {
+        "blast_radius": 529.0,
+        "commits": 48,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 302.688,
+        "commits": 48,
+        "multi_unit_deploys": 0.291667,
+        "units": 8
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        "compat",
+        "lib",
+        "test"
+      ],
+      [
+        ".github"
+      ],
+      [
+        "doc"
+      ],
+      [
+        "examples"
+      ],
+      [
+        "files"
+      ],
+      [
+        "gems"
+      ],
+      [
+        "rack-protection",
+        "sinatra-contrib"
+      ],
+      [
+        "site"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "a393d6f2773bdb258366d0cbb280348b019c9436e8aedb69a6f062f6f6c9683b",
+  "verdict": "pass"
+}

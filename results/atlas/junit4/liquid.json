@@ -1,0 +1,56 @@
+{
+  "split_unix": 1609459200,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 9,
+      "commits": 28,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 767.0
+    },
+    "baseline:directories": {
+      "units": 11,
+      "commits": 28,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 563.179
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 28,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 979.0
+    }
+  },
+  "units": [
+    [
+      ".",
+      "doc",
+      "src"
+    ],
+    [
+      ".bashemtote"
+    ],
+    [
+      ".mvn"
+    ],
+    [
+      ".settings"
+    ],
+    [
+      "build"
+    ],
+    [
+      "experimental-use-of-antunit"
+    ],
+    [
+      "junit"
+    ],
+    [
+      "junit4.0"
+    ],
+    [
+      "org"
+    ]
+  ],
+  "max_mi_bits": 0.141667
+}

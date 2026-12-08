@@ -1,0 +1,122 @@
+{
+  "split_unix": 1735689600,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 22,
+      "commits": 391,
+      "multi_unit_deploys": 0.0409207,
+      "blast_radius": 1263.77
+    },
+    "baseline:directories": {
+      "units": 51,
+      "commits": 391,
+      "multi_unit_deploys": 0.219949,
+      "blast_radius": 209.951
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 391,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 1465.0
+    }
+  },
+  "units": [
+    [
+      ".",
+      ".github",
+      "android-test",
+      "benchmarks",
+      "buildSrc",
+      "docs",
+      "gradle",
+      "mockwebserver",
+      "mockwebserver-deprecated",
+      "mockwebserver-junit4",
+      "mockwebserver-junit5",
+      "native-image-tests",
+      "okcurl",
+      "okhttp",
+      "okhttp-android-support",
+      "okhttp-apache",
+      "okhttp-brotli",
+      "okhttp-dnsoverhttps",
+      "okhttp-hpacktests",
+      "okhttp-logging-interceptor",
+      "okhttp-sse",
+      "okhttp-testing-support",
+      "okhttp-tests",
+      "okhttp-tls",
+      "okhttp-urlconnection",
+      "okhttp-ws",
+      "okhttp-ws-tests",
+      "okio",
+      "regression-test",
+      "samples"
+    ],
+    [
+      ".buildscript"
+    ],
+    [
+      ".circleci"
+    ],
+    [
+      ".devcontainer"
+    ],
+    [
+      ".junit.run"
+    ],
+    [
+      ".vscode"
+    ],
+    [
+      "android-test-app"
+    ],
+    [
+      "bom"
+    ],
+    [
+      "build-logic"
+    ],
+    [
+      "container-tests"
+    ],
+    [
+      "fuzzing"
+    ],
+    [
+      "javadoc"
+    ],
+    [
+      "kotlin-js-store"
+    ],
+    [
+      "okhttp-android"
+    ],
+    [
+      "okhttp-bom"
+    ],
+    [
+      "okhttp-coroutines"
+    ],
+    [
+      "okhttp-idna-mapping-table"
+    ],
+    [
+      "okhttp-java-net-cookiejar"
+    ],
+    [
+      "okhttp-osgi-tests"
+    ],
+    [
+      "okhttp-protocols"
+    ],
+    [
+      "src"
+    ],
+    [
+      "website"
+    ]
+  ],
+  "max_mi_bits": 0.277274
+}

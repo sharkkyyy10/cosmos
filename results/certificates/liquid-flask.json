@@ -1,0 +1,72 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:flask --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "33850c0ebd23..bfc8f983871d",
+    "data_sha256": "90df9495efbb7dc8fa0a882fdf6e1543a6de295c59744bf72c9bc3ec6690b49b",
+    "repo": "corpus:flask"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.321431,
+    "split_unix": 1735689600,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 112.755,
+        "commits": 49,
+        "multi_unit_deploys": 0.530612,
+        "units": 14
+      },
+      "baseline:monolith": {
+        "blast_radius": 499.0,
+        "commits": 49,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 318.0,
+        "commits": 49,
+        "multi_unit_deploys": 0.0,
+        "units": 8
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        ".github",
+        "docs",
+        "requirements",
+        "requirements-skip",
+        "src",
+        "tests"
+      ],
+      [
+        ".devcontainer"
+      ],
+      [
+        "artwork"
+      ],
+      [
+        "examples"
+      ],
+      [
+        "extreview"
+      ],
+      [
+        "flask"
+      ],
+      [
+        "scripts"
+      ],
+      [
+        "website"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "3b369b66b1e656c14cfad2d18469f9fddf6c9afd03c9b2426ee2780afb48854c",
+  "verdict": "pass"
+}

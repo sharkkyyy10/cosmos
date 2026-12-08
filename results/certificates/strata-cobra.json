@@ -1,0 +1,46 @@
+{
+  "claim": "Strata reproduces every blob by SHA-1 and is no larger than git gc --aggressive, model included",
+  "command": "cosmos strata bench corpus:cobra --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "7791653039ea..adbc8813901b",
+    "data_sha256": "9311c3afd6d726a1edf93755e1f8dc155596d18a8c123ae9c204e6d816e3e005",
+    "repo": "corpus:cobra"
+  },
+  "kind": "strata",
+  "quick": false,
+  "result": {
+    "blob_versions": 1853,
+    "blobs_verified_by_sha1": 1853,
+    "commits": 992,
+    "derived_stored_as_generators": 0,
+    "methods": [
+      {
+        "bits_per_commit": 3219.1,
+        "bytes": 399169,
+        "method": "strata"
+      },
+      {
+        "bits_per_commit": 8977.74,
+        "bytes": 1113240,
+        "method": "baseline:git-gc-aggressive"
+      },
+      {
+        "bits_per_commit": 3394.99,
+        "bytes": 420979,
+        "method": "baseline:zstd-19-long-tar"
+      }
+    ],
+    "notes": "strata counts header, Hawkes parameters, coded stream, messages and contents; the tar baseline holds blob contents only (no paths, times or messages); git's pack also holds commit and tree objects",
+    "sections_bytes": {
+      "coded_stream": 3700,
+      "contents": 344761,
+      "header": 1067,
+      "magic_and_lengths": 21,
+      "messages": 49620
+    }
+  },
+  "seed": 7,
+  "sha256": "bcfd57696ec76103ca3492a4b2f273068a84827ef04c8ebb4e9a3d12d0091502",
+  "verdict": "pass"
+}

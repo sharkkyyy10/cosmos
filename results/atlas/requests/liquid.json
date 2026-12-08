@@ -1,0 +1,64 @@
+{
+  "split_unix": 1735689600,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 12,
+      "commits": 37,
+      "multi_unit_deploys": 0.108108,
+      "blast_radius": 57.8649
+    },
+    "baseline:directories": {
+      "units": 13,
+      "commits": 37,
+      "multi_unit_deploys": 0.135135,
+      "blast_radius": 41.8108
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 37,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 471.0
+    }
+  },
+  "units": [
+    [
+      "."
+    ],
+    [
+      ".github"
+    ],
+    [
+      ".idea"
+    ],
+    [
+      ".vscode"
+    ],
+    [
+      "_appveyor"
+    ],
+    [
+      "_azure-pipelines"
+    ],
+    [
+      "debian"
+    ],
+    [
+      "docs"
+    ],
+    [
+      "ext"
+    ],
+    [
+      "requests"
+    ],
+    [
+      "src",
+      "tests"
+    ],
+    [
+      "testserver"
+    ]
+  ],
+  "max_mi_bits": 0.0851596
+}

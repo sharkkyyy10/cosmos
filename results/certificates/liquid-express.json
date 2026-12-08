@@ -1,0 +1,61 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:express --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "9998490f93d3..43fca52d28a4",
+    "data_sha256": "746e5d6e6d82865fcaf16ff25f843127281cb65fa76920ceb90242ba61a6f718",
+    "repo": "corpus:express"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.328046,
+    "split_unix": 1735689600,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 79.4105,
+        "commits": 95,
+        "multi_unit_deploys": 0.115789,
+        "units": 11
+      },
+      "baseline:monolith": {
+        "blast_radius": 778.0,
+        "commits": 95,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 516.716,
+        "commits": 95,
+        "multi_unit_deploys": 0.0,
+        "units": 4
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        "bin",
+        "docs",
+        "examples",
+        "lib",
+        "spec",
+        "support",
+        "test"
+      ],
+      [
+        ".github"
+      ],
+      [
+        "benchmarks"
+      ],
+      [
+        "testing"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "542ffa86859c9171c3921d326cb5d82c5d6c6036e39aac52dd062fc8df03b34d",
+  "verdict": "pass"
+}

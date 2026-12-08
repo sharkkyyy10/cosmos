@@ -64,7 +64,7 @@ def test_archives_round_trip_random_histories(tmp_path_factory, seed):
 def test_derived_files_are_stored_as_generators_and_rechecked(tmp_path, monkeypatch):
     repo = synth_repo(7)
     archive = tmp_path / "a.strata"
-    with_gen = codec.pack(repo, archive, allow_generators=True)
+    with_gen = codec.pack(repo, archive, allow_generators=True, force_generators=True)
     assert with_gen.derived > 0
     assert codec.verify(repo, archive, allow_generators=True) == with_gen.blobs
     with pytest.raises(executable.GeneratorMismatch):
@@ -75,7 +75,9 @@ def test_derived_files_are_stored_as_generators_and_rechecked(tmp_path, monkeypa
         codec.verify(repo, archive, allow_generators=True)
     monkeypatch.setattr(executable, "run", real)
     without = codec.pack(repo, tmp_path / "b.strata", allow_generators=False)
-    assert without.derived == 0 and without.total > with_gen.total
+    assert without.derived == 0
+    best = codec.pack(repo, tmp_path / "c.strata", allow_generators=True)
+    assert best.total == min(without.total, with_gen.total)
 
 
 def test_strata_is_no_larger_than_git_gc_aggressive_with_the_model_counted(tmp_path):
@@ -84,3 +86,13 @@ def test_strata_is_no_larger_than_git_gc_aggressive_with_the_model_counted(tmp_p
     assert stats.sections["header"] > 0 and stats.sections["coded_stream"] > 0
     assert stats.total == (tmp_path / "a.strata").stat().st_size
     assert stats.total <= git_gc_aggressive(repo)
+
+
+def test_adaptive_tables_stay_inside_the_coder_range_on_long_histories():
+    from cosmos.strata.codec import ADAPT_LIMIT, _bump
+
+    freqs = [1, 1]
+    for i in range(100_000):
+        _bump(freqs, i % 2, 1)
+        assert sum(freqs) <= ADAPT_LIMIT + 1
+    assert min(freqs) >= 1

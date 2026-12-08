@@ -1,0 +1,36 @@
+{
+  "claim": "RatioCut of every map is at least the sum of the k smallest Laplacian eigenvalues",
+  "command": "cosmos limit corpus:flask --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "33850c0ebd23..bfc8f983871d",
+    "data_sha256": "90df9495efbb7dc8fa0a882fdf6e1543a6de295c59744bf72c9bc3ec6690b49b",
+    "repo": "corpus:flask"
+  },
+  "kind": "limit",
+  "quick": false,
+  "result": {
+    "files": 487,
+    "maps": {
+      "as-built": {
+        "bound": 0.851467,
+        "debt_ratio": 74.0268,
+        "holds": true,
+        "k": 13,
+        "ratio_cut": 63.0314
+      },
+      "windtunnel": {
+        "bound": 0.418812,
+        "debt_ratio": 340.708,
+        "holds": true,
+        "k": 9,
+        "ratio_cut": 142.693
+      }
+    },
+    "restriction": "largest connected component (487 of 499 files; 4 components)",
+    "split_unix": 1735689600
+  },
+  "seed": 7,
+  "sha256": "8e0e92861f4ce8c1541202cf7e926e4a16349fa60a453c8fa3b745362a3064c9",
+  "verdict": "pass"
+}

@@ -1,0 +1,47 @@
+{
+  "claim": "Visa denies exactly the planted unprotected edge (checkout -> pricing) and grants the rest",
+  "command": "cosmos constellation --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "dotnet/samples/Constellation",
+    "data_sha256": "136c7fcbef5ef483caa97a3c5e8d274c9e7588563a3743610cad1434093b4fbe",
+    "repo": "constellation"
+  },
+  "kind": "visa",
+  "quick": true,
+  "result": {
+    "edges": [
+      {
+        "callee": "catalog",
+        "caller": "cart",
+        "failed_faults": [],
+        "verdict": "granted"
+      },
+      {
+        "callee": "pricing",
+        "caller": "cart",
+        "failed_faults": [],
+        "verdict": "granted"
+      },
+      {
+        "callee": "cart",
+        "caller": "checkout",
+        "failed_faults": [],
+        "verdict": "granted"
+      },
+      {
+        "callee": "pricing",
+        "caller": "checkout",
+        "failed_faults": [
+          "connection-reset",
+          "http503",
+          "timeout"
+        ],
+        "verdict": "denied"
+      }
+    ]
+  },
+  "seed": 7,
+  "sha256": "82964d67e3af8307958a0852cc3bafff15368325080e56af1cfa6de4f3f0daaa",
+  "verdict": "pass"
+}

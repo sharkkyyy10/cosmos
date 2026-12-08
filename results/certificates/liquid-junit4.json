@@ -1,0 +1,71 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:junit4 --split 2021-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "b6a0693454ac..890f3c972647",
+    "data_sha256": "5ed5b9b327575502b666002c883a28591ac9b9c5393dc956f84e6c5c98b349d2",
+    "repo": "corpus:junit4"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.141667,
+    "split_unix": 1609459200,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 563.179,
+        "commits": 28,
+        "multi_unit_deploys": 0.0,
+        "units": 11
+      },
+      "baseline:monolith": {
+        "blast_radius": 979.0,
+        "commits": 28,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 767.0,
+        "commits": 28,
+        "multi_unit_deploys": 0.0,
+        "units": 9
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        "doc",
+        "src"
+      ],
+      [
+        ".bashemtote"
+      ],
+      [
+        ".mvn"
+      ],
+      [
+        ".settings"
+      ],
+      [
+        "build"
+      ],
+      [
+        "experimental-use-of-antunit"
+      ],
+      [
+        "junit"
+      ],
+      [
+        "junit4.0"
+      ],
+      [
+        "org"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "166a1bbe9789d32d88181f174ff47f8ade10b561e29ff508ad9b09f02e6757c0",
+  "verdict": "negative"
+}

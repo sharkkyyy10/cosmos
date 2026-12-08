@@ -1,0 +1,21 @@
+{
+  "files": 219,
+  "restriction": "largest connected component (219 of 220 files; 2 components)",
+  "maps": {
+    "as-built": {
+      "k": 11,
+      "bound": 0.971489,
+      "ratio_cut": 47.0052,
+      "debt_ratio": 48.3847,
+      "holds": true
+    },
+    "windtunnel": {
+      "k": 9,
+      "bound": 0.561504,
+      "ratio_cut": 168.272,
+      "debt_ratio": 299.68,
+      "holds": true
+    }
+  },
+  "split_unix": 1735689600
+}

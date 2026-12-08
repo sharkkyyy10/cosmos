@@ -1,0 +1,50 @@
+{
+  "split_unix": 1735689600,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 5,
+      "commits": 268,
+      "multi_unit_deploys": 0.0298507,
+      "blast_radius": 575.418
+    },
+    "baseline:directories": {
+      "units": 13,
+      "commits": 268,
+      "multi_unit_deploys": 0.350746,
+      "blast_radius": 116.545
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 268,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 607.0
+    }
+  },
+  "units": [
+    [
+      ".",
+      ".github",
+      "axum",
+      "axum-core",
+      "axum-debug",
+      "axum-extra",
+      "axum-macros",
+      "examples",
+      "src"
+    ],
+    [
+      "axum-debug-macros"
+    ],
+    [
+      "axum-handle-error-extract"
+    ],
+    [
+      "internal-minimal-versions"
+    ],
+    [
+      "tower-serve"
+    ]
+  ],
+  "max_mi_bits": 0.235957
+}

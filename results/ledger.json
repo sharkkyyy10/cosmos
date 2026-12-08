@@ -1,68 +1,772 @@
 {
   "ledger_version": 1,
-  "generated_by": "cosmos ledger synth:7",
+  "generated_by": "cosmos bench --full",
   "repos": [
     {
-      "repo": "synth:7",
-      "note": "as-built map (9 modules); resample forecast of the year after the split",
+      "repo": "corpus:requests",
+      "note": "as-built map (13 modules); hawkes forecast of the year after the split; 83.3 forecast commits per year",
       "samples": 200,
       "horizon_days": 365.0,
       "terms": [
         {
           "name": "map L(A)",
-          "mean": 254.254,
-          "ci_low": 254.254,
-          "ci_high": 254.254,
+          "mean": 1749.91,
+          "ci_low": 1749.91,
+          "ci_high": 1749.91,
           "unit": "bits",
           "note": "bits to name every file's module"
         },
         {
           "name": "gravity",
-          "mean": 1009.429,
-          "ci_low": 841.786,
-          "ci_high": 1162.371,
+          "mean": 448.322,
+          "ci_low": 135.264,
+          "ci_high": 1020.24,
           "unit": "bits",
           "note": "which modules each forecast commit touches"
         },
         {
           "name": "cohesion",
-          "mean": 1988.991,
-          "ci_low": 1666.625,
-          "ci_high": 2304.22,
+          "mean": 727.879,
+          "ci_low": 186.119,
+          "ci_high": 1895.69,
           "unit": "bits",
           "note": "which files inside the touched modules"
         },
         {
           "name": "storage (Strata)",
-          "mean": null,
-          "ci_low": null,
-          "ci_high": null,
+          "mean": 52465200.0,
+          "ci_low": 52465200.0,
+          "ci_high": 52465200.0,
           "unit": "bits",
-          "note": "not computed yet"
+          "note": "the whole history as one verified Strata archive"
         },
         {
           "name": "context (Event Horizon packs)",
-          "mean": null,
-          "ci_low": null,
-          "ci_high": null,
+          "mean": 5118370.0,
+          "ci_low": 5118370.0,
+          "ci_high": 5118370.0,
           "unit": "bits",
-          "note": "not computed yet"
+          "note": "a 4,000-token pack (mean 3999 tokens) for each of the 40 test-year commits"
         },
         {
           "name": "transmutation (placement barriers)",
-          "mean": null,
-          "ci_low": null,
-          "ci_high": null,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
           "unit": "bits",
-          "note": "not computed yet"
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
         },
         {
           "name": "redshift (stale memories)",
-          "mean": null,
-          "ci_low": null,
-          "ci_high": null,
+          "mean": 857.206,
+          "ci_low": 857.206,
+          "ci_high": 857.206,
           "unit": "bits",
-          "note": "not computed yet"
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:flask",
+      "note": "as-built map (14 modules); hawkes forecast of the year after the split; 263.4 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 1906.87,
+          "ci_low": 1906.87,
+          "ci_high": 1906.87,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 1693.82,
+          "ci_low": 993.157,
+          "ci_high": 2677.29,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 3683.01,
+          "ci_low": 2096.41,
+          "ci_high": 5938.5,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 21617900.0,
+          "ci_low": 21617900.0,
+          "ci_high": 21617900.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 6526690.0,
+          "ci_low": 6526690.0,
+          "ci_high": 6526690.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3999 tokens) for each of the 51 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 11855.5,
+          "ci_low": 11855.5,
+          "ci_high": 11855.5,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:express",
+      "note": "as-built map (11 modules); hawkes forecast of the year after the split; 311.0 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 2698.44,
+          "ci_low": 2698.44,
+          "ci_high": 2698.44,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 1787.24,
+          "ci_low": 474.183,
+          "ci_high": 6492.93,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 4387.48,
+          "ci_low": 1079.65,
+          "ci_high": 15988.3,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 23608000.0,
+          "ci_low": 23608000.0,
+          "ci_high": 23608000.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 13056000.0,
+          "ci_low": 13056000.0,
+          "ci_high": 13056000.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 4000 tokens) for each of the 102 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 56.763,
+          "ci_low": 56.763,
+          "ci_high": 56.763,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:sinatra",
+      "note": "as-built map (12 modules); hawkes forecast of the year after the split; 233.7 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 1903.44,
+          "ci_low": 1903.44,
+          "ci_high": 1903.44,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 1310.05,
+          "ci_low": 590.923,
+          "ci_high": 2494.89,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 2965.99,
+          "ci_low": 1313.62,
+          "ci_high": 5594.85,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 9019310.0,
+          "ci_low": 9019310.0,
+          "ci_high": 9019310.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 6143740.0,
+          "ci_low": 6143740.0,
+          "ci_high": 6143740.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 4000 tokens) for each of the 48 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 66784.2,
+          "ci_low": 66784.2,
+          "ci_high": 66784.2,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:junit4",
+      "note": "as-built map (11 modules); hawkes forecast of the year after the split; 102.3 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 3393.78,
+          "ci_low": 3393.78,
+          "ci_high": 3393.78,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 523.939,
+          "ci_low": 226.672,
+          "ci_high": 1002.93,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 2677.3,
+          "ci_low": 1044.28,
+          "ci_high": 4997.16,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 48523000.0,
+          "ci_low": 48523000.0,
+          "ci_high": 48523000.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 4732830.0,
+          "ci_low": 4732830.0,
+          "ci_high": 4732830.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3997 tokens) for each of the 37 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:okhttp",
+      "note": "as-built map (51 modules); hawkes forecast of the year after the split; 385.4 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 8321.1,
+          "ci_low": 8321.1,
+          "ci_high": 8321.1,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 3996.8,
+          "ci_low": 981.011,
+          "ci_high": 15757.6,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 9922.89,
+          "ci_low": 2293.87,
+          "ci_high": 34040.3,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 39508200.0,
+          "ci_low": 39508200.0,
+          "ci_high": 39508200.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 51447700.0,
+          "ci_low": 51447700.0,
+          "ci_high": 51447700.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3999 tokens) for each of the 402 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 297670.0,
+          "ci_low": 297670.0,
+          "ci_high": 297670.0,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:ripgrep",
+      "note": "as-built map (17 modules); hawkes forecast of the year after the split; 230.8 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 1218.89,
+          "ci_low": 1218.89,
+          "ci_high": 1218.89,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 1594.72,
+          "ci_low": 691.121,
+          "ci_high": 3277.19,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 3080.07,
+          "ci_low": 1364.94,
+          "ci_high": 6383.28,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 10443900.0,
+          "ci_low": 10443900.0,
+          "ci_high": 10443900.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 19830000.0,
+          "ci_low": 19830000.0,
+          "ci_high": 19830000.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3998 tokens) for each of the 155 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 2540.61,
+          "ci_low": 2540.61,
+          "ci_high": 2540.61,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:axum",
+      "note": "as-built map (13 modules); hawkes forecast of the year after the split; 440.0 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 2253.17,
+          "ci_low": 2253.17,
+          "ci_high": 2253.17,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 2929.73,
+          "ci_low": 1864.58,
+          "ci_high": 4468.07,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 11247.3,
+          "ci_low": 6489.54,
+          "ci_high": 17501.4,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 6709210.0,
+          "ci_low": 6709210.0,
+          "ci_high": 6709210.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 34546300.0,
+          "ci_low": 34546300.0,
+          "ci_high": 34546300.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3998 tokens) for each of the 270 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 184737.0,
+          "ci_low": 184737.0,
+          "ci_high": 184737.0,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:cobra",
+      "note": "as-built map (6 modules); hawkes forecast of the year after the split; 71.7 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 297.101,
+          "ci_low": 297.101,
+          "ci_high": 297.101,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 284.829,
+          "ci_low": 85.661,
+          "ci_high": 660.642,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 743.631,
+          "ci_low": 210.676,
+          "ci_high": 1719.5,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 3193350.0,
+          "ci_low": 3193350.0,
+          "ci_high": 3193350.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 5227170.0,
+          "ci_low": 5227170.0,
+          "ci_high": 5227170.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3984 tokens) for each of the 41 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 167.492,
+          "ci_low": 167.492,
+          "ci_high": 167.492,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:gin",
+      "note": "as-built map (11 modules); hawkes forecast of the year after the split; 152.4 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 768.075,
+          "ci_low": 768.075,
+          "ci_high": 768.075,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 775.72,
+          "ci_low": 413.335,
+          "ci_high": 1280.3,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 2002.91,
+          "ci_low": 1051.6,
+          "ci_high": 3357.4,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 5994060.0,
+          "ci_low": 5994060.0,
+          "ci_high": 5994060.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 18284900.0,
+          "ci_low": 18284900.0,
+          "ci_high": 18284900.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3996 tokens) for each of the 143 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 20994.4,
+          "ci_low": 20994.4,
+          "ci_high": 20994.4,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:jekyll",
+      "note": "as-built map (17 modules); hawkes forecast of the year after the split; 613.8 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 4088.29,
+          "ci_low": 4088.29,
+          "ci_high": 4088.29,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 3589.74,
+          "ci_low": 1708.14,
+          "ci_high": 6831.31,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 7353.56,
+          "ci_low": 3570.13,
+          "ci_high": 13691.1,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 32591300.0,
+          "ci_low": 32591300.0,
+          "ci_high": 32591300.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 7038760.0,
+          "ci_low": 7038760.0,
+          "ci_high": 7038760.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3999 tokens) for each of the 55 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 1038.89,
+          "ci_low": 1038.89,
+          "ci_high": 1038.89,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
+        }
+      ]
+    },
+    {
+      "repo": "corpus:click",
+      "note": "as-built map (10 modules); hawkes forecast of the year after the split; 161.3 forecast commits per year",
+      "samples": 200,
+      "horizon_days": 365.0,
+      "terms": [
+        {
+          "name": "map L(A)",
+          "mean": 691.317,
+          "ci_low": 691.317,
+          "ci_high": 691.317,
+          "unit": "bits",
+          "note": "bits to name every file's module"
+        },
+        {
+          "name": "gravity",
+          "mean": 1024.58,
+          "ci_low": 443.757,
+          "ci_high": 2033.75,
+          "unit": "bits",
+          "note": "which modules each forecast commit touches"
+        },
+        {
+          "name": "cohesion",
+          "mean": 2014.81,
+          "ci_low": 778.0,
+          "ci_high": 3925.99,
+          "unit": "bits",
+          "note": "which files inside the touched modules"
+        },
+        {
+          "name": "storage (Strata)",
+          "mean": 7749800.0,
+          "ci_low": 7749800.0,
+          "ci_high": 7749800.0,
+          "unit": "bits",
+          "note": "the whole history as one verified Strata archive"
+        },
+        {
+          "name": "context (Event Horizon packs)",
+          "mean": 31862900.0,
+          "ci_low": 31862900.0,
+          "ci_high": 31862900.0,
+          "unit": "bits",
+          "note": "a 4,000-token pack (mean 3999 tokens) for each of the 249 test-year commits"
+        },
+        {
+          "name": "transmutation (placement barriers)",
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "unit": "bits",
+          "note": "no runtime telemetry for this repository: no remote edge, no barrier"
+        },
+        {
+          "name": "redshift (stale memories)",
+          "mean": 12599.4,
+          "ci_low": 12599.4,
+          "ci_high": 12599.4,
+          "unit": "bits",
+          "note": "surprise bits left on stored facts at the end of the replay"
         }
       ]
     }

@@ -1,0 +1,66 @@
+{
+  "split_unix": 1735689600,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 11,
+      "commits": 54,
+      "multi_unit_deploys": 0.0185185,
+      "blast_radius": 888.333
+    },
+    "baseline:directories": {
+      "units": 17,
+      "commits": 54,
+      "multi_unit_deploys": 0.148148,
+      "blast_radius": 140.759
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 54,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 998.0
+    }
+  },
+  "units": [
+    [
+      ".",
+      ".github",
+      "docs",
+      "exe",
+      "features",
+      "lib",
+      "test"
+    ],
+    [
+      ".devcontainer"
+    ],
+    [
+      "benchmark"
+    ],
+    [
+      "bin"
+    ],
+    [
+      "doc"
+    ],
+    [
+      "jekyll-docs"
+    ],
+    [
+      "output"
+    ],
+    [
+      "rake"
+    ],
+    [
+      "rubocop"
+    ],
+    [
+      "script"
+    ],
+    [
+      "site"
+    ]
+  ],
+  "max_mi_bits": 0.301882
+}

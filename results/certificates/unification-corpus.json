@@ -1,0 +1,120 @@
+{
+  "claim": "One shared forecast beats separately tuned engines on at least 4 of 5 metrics (non-overlapping 95% CIs across the corpus)",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "unification",
+  "quick": false,
+  "result": {
+    "metrics": {
+      "horizon_support_recall_at_1000": {
+        "better": "higher",
+        "paired_difference": [
+          -0.00502175,
+          -0.0553501,
+          0.0359361
+        ],
+        "repos": 12,
+        "separate": [
+          0.176793,
+          0.126147,
+          0.236614
+        ],
+        "unified": [
+          0.171771,
+          0.135791,
+          0.210831
+        ],
+        "unified_wins": false
+      },
+      "liquid_multi_unit_deploys": {
+        "better": "lower",
+        "paired_difference": [
+          -0.161558,
+          -0.256747,
+          -0.0873674
+        ],
+        "repos": 12,
+        "separate": [
+          0.231894,
+          0.153485,
+          0.322359
+        ],
+        "unified": [
+          0.0703365,
+          0.031431,
+          0.120948
+        ],
+        "unified_wins": true
+      },
+      "redshift_tokens_per_correct_answer": {
+        "better": "lower",
+        "paired_difference": [
+          -430.501,
+          -803.103,
+          -59.0883
+        ],
+        "repos": 11,
+        "separate": [
+          878.298,
+          553.692,
+          1240.33
+        ],
+        "unified": [
+          447.797,
+          265.495,
+          638.813
+        ],
+        "unified_wins": false
+      },
+      "strata_bits_per_commit": {
+        "better": "lower",
+        "paired_difference": [
+          -483.464,
+          -596.699,
+          -377.536
+        ],
+        "repos": 12,
+        "separate": [
+          6766.85,
+          4355.06,
+          10602.9
+        ],
+        "unified": [
+          6283.39,
+          3782.48,
+          10178.4
+        ],
+        "unified_wins": false
+      },
+      "windtunnel_heldout_bits_per_commit": {
+        "better": "lower",
+        "paired_difference": [
+          -2.67731,
+          -3.5795,
+          -1.8745
+        ],
+        "repos": 12,
+        "separate": [
+          21.266,
+          18.1201,
+          24.6769
+        ],
+        "unified": [
+          18.5887,
+          15.9528,
+          21.4696
+        ],
+        "unified_wins": false
+      }
+    },
+    "wins": 1
+  },
+  "seed": 7,
+  "sha256": "264fd09432dd012628a36b1b0b8d2c600aa1aeb89dbf72c12ff6e6853349ea55",
+  "verdict": "negative"
+}

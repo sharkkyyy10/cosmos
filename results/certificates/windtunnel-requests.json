@@ -1,0 +1,94 @@
+{
+  "claim": "Wind Tunnel boundaries cost fewer bits per held-out commit than the alternatives",
+  "command": "cosmos windtunnel corpus:requests --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "e7615cbc6b4a..76dfda3dbbe3",
+    "data_sha256": "3e97f719a9bd7feec85aa6254929d5643d6080521cb52cb3b5ba9d91b55433ca",
+    "repo": "corpus:requests"
+  },
+  "kind": "windtunnel",
+  "quick": false,
+  "result": {
+    "candidates": [
+      {
+        "bits_per_commit": {
+          "ci_high": 18.9199,
+          "ci_low": 12.6553,
+          "mean": 15.4212
+        },
+        "candidate": "as-built",
+        "locality": {
+          "ci_high": 0.945946,
+          "ci_low": 0.756757,
+          "mean": 0.864865
+        },
+        "map_bits": 1749.91,
+        "modules": 13,
+        "modules_per_commit": {
+          "ci_high": 1.32432,
+          "ci_low": 1.02703,
+          "mean": 1.16216
+        },
+        "test_commits": 37
+      },
+      {
+        "bits_per_commit": {
+          "ci_high": 18.1337,
+          "ci_low": 13.5117,
+          "mean": 15.5488
+        },
+        "candidate": "co-change",
+        "locality": {
+          "ci_high": 1.0,
+          "ci_low": 0.864865,
+          "mean": 0.945946
+        },
+        "map_bits": 2139.6,
+        "modules": 23,
+        "modules_per_commit": {
+          "ci_high": 1.21622,
+          "ci_low": 1.0,
+          "mean": 1.08108
+        },
+        "test_commits": 37
+      },
+      {
+        "bits_per_commit": {
+          "ci_high": 17.403,
+          "ci_low": 11.985,
+          "mean": 14.3686
+        },
+        "candidate": "windtunnel",
+        "locality": {
+          "ci_high": 0.945946,
+          "ci_low": 0.72973,
+          "mean": 0.837838
+        },
+        "map_bits": 2139.6,
+        "modules": 23,
+        "modules_per_commit": {
+          "ci_high": 1.54122,
+          "ci_low": 1.05405,
+          "mean": 1.27027
+        },
+        "test_commits": 37
+      }
+    ],
+    "files": 471,
+    "forecast_objective_bits": {
+      "as-built": 2926.11,
+      "co-change": 3348.58,
+      "windtunnel": 3186.46
+    },
+    "future_samples": 200,
+    "movable_files": 471,
+    "passes": 7,
+    "split_unix": 1735689600,
+    "train_commits": 4699,
+    "weather": "hawkes"
+  },
+  "seed": 7,
+  "sha256": "508ab0b71e8bc7cd65c4ebeab29d0a90de735ae56e44c1f364d0b42dbe02e83c",
+  "verdict": "pass"
+}

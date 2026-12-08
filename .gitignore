@@ -16,3 +16,5 @@ obj/
 .hypothesis/
 .cosmos/
 corpus/repos/
+target/
+site/public/wasm/

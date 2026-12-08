@@ -1,0 +1,27 @@
+{
+  "claim": "Liquid Topology is not dominated by the directory split on both replay metrics",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "blast_radius": {
+      "baseline:directories": 139.697,
+      "baseline:monolith": 596.75,
+      "liquid": 437.966
+    },
+    "multi_unit_deploys": {
+      "baseline:directories": 0.231894,
+      "baseline:monolith": 0.0,
+      "liquid": 0.0703365
+    }
+  },
+  "seed": 7,
+  "sha256": "3aa930b0dc83665749cbcc2c2dd281f7601ff14c58444e435d28fd6e908442ea",
+  "verdict": "pass"
+}

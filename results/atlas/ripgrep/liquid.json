@@ -1,0 +1,64 @@
+{
+  "split_unix": 1735689600,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 10,
+      "commits": 154,
+      "multi_unit_deploys": 0.0519481,
+      "blast_radius": 225.994
+    },
+    "baseline:directories": {
+      "units": 17,
+      "commits": 154,
+      "multi_unit_deploys": 0.396104,
+      "blast_radius": 116.571
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 154,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 296.0
+    }
+  },
+  "units": [
+    [
+      ".",
+      "ci",
+      "crates",
+      "doc",
+      "pkg",
+      "src",
+      "tests"
+    ],
+    [
+      ".cargo"
+    ],
+    [
+      ".github"
+    ],
+    [
+      "benches"
+    ],
+    [
+      "benchsuite"
+    ],
+    [
+      "grep"
+    ],
+    [
+      "grep2"
+    ],
+    [
+      "ignore"
+    ],
+    [
+      "scripts"
+    ],
+    [
+      "termcolor",
+      "wincolor"
+    ]
+  ],
+  "max_mi_bits": 0.313561
+}

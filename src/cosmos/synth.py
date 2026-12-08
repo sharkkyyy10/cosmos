@@ -401,7 +401,11 @@ def synth_repo(seed: int, size: str = "quick") -> Path:
 
 
 def resolve_repo(spec: str) -> Path:
-    """Accept a path or ``synth:SEED`` / ``synth:SEED:SIZE``."""
+    """Accept a path, ``synth:SEED[:SIZE]`` or ``corpus:NAME`` (cloned and pinned on first use)."""
+    if spec.startswith("corpus:"):
+        from cosmos.bench.corpus import ensure
+
+        return ensure(spec.split(":", 1)[1])
     if spec.startswith("synth:"):
         parts = spec.split(":")
         return synth_repo(int(parts[1]), parts[2] if len(parts) > 2 else "quick")

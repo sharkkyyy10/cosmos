@@ -1,0 +1,77 @@
+{
+  "lock_version": 1,
+  "repos": {
+    "axum": {
+      "url": "https://github.com/tokio-rs/axum.git",
+      "sha": "fc42041259aa0d72320be2ef7b313a3a1fbc648e",
+      "head_time": 1796644954,
+      "locked_at": "2026-12-08"
+    },
+    "click": {
+      "url": "https://github.com/pallets/click.git",
+      "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "head_time": 1794848620,
+      "locked_at": "2026-12-08"
+    },
+    "cobra": {
+      "url": "https://github.com/spf13/cobra.git",
+      "sha": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "head_time": 1783730587,
+      "locked_at": "2026-12-08"
+    },
+    "express": {
+      "url": "https://github.com/expressjs/express.git",
+      "sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "head_time": 1793650526,
+      "locked_at": "2026-12-08"
+    },
+    "flask": {
+      "url": "https://github.com/pallets/flask.git",
+      "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "head_time": 1793372720,
+      "locked_at": "2026-12-08"
+    },
+    "gin": {
+      "url": "https://github.com/gin-gonic/gin.git",
+      "sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+      "head_time": 1795852176,
+      "locked_at": "2026-12-08"
+    },
+    "jekyll": {
+      "url": "https://github.com/jekyll/jekyll.git",
+      "sha": "97c3bdc822df9d5bea4c269b29a28de5a5e29d70",
+      "head_time": 1791917017,
+      "locked_at": "2026-12-08"
+    },
+    "junit4": {
+      "url": "https://github.com/junit-team/junit4.git",
+      "sha": "890f3c972647de378f25e7271d8fbbd9d3456b79",
+      "head_time": 1786596410,
+      "locked_at": "2026-12-08"
+    },
+    "okhttp": {
+      "url": "https://github.com/square/okhttp.git",
+      "sha": "86886b5856552ad9f2a1276521b39ca8d767da8a",
+      "head_time": 1796656818,
+      "locked_at": "2026-12-08"
+    },
+    "requests": {
+      "url": "https://github.com/psf/requests.git",
+      "sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "head_time": 1796338565,
+      "locked_at": "2026-12-08"
+    },
+    "ripgrep": {
+      "url": "https://github.com/BurntSushi/ripgrep.git",
+      "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "head_time": 1795532221,
+      "locked_at": "2026-12-08"
+    },
+    "sinatra": {
+      "url": "https://github.com/sinatra/sinatra.git",
+      "sha": "2e3f79139154b8bfdaad7ad516f35dcb0e70446a",
+      "head_time": 1795010669,
+      "locked_at": "2026-12-08"
+    }
+  }
+}

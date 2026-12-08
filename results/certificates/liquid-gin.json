@@ -1,0 +1,71 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:gin --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "15216a0883d1..eb4d4b52e5a0",
+    "data_sha256": "b413a5ab49e2a44444f2e4619e63c5fb9023eca565d94d90499b1e5508bceb97",
+    "repo": "corpus:gin"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.0989023,
+    "split_unix": 1735689600,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 66.0,
+        "commits": 139,
+        "multi_unit_deploys": 0.107914,
+        "units": 11
+      },
+      "baseline:monolith": {
+        "blast_radius": 220.0,
+        "commits": 139,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 116.108,
+        "commits": 139,
+        "multi_unit_deploys": 0.0791367,
+        "units": 9
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        "binding",
+        "render"
+      ],
+      [
+        ".github"
+      ],
+      [
+        "Godeps"
+      ],
+      [
+        "docs"
+      ],
+      [
+        "examples"
+      ],
+      [
+        "ginS"
+      ],
+      [
+        "internal"
+      ],
+      [
+        "testdata"
+      ],
+      [
+        "tools"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "0e3c22baf7cf52dd97d69fc57115881173c71bf30c3e3ebb8691f242c694e3d8",
+  "verdict": "pass"
+}

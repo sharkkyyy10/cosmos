@@ -34,17 +34,33 @@ def tokenize(text: str) -> list[str]:
     return [w.lower() for w in _SPLIT.findall(text) if len(w) > 1]
 
 
+_TF_CACHE: dict[str, tuple[Counter[str], int]] = {}
+
+
+def _term_counts(name: str, text: str, key: str | None) -> tuple[Counter[str], int]:
+    if key is not None and key in _TF_CACHE:
+        return _TF_CACHE[key]
+    toks = tokenize(name) + tokenize(text)
+    out = (Counter(toks), len(toks))
+    if key is not None:
+        if len(_TF_CACHE) > 200_000:
+            _TF_CACHE.clear()
+        _TF_CACHE[key] = out
+    return out
+
+
 class BM25:
-    def __init__(self, docs: Mapping[str, str], k1: float = 1.2, b: float = 0.75) -> None:
+    def __init__(
+        self, docs: Mapping[str, str], k1: float = 1.2, b: float = 0.75, keys: Mapping[str, str] | None = None
+    ) -> None:
         self.k1, self.b = k1, b
         self.tf: dict[str, Counter[str]] = {}
         self.len: dict[str, int] = {}
         df: Counter[str] = Counter()
         for name, text in docs.items():
-            toks = tokenize(name) + tokenize(text)
-            c = Counter(toks)
+            c, n = _term_counts(name, text, None if keys is None else f"{name}@{keys[name]}")
             self.tf[name] = c
-            self.len[name] = len(toks)
+            self.len[name] = n
             df.update(c.keys())
         n = max(len(docs), 1)
         self.avg = sum(self.len.values()) / n if docs else 1.0
@@ -111,6 +127,7 @@ class Task:
     targets: tuple[str, ...]  # touched paths that existed before the commit
     last_change: dict[str, int]  # path -> unix time of last change before the commit
     history: list[Commit]  # every commit before this one
+    bm25: dict[str, float] | None = None
 
 
 def build_tasks(repo: Path, commits: Sequence[Commit], start: int, limit: int | None = None) -> list[Task]:
@@ -151,9 +168,19 @@ def greedy_files(task: Task, order: Sequence[str], budget: int, blobs: BlobReade
     return pack
 
 
+def task_docs(task: Task, blobs: BlobReader) -> dict[str, str]:
+    return {p: blobs.read(b).decode("utf-8", errors="replace") for p, b in task.tree.items()}
+
+
+def task_bm25(task: Task, blobs: BlobReader) -> dict[str, float]:
+    """BM25 scores of every file in the task's tree against its message (cached on the task)."""
+    if task.bm25 is None:
+        task.bm25 = BM25(task_docs(task, blobs), keys=task.tree).scores(task.commit.msg)
+    return task.bm25
+
+
 def baseline_bm25(task: Task, budget: int, blobs: BlobReader) -> Pack:
-    docs = {p: blobs.read(b).decode("utf-8", errors="replace") for p, b in task.tree.items()}
-    s = BM25(docs).scores(task.commit.msg)
+    s = task_bm25(task, blobs)
     order = sorted(task.tree, key=lambda p: (-s[p], p))
     return greedy_files(task, order, budget, blobs)
 
@@ -224,8 +251,8 @@ class Ours:
 
     def __call__(self, task: Task, budget: int, blobs: BlobReader) -> Pack:
         self._learn_until(len(task.history))
-        docs = {p: blobs.read(b).decode("utf-8", errors="replace") for p, b in task.tree.items()}
-        bm = BM25(docs).scores(task.commit.msg)
+        docs = task_docs(task, blobs)
+        bm = task_bm25(task, blobs)
         top = max(bm.values(), default=0.0) or 1.0
         hits = sorted(docs, key=lambda p: (-bm[p], p))[:TOP_HITS]
         score: dict[str, float] = {}

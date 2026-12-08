@@ -1,5 +1,5 @@
 {
-  "start_index": 6,
+  "start_index": 5,
   "files": 76,
   "every": 1,
   "questions_per_step": 4,
@@ -9,49 +9,50 @@
       "accuracy": 1.0,
       "ci_low": 1.0,
       "ci_high": 1.0,
-      "tokens": 435628,
-      "questions": 7812
+      "tokens": 436613,
+      "questions": 7816
     },
     {
       "method": "baseline:always-reread",
       "accuracy": 1.0,
       "ci_low": 1.0,
       "ci_high": 1.0,
-      "tokens": 1384056,
-      "questions": 7812
+      "tokens": 1384485,
+      "questions": 7816
     },
     {
       "method": "baseline:age-ttl",
-      "accuracy": 0.992063,
-      "ci_low": 0.990012,
-      "ci_high": 0.993984,
-      "tokens": 663740,
-      "questions": 7812
+      "accuracy": 0.992068,
+      "ci_low": 0.989893,
+      "ci_high": 0.993987,
+      "tokens": 663829,
+      "questions": 7816
     },
     {
       "method": "baseline:never-reread",
-      "accuracy": 0.290707,
-      "ci_low": 0.280594,
-      "ci_high": 0.300698,
+      "accuracy": 0.289278,
+      "ci_low": 0.279043,
+      "ci_high": 0.299258,
       "tokens": 0,
-      "questions": 7812
+      "questions": 7816
     }
   ],
   "accuracy_vs_always": 1.0,
-  "token_share_vs_always": 0.314747,
+  "token_share_vs_always": 0.315361,
   "ours_reads": {
-    "full": 818,
-    "diff": 3589
+    "full": 819,
+    "diff": 3603
   },
   "store": {
     "facts": 955,
     "files": 76,
     "levels": {
       "L1": 80,
-      "L2": 271,
-      "L3": 604
+      "L2": 256,
+      "L3": 619
     },
-    "stale": 351
+    "stale": 336,
+    "total_z_bits": 10201.9
   },
   "by_rate": [
     {
@@ -60,21 +61,21 @@
         {
           "method": "ours",
           "accuracy": 1.0,
-          "tokens": 435628
+          "tokens": 436613
         },
         {
           "method": "baseline:always-reread",
           "accuracy": 1.0,
-          "tokens": 1384056
+          "tokens": 1384485
         },
         {
           "method": "baseline:age-ttl",
-          "accuracy": 0.992063,
-          "tokens": 663740
+          "accuracy": 0.992068,
+          "tokens": 663829
         },
         {
           "method": "baseline:never-reread",
-          "accuracy": 0.290707,
+          "accuracy": 0.289278,
           "tokens": 0
         }
       ]
@@ -85,21 +86,21 @@
         {
           "method": "ours",
           "accuracy": 1.0,
-          "tokens": 303305
+          "tokens": 303627
         },
         {
           "method": "baseline:always-reread",
           "accuracy": 1.0,
-          "tokens": 457140
+          "tokens": 456953
         },
         {
           "method": "baseline:age-ttl",
           "accuracy": 0.99616,
-          "tokens": 332957
+          "tokens": 332827
         },
         {
           "method": "baseline:never-reread",
-          "accuracy": 0.285714,
+          "accuracy": 0.284562,
           "tokens": 0
         }
       ]
@@ -110,21 +111,21 @@
         {
           "method": "ours",
           "accuracy": 1.0,
-          "tokens": 141082
+          "tokens": 141752
         },
         {
           "method": "baseline:always-reread",
           "accuracy": 1.0,
-          "tokens": 136293
+          "tokens": 136260
         },
         {
           "method": "baseline:age-ttl",
           "accuracy": 0.998718,
-          "tokens": 121432
+          "tokens": 121399
         },
         {
           "method": "baseline:never-reread",
-          "accuracy": 0.29359,
+          "accuracy": 0.292308,
           "tokens": 0
         }
       ]

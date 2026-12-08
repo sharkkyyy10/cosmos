@@ -1,0 +1,79 @@
+{
+  "split_unix": 1735689600,
+  "train_commits": 3717,
+  "files": 499,
+  "movable_files": 499,
+  "weather": "hawkes",
+  "future_samples": 200,
+  "passes": 11,
+  "forecast_objective_bits": {
+    "as-built": 7283.7,
+    "co-change": 7250.94,
+    "windtunnel": 6399.84
+  },
+  "candidates": [
+    {
+      "candidate": "as-built",
+      "modules": 14,
+      "map_bits": 1906.87,
+      "bits_per_commit": {
+        "mean": 29.3345,
+        "ci_low": 22.8749,
+        "ci_high": 38.4392
+      },
+      "locality": {
+        "mean": 0.469388,
+        "ci_low": 0.346939,
+        "ci_high": 0.612245
+      },
+      "modules_per_commit": {
+        "mean": 1.97959,
+        "ci_low": 1.67347,
+        "ci_high": 2.30663
+      },
+      "test_commits": 49
+    },
+    {
+      "candidate": "co-change",
+      "modules": 12,
+      "map_bits": 1795.9,
+      "bits_per_commit": {
+        "mean": 30.0367,
+        "ci_low": 23.201,
+        "ci_high": 39.0917
+      },
+      "locality": {
+        "mean": 0.653061,
+        "ci_low": 0.530612,
+        "ci_high": 0.77551
+      },
+      "modules_per_commit": {
+        "mean": 1.38776,
+        "ci_low": 1.22449,
+        "ci_high": 1.55102
+      },
+      "test_commits": 49
+    },
+    {
+      "candidate": "windtunnel",
+      "modules": 12,
+      "map_bits": 1795.9,
+      "bits_per_commit": {
+        "mean": 26.3982,
+        "ci_low": 19.663,
+        "ci_high": 33.8312
+      },
+      "locality": {
+        "mean": 0.530612,
+        "ci_low": 0.387755,
+        "ci_high": 0.673469
+      },
+      "modules_per_commit": {
+        "mean": 1.87755,
+        "ci_low": 1.53061,
+        "ci_high": 2.2449
+      },
+      "test_commits": 49
+    }
+  ]
+}

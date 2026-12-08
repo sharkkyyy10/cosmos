@@ -1,0 +1,130 @@
+{
+  "claim": "Event Horizon is above BM25 at the two smallest budgets (non-overlapping 95% CIs)",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "horizon",
+  "quick": false,
+  "result": {
+    "points": {
+      "baseline:bm25": {
+        "1000": {
+          "budget": 1000,
+          "ci_high": 0.155508,
+          "ci_low": 0.122508,
+          "n": 1263,
+          "quality": 0.138666
+        },
+        "16000": {
+          "budget": 16000,
+          "ci_high": 0.523947,
+          "ci_low": 0.474548,
+          "n": 1263,
+          "quality": 0.498456
+        },
+        "2000": {
+          "budget": 2000,
+          "ci_high": 0.22888,
+          "ci_low": 0.191664,
+          "n": 1263,
+          "quality": 0.210148
+        },
+        "4000": {
+          "budget": 4000,
+          "ci_high": 0.380391,
+          "ci_low": 0.331303,
+          "n": 1263,
+          "quality": 0.355596
+        },
+        "8000": {
+          "budget": 8000,
+          "ci_high": 0.454606,
+          "ci_low": 0.40282,
+          "n": 1263,
+          "quality": 0.429662
+        }
+      },
+      "baseline:recency": {
+        "1000": {
+          "budget": 1000,
+          "ci_high": 0.098643,
+          "ci_low": 0.072557,
+          "n": 1263,
+          "quality": 0.085443
+        },
+        "16000": {
+          "budget": 16000,
+          "ci_high": 0.384352,
+          "ci_low": 0.334148,
+          "n": 1263,
+          "quality": 0.360438
+        },
+        "2000": {
+          "budget": 2000,
+          "ci_high": 0.152216,
+          "ci_low": 0.119434,
+          "n": 1263,
+          "quality": 0.135516
+        },
+        "4000": {
+          "budget": 4000,
+          "ci_high": 0.263817,
+          "ci_low": 0.220332,
+          "n": 1263,
+          "quality": 0.242746
+        },
+        "8000": {
+          "budget": 8000,
+          "ci_high": 0.322122,
+          "ci_low": 0.275943,
+          "n": 1263,
+          "quality": 0.298878
+        }
+      },
+      "ours": {
+        "1000": {
+          "budget": 1000,
+          "ci_high": 0.173511,
+          "ci_low": 0.140169,
+          "n": 1263,
+          "quality": 0.157238
+        },
+        "16000": {
+          "budget": 16000,
+          "ci_high": 0.579588,
+          "ci_low": 0.53175,
+          "n": 1263,
+          "quality": 0.555192
+        },
+        "2000": {
+          "budget": 2000,
+          "ci_high": 0.267732,
+          "ci_low": 0.225889,
+          "n": 1263,
+          "quality": 0.24714
+        },
+        "4000": {
+          "budget": 4000,
+          "ci_high": 0.393842,
+          "ci_low": 0.346874,
+          "n": 1263,
+          "quality": 0.368872
+        },
+        "8000": {
+          "budget": 8000,
+          "ci_high": 0.485345,
+          "ci_low": 0.436457,
+          "n": 1263,
+          "quality": 0.459886
+        }
+      }
+    }
+  },
+  "seed": 7,
+  "sha256": "79aaff80a5dd8e107911f4d4bc6a37d91466bfaaf5e0f9cd42209190c153cffd",
+  "verdict": "negative"
+}

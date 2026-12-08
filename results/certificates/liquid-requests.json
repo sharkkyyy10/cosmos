@@ -1,0 +1,79 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:requests --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "e7615cbc6b4a..76dfda3dbbe3",
+    "data_sha256": "3e97f719a9bd7feec85aa6254929d5643d6080521cb52cb3b5ba9d91b55433ca",
+    "repo": "corpus:requests"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.0851596,
+    "split_unix": 1735689600,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 41.8108,
+        "commits": 37,
+        "multi_unit_deploys": 0.135135,
+        "units": 13
+      },
+      "baseline:monolith": {
+        "blast_radius": 471.0,
+        "commits": 37,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 57.8649,
+        "commits": 37,
+        "multi_unit_deploys": 0.108108,
+        "units": 12
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        "."
+      ],
+      [
+        ".github"
+      ],
+      [
+        ".idea"
+      ],
+      [
+        ".vscode"
+      ],
+      [
+        "_appveyor"
+      ],
+      [
+        "_azure-pipelines"
+      ],
+      [
+        "debian"
+      ],
+      [
+        "docs"
+      ],
+      [
+        "ext"
+      ],
+      [
+        "requests"
+      ],
+      [
+        "src",
+        "tests"
+      ],
+      [
+        "testserver"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "48894efb9f8e78a2efa92a0932dce4b1e711ca7165f35440bab6723773de8639",
+  "verdict": "pass"
+}

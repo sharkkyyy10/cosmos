@@ -1,0 +1,650 @@
+{
+  "repos": [
+    {
+      "repo": "requests",
+      "sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "test_year": 2025,
+      "commits": 4850,
+      "train": 4699,
+      "test": 40,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "flask",
+      "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "test_year": 2025,
+      "commits": 3825,
+      "train": 3717,
+      "test": 51,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "express",
+      "sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "test_year": 2025,
+      "commits": 5692,
+      "train": 5509,
+      "test": 102,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "sinatra",
+      "sha": "2e3f79139154b8bfdaad7ad516f35dcb0e70446a",
+      "test_year": 2024,
+      "commits": 3712,
+      "train": 3608,
+      "test": 48,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "junit4",
+      "sha": "890f3c972647de378f25e7271d8fbbd9d3456b79",
+      "test_year": 2021,
+      "commits": 2111,
+      "train": 2047,
+      "test": 37,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "negative",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "negative"
+      }
+    },
+    {
+      "repo": "okhttp",
+      "sha": "86886b5856552ad9f2a1276521b39ca8d767da8a",
+      "test_year": 2025,
+      "commits": 4671,
+      "train": 3840,
+      "test": 402,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "ripgrep",
+      "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "test_year": 2025,
+      "commits": 2315,
+      "train": 1988,
+      "test": 155,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "pass",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "axum",
+      "sha": "fc42041259aa0d72320be2ef7b313a3a1fbc648e",
+      "test_year": 2025,
+      "commits": 2043,
+      "train": 1553,
+      "test": 270,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "cobra",
+      "sha": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "test_year": 2025,
+      "commits": 989,
+      "train": 943,
+      "test": 41,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "gin",
+      "sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+      "test_year": 2025,
+      "commits": 1791,
+      "train": 1569,
+      "test": 143,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "jekyll",
+      "sha": "97c3bdc822df9d5bea4c269b29a28de5a5e29d70",
+      "test_year": 2025,
+      "commits": 9798,
+      "train": 9719,
+      "test": 55,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    },
+    {
+      "repo": "click",
+      "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "test_year": 2025,
+      "commits": 2188,
+      "train": 1701,
+      "test": 249,
+      "verdicts": {
+        "weather": "pass",
+        "windtunnel": "pass",
+        "limit": "pass",
+        "hubble": "pass",
+        "holes": "pass",
+        "redshift": "pass",
+        "strata": "pass",
+        "horizon": "negative",
+        "liquid": "pass"
+      }
+    }
+  ],
+  "verdicts": {
+    "weather": "pass",
+    "windtunnel": "pass",
+    "limit": "negative",
+    "hubble": "negative",
+    "holes": "pass",
+    "redshift": "pass",
+    "strata": "pass",
+    "horizon": "negative",
+    "liquid": "pass",
+    "unification": "negative"
+  },
+  "results": {
+    "weather": {
+      "hawkes_minus_poisson_per_event": [
+        2.88779,
+        1.57358,
+        4.40703
+      ],
+      "repos_hawkes_wins": 12,
+      "lastyear_minus_resample_brier": [
+        -0.0022912,
+        -0.00344069,
+        -0.00121604
+      ],
+      "repos_resample_wins": 1
+    },
+    "windtunnel": {
+      "cochange_minus_windtunnel_bits": [
+        2.67731,
+        1.80552,
+        3.52921
+      ],
+      "repos_won": 12,
+      "per_repo": {
+        "requests": {
+          "as-built": 15.4212,
+          "co-change": 15.5488,
+          "windtunnel": 14.3686
+        },
+        "flask": {
+          "as-built": 29.3345,
+          "co-change": 30.0367,
+          "windtunnel": 26.3982
+        },
+        "express": {
+          "as-built": 18.1495,
+          "co-change": 18.9935,
+          "windtunnel": 16.7465
+        },
+        "sinatra": {
+          "as-built": 27.3585,
+          "co-change": 25.6662,
+          "windtunnel": 22.8876
+        },
+        "junit4": {
+          "as-built": 26.3852,
+          "co-change": 24.9618,
+          "windtunnel": 24.1274
+        },
+        "okhttp": {
+          "as-built": 27.0224,
+          "co-change": 29.4272,
+          "windtunnel": 24.849
+        },
+        "ripgrep": {
+          "as-built": 21.4418,
+          "co-change": 19.4638,
+          "windtunnel": 16.8276
+        },
+        "axum": {
+          "as-built": 25.5743,
+          "co-change": 27.1353,
+          "windtunnel": 23.4146
+        },
+        "cobra": {
+          "as-built": 15.0991,
+          "co-change": 13.5938,
+          "windtunnel": 12.592
+        },
+        "gin": {
+          "as-built": 18.2228,
+          "co-change": 16.4774,
+          "windtunnel": 14.2402
+        },
+        "jekyll": {
+          "as-built": 16.922,
+          "co-change": 19.062,
+          "windtunnel": 13.0382
+        },
+        "click": {
+          "as-built": 15.7072,
+          "co-change": 14.8255,
+          "windtunnel": 13.5744
+        }
+      }
+    },
+    "limit": {
+      "spearman_rho": 0.167832,
+      "repos": 12,
+      "per_repo": {
+        "requests": [
+          60.7479,
+          0.135135
+        ],
+        "flask": [
+          74.0268,
+          0.530612
+        ],
+        "express": [
+          31.3561,
+          0.115789
+        ],
+        "sinatra": [
+          78.1023,
+          0.416667
+        ],
+        "junit4": [
+          65.6156,
+          0.0
+        ],
+        "okhttp": [
+          41.9408,
+          0.219949
+        ],
+        "ripgrep": [
+          37.7539,
+          0.396104
+        ],
+        "axum": [
+          170.22,
+          0.350746
+        ],
+        "cobra": [
+          78.5765,
+          0.175
+        ],
+        "gin": [
+          48.3847,
+          0.107914
+        ],
+        "jekyll": [
+          239.768,
+          0.148148
+        ],
+        "click": [
+          40.8941,
+          0.186667
+        ]
+      }
+    },
+    "hubble": {
+      "auc": 0.548457,
+      "boundaries": 768,
+      "positives": 340
+    },
+    "holes": {
+      "holes": 8,
+      "random_cycles": 1400,
+      "hole_filler_rate": 0.125,
+      "random_filler_rate": 0.000714286,
+      "enrichment": 175.0,
+      "enrichment_infinite": false,
+      "permutation_p": 0.014985
+    },
+    "redshift": {
+      "accuracy_ratio": [
+        0.999892,
+        0.999677,
+        1.0
+      ],
+      "token_share": [
+        0.17247,
+        0.118228,
+        0.232108
+      ],
+      "repos": 11
+    },
+    "strata": {
+      "strata_bytes": 32677895,
+      "git_gc_bytes": 73264326,
+      "zstd_tar_bytes": 35248528,
+      "repos_smaller_than_gc": 12,
+      "repos_smaller_than_tar": 12
+    },
+    "horizon": {
+      "points": {
+        "ours": {
+          "1000": {
+            "budget": 1000,
+            "quality": 0.157238,
+            "ci_low": 0.140169,
+            "ci_high": 0.173511,
+            "n": 1263
+          },
+          "2000": {
+            "budget": 2000,
+            "quality": 0.24714,
+            "ci_low": 0.225889,
+            "ci_high": 0.267732,
+            "n": 1263
+          },
+          "4000": {
+            "budget": 4000,
+            "quality": 0.368872,
+            "ci_low": 0.346874,
+            "ci_high": 0.393842,
+            "n": 1263
+          },
+          "8000": {
+            "budget": 8000,
+            "quality": 0.459886,
+            "ci_low": 0.436457,
+            "ci_high": 0.485345,
+            "n": 1263
+          },
+          "16000": {
+            "budget": 16000,
+            "quality": 0.555192,
+            "ci_low": 0.53175,
+            "ci_high": 0.579588,
+            "n": 1263
+          }
+        },
+        "baseline:bm25": {
+          "1000": {
+            "budget": 1000,
+            "quality": 0.138666,
+            "ci_low": 0.122508,
+            "ci_high": 0.155508,
+            "n": 1263
+          },
+          "2000": {
+            "budget": 2000,
+            "quality": 0.210148,
+            "ci_low": 0.191664,
+            "ci_high": 0.22888,
+            "n": 1263
+          },
+          "4000": {
+            "budget": 4000,
+            "quality": 0.355596,
+            "ci_low": 0.331303,
+            "ci_high": 0.380391,
+            "n": 1263
+          },
+          "8000": {
+            "budget": 8000,
+            "quality": 0.429662,
+            "ci_low": 0.40282,
+            "ci_high": 0.454606,
+            "n": 1263
+          },
+          "16000": {
+            "budget": 16000,
+            "quality": 0.498456,
+            "ci_low": 0.474548,
+            "ci_high": 0.523947,
+            "n": 1263
+          }
+        },
+        "baseline:recency": {
+          "1000": {
+            "budget": 1000,
+            "quality": 0.085443,
+            "ci_low": 0.072557,
+            "ci_high": 0.098643,
+            "n": 1263
+          },
+          "2000": {
+            "budget": 2000,
+            "quality": 0.135516,
+            "ci_low": 0.119434,
+            "ci_high": 0.152216,
+            "n": 1263
+          },
+          "4000": {
+            "budget": 4000,
+            "quality": 0.242746,
+            "ci_low": 0.220332,
+            "ci_high": 0.263817,
+            "n": 1263
+          },
+          "8000": {
+            "budget": 8000,
+            "quality": 0.298878,
+            "ci_low": 0.275943,
+            "ci_high": 0.322122,
+            "n": 1263
+          },
+          "16000": {
+            "budget": 16000,
+            "quality": 0.360438,
+            "ci_low": 0.334148,
+            "ci_high": 0.384352,
+            "n": 1263
+          }
+        }
+      }
+    },
+    "liquid": {
+      "multi_unit_deploys": {
+        "liquid": 0.0703365,
+        "baseline:directories": 0.231894,
+        "baseline:monolith": 0.0
+      },
+      "blast_radius": {
+        "liquid": 437.966,
+        "baseline:directories": 139.697,
+        "baseline:monolith": 596.75
+      }
+    },
+    "unification": {
+      "metrics": {
+        "redshift_tokens_per_correct_answer": {
+          "better": "lower",
+          "unified": [
+            447.797,
+            265.495,
+            638.813
+          ],
+          "separate": [
+            878.298,
+            553.692,
+            1240.33
+          ],
+          "paired_difference": [
+            -430.501,
+            -803.103,
+            -59.0883
+          ],
+          "unified_wins": false,
+          "repos": 11
+        },
+        "strata_bits_per_commit": {
+          "better": "lower",
+          "unified": [
+            6283.39,
+            3782.48,
+            10178.4
+          ],
+          "separate": [
+            6766.85,
+            4355.06,
+            10602.9
+          ],
+          "paired_difference": [
+            -483.464,
+            -596.699,
+            -377.536
+          ],
+          "unified_wins": false,
+          "repos": 12
+        },
+        "horizon_support_recall_at_1000": {
+          "better": "higher",
+          "unified": [
+            0.171771,
+            0.135791,
+            0.210831
+          ],
+          "separate": [
+            0.176793,
+            0.126147,
+            0.236614
+          ],
+          "paired_difference": [
+            -0.00502175,
+            -0.0553501,
+            0.0359361
+          ],
+          "unified_wins": false,
+          "repos": 12
+        },
+        "windtunnel_heldout_bits_per_commit": {
+          "better": "lower",
+          "unified": [
+            18.5887,
+            15.9528,
+            21.4696
+          ],
+          "separate": [
+            21.266,
+            18.1201,
+            24.6769
+          ],
+          "paired_difference": [
+            -2.67731,
+            -3.5795,
+            -1.8745
+          ],
+          "unified_wins": false,
+          "repos": 12
+        },
+        "liquid_multi_unit_deploys": {
+          "better": "lower",
+          "unified": [
+            0.0703365,
+            0.031431,
+            0.120948
+          ],
+          "separate": [
+            0.231894,
+            0.153485,
+            0.322359
+          ],
+          "paired_difference": [
+            -0.161558,
+            -0.256747,
+            -0.0873674
+          ],
+          "unified_wins": true,
+          "repos": 12
+        }
+      },
+      "wins": 1
+    }
+  }
+}

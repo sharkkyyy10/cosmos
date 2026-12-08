@@ -1,0 +1,3225 @@
+{
+  "claim": "Diffusion-scale partitions show plateaus at the natural scales of the codebase",
+  "command": "cosmos hubble corpus:okhttp --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "0c4790dafaf6..86886b585655",
+    "data_sha256": "e94e077b3e8426eea2f7cbf7fc1567002c928ed96033e8ef49b50055a7c21be1",
+    "repo": "corpus:okhttp"
+  },
+  "kind": "hubble",
+  "quick": false,
+  "result": {
+    "boundaries": [
+      {
+        "a": ".github",
+        "b": "buildSrc",
+        "cosmetic": true,
+        "coupling": 0.13,
+        "persistence": 0.0
+      },
+      {
+        "a": ".github",
+        "b": "gradle",
+        "cosmetic": true,
+        "coupling": 0.755,
+        "persistence": 0.0
+      },
+      {
+        "a": ".github",
+        "b": "native-image-tests",
+        "cosmetic": true,
+        "coupling": 0.445,
+        "persistence": 0.0
+      },
+      {
+        "a": ".github",
+        "b": "okhttp-coroutines",
+        "cosmetic": true,
+        "coupling": 0.085,
+        "persistence": 0.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-android-support",
+        "cosmetic": true,
+        "coupling": 21.2,
+        "persistence": 0.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-apache",
+        "cosmetic": true,
+        "coupling": 9.405,
+        "persistence": 0.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-hpacktests",
+        "cosmetic": true,
+        "coupling": 5.23,
+        "persistence": 0.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-tests",
+        "cosmetic": true,
+        "coupling": 17.2,
+        "persistence": 0.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okio",
+        "cosmetic": true,
+        "coupling": 0.11,
+        "persistence": 0.0
+      },
+      {
+        "a": "build-logic",
+        "b": "buildSrc",
+        "cosmetic": true,
+        "coupling": 0.4,
+        "persistence": 0.0
+      },
+      {
+        "a": "build-logic",
+        "b": "gradle",
+        "cosmetic": true,
+        "coupling": 0.26,
+        "persistence": 0.0
+      },
+      {
+        "a": "build-logic",
+        "b": "mockwebserver-deprecated",
+        "cosmetic": true,
+        "coupling": 0.48,
+        "persistence": 0.0
+      },
+      {
+        "a": "build-logic",
+        "b": "mockwebserver-junit4",
+        "cosmetic": true,
+        "coupling": 0.145,
+        "persistence": 0.0
+      },
+      {
+        "a": "build-logic",
+        "b": "mockwebserver-junit5",
+        "cosmetic": true,
+        "coupling": 0.145,
+        "persistence": 0.0
+      },
+      {
+        "a": "build-logic",
+        "b": "native-image-tests",
+        "cosmetic": true,
+        "coupling": 0.22,
+        "persistence": 0.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "gradle",
+        "cosmetic": true,
+        "coupling": 0.16,
+        "persistence": 0.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "mockwebserver-deprecated",
+        "cosmetic": true,
+        "coupling": 0.145,
+        "persistence": 0.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "mockwebserver-junit4",
+        "cosmetic": true,
+        "coupling": 0.25,
+        "persistence": 0.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "mockwebserver-junit5",
+        "cosmetic": true,
+        "coupling": 0.325,
+        "persistence": 0.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "native-image-tests",
+        "cosmetic": true,
+        "coupling": 0.555,
+        "persistence": 0.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-coroutines",
+        "cosmetic": true,
+        "coupling": 0.085,
+        "persistence": 0.0
+      },
+      {
+        "a": "gradle",
+        "b": "mockwebserver-deprecated",
+        "cosmetic": true,
+        "coupling": 0.53,
+        "persistence": 0.0
+      },
+      {
+        "a": "gradle",
+        "b": "mockwebserver-junit4",
+        "cosmetic": true,
+        "coupling": 0.28,
+        "persistence": 0.0
+      },
+      {
+        "a": "gradle",
+        "b": "mockwebserver-junit5",
+        "cosmetic": true,
+        "coupling": 0.28,
+        "persistence": 0.0
+      },
+      {
+        "a": "gradle",
+        "b": "native-image-tests",
+        "cosmetic": true,
+        "coupling": 0.52,
+        "persistence": 0.0
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-coroutines",
+        "cosmetic": true,
+        "coupling": 0.42,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "mockwebserver-junit4",
+        "cosmetic": true,
+        "coupling": 0.835,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "mockwebserver-junit5",
+        "cosmetic": true,
+        "coupling": 0.835,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "mockwebserver-junit5",
+        "cosmetic": true,
+        "coupling": 0.825,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "native-image-tests",
+        "cosmetic": true,
+        "coupling": 0.395,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-coroutines",
+        "cosmetic": true,
+        "coupling": 0.07,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "native-image-tests",
+        "cosmetic": true,
+        "coupling": 0.47,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-coroutines",
+        "cosmetic": true,
+        "coupling": 0.155,
+        "persistence": 0.0
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-coroutines",
+        "cosmetic": true,
+        "coupling": 0.15,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-apache",
+        "cosmetic": true,
+        "coupling": 10.91,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-hpacktests",
+        "cosmetic": true,
+        "coupling": 6.45,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-tests",
+        "cosmetic": true,
+        "coupling": 21.325,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-hpacktests",
+        "cosmetic": true,
+        "coupling": 2.59,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-tests",
+        "cosmetic": true,
+        "coupling": 11.65,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-tests",
+        "cosmetic": true,
+        "coupling": 7.875,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "okio",
+        "cosmetic": true,
+        "coupling": 13.045,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "src",
+        "cosmetic": true,
+        "coupling": 2.505,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-urlconnection",
+        "b": "okio",
+        "cosmetic": true,
+        "coupling": 3.2,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-urlconnection",
+        "b": "src",
+        "cosmetic": true,
+        "coupling": 3.54,
+        "persistence": 0.0
+      },
+      {
+        "a": "okhttp-ws",
+        "b": "okhttp-ws-tests",
+        "cosmetic": true,
+        "coupling": 3.315,
+        "persistence": 0.0
+      },
+      {
+        "a": "okio",
+        "b": "src",
+        "cosmetic": true,
+        "coupling": 1.705,
+        "persistence": 0.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-coroutines",
+        "cosmetic": true,
+        "coupling": 0.63,
+        "persistence": 0.09375
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 37.57,
+        "persistence": 0.375
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 26.9,
+        "persistence": 0.375
+      },
+      {
+        "a": "android-test",
+        "b": "native-image-tests",
+        "cosmetic": false,
+        "coupling": 0.305,
+        "persistence": 0.40625
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 3.4,
+        "persistence": 0.40625
+      },
+      {
+        "a": ".",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 1.625,
+        "persistence": 0.4375
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-coroutines",
+        "cosmetic": false,
+        "coupling": 0.21,
+        "persistence": 0.46875
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 1.165,
+        "persistence": 0.46875
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 13.645,
+        "persistence": 0.46875
+      },
+      {
+        "a": ".github",
+        "b": "android-test",
+        "cosmetic": false,
+        "coupling": 0.615,
+        "persistence": 0.5625
+      },
+      {
+        "a": ".github",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 1.3,
+        "persistence": 0.5625
+      },
+      {
+        "a": ".github",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.145,
+        "persistence": 0.5625
+      },
+      {
+        "a": ".github",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 0.29,
+        "persistence": 0.5625
+      },
+      {
+        "a": ".github",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.145,
+        "persistence": 0.5625
+      },
+      {
+        "a": ".github",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 0.17,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "build-logic",
+        "cosmetic": false,
+        "coupling": 0.05,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "buildSrc",
+        "cosmetic": false,
+        "coupling": 0.245,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "gradle",
+        "cosmetic": false,
+        "coupling": 0.325,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "mockwebserver",
+        "cosmetic": false,
+        "coupling": 2.945,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "mockwebserver-deprecated",
+        "cosmetic": false,
+        "coupling": 0.88,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "mockwebserver-junit4",
+        "cosmetic": false,
+        "coupling": 0.115,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "mockwebserver-junit5",
+        "cosmetic": false,
+        "coupling": 0.115,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 31.075,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 0.375,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 2.095,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 2.275,
+        "persistence": 0.5625
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 1.71,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "mockwebserver",
+        "cosmetic": false,
+        "coupling": 0.52,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 5.445,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 0.395,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.485,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 0.71,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.53,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 0.31,
+        "persistence": 0.5625
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.975,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "mockwebserver",
+        "cosmetic": false,
+        "coupling": 0.295,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 1.77,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 0.22,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.22,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 0.22,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.33,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 0.31,
+        "persistence": 0.5625
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.22,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "mockwebserver",
+        "cosmetic": false,
+        "coupling": 0.33,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 4.975,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 0.28,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.65,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 0.925,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.67,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 0.86,
+        "persistence": 0.5625
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.63,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver",
+        "b": "mockwebserver-deprecated",
+        "cosmetic": false,
+        "coupling": 12.505,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver",
+        "b": "mockwebserver-junit4",
+        "cosmetic": false,
+        "coupling": 0.72,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver",
+        "b": "mockwebserver-junit5",
+        "cosmetic": false,
+        "coupling": 0.72,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver",
+        "b": "native-image-tests",
+        "cosmetic": false,
+        "coupling": 0.88,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-coroutines",
+        "cosmetic": false,
+        "coupling": 1.125,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "native-image-tests",
+        "cosmetic": false,
+        "coupling": 0.725,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 49.92,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 1.785,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 1.95,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 3.27,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 1.96,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 0.72,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.95,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 0.95,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.83,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 0.415,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.72,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 2.975,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 0.72,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.95,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 0.95,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.83,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 0.415,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.72,
+        "persistence": 0.5625
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 8.03,
+        "persistence": 0.5625
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 0.93,
+        "persistence": 0.5625
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 1.125,
+        "persistence": 0.5625
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 1.055,
+        "persistence": 0.5625
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.79,
+        "persistence": 0.5625
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 1.81,
+        "persistence": 0.5625
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.75,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-coroutines",
+        "cosmetic": false,
+        "coupling": 21.595,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-coroutines",
+        "cosmetic": false,
+        "coupling": 0.425,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 3.225,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 4.3,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-coroutines",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.545,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-coroutines",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 0.52,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-coroutines",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.445,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-coroutines",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 0.705,
+        "persistence": 0.5625
+      },
+      {
+        "a": "okhttp-coroutines",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.655,
+        "persistence": 0.5625
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 4.155,
+        "persistence": 0.59375
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 4.175,
+        "persistence": 0.59375
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 15.665,
+        "persistence": 0.59375
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 10.65,
+        "persistence": 0.59375
+      },
+      {
+        "a": "benchmarks",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 9.48,
+        "persistence": 0.625
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 20.605,
+        "persistence": 0.625
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.78,
+        "persistence": 0.625
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 3.78,
+        "persistence": 0.625
+      },
+      {
+        "a": "benchmarks",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 35.72,
+        "persistence": 0.625
+      },
+      {
+        "a": "benchmarks",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.075,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-android-support",
+        "cosmetic": false,
+        "coupling": 9.895,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-apache",
+        "cosmetic": false,
+        "coupling": 8.09,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 4.615,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 11.04,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.295,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 3.38,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "okio",
+        "cosmetic": false,
+        "coupling": 0.8,
+        "persistence": 0.625
+      },
+      {
+        "a": "okcurl",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.34,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 420.1,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.935,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 4.02,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 40.87,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.18,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 10.97,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.55,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 3.465,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 41.945,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 5.78,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 0.69,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 0.775,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 10.02,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.115,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 4.245,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 4.33,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 49.87,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.19,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-urlconnection",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.865,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-urlconnection",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 3.78,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-urlconnection",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.57,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-ws",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 15.665,
+        "persistence": 0.625
+      },
+      {
+        "a": "okhttp-ws-tests",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 15.665,
+        "persistence": 0.625
+      },
+      {
+        "a": "okio",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 0.32,
+        "persistence": 0.625
+      },
+      {
+        "a": "samples",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 1.525,
+        "persistence": 0.625
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 30.195,
+        "persistence": 0.65625
+      },
+      {
+        "a": ".",
+        "b": "benchmarks",
+        "cosmetic": false,
+        "coupling": 10.41,
+        "persistence": 0.75
+      },
+      {
+        "a": ".",
+        "b": "okhttp-android-support",
+        "cosmetic": false,
+        "coupling": 9.88,
+        "persistence": 0.75
+      },
+      {
+        "a": ".",
+        "b": "okhttp-apache",
+        "cosmetic": false,
+        "coupling": 9.645,
+        "persistence": 0.75
+      },
+      {
+        "a": ".",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 15.45,
+        "persistence": 0.75
+      },
+      {
+        "a": ".",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.565,
+        "persistence": 0.75
+      },
+      {
+        "a": ".",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 3.485,
+        "persistence": 0.75
+      },
+      {
+        "a": ".",
+        "b": "okio",
+        "cosmetic": false,
+        "coupling": 1.915,
+        "persistence": 0.75
+      },
+      {
+        "a": ".",
+        "b": "src",
+        "cosmetic": false,
+        "coupling": 1.825,
+        "persistence": 0.75
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 4.08,
+        "persistence": 0.90625
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 2.775,
+        "persistence": 0.90625
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 11.84,
+        "persistence": 0.90625
+      },
+      {
+        "a": "okhttp-sse",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 10.765,
+        "persistence": 0.90625
+      },
+      {
+        "a": "okcurl",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 42.625,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 4.8,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 4.185,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 12.56,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 10.94,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 10.535,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 10.985,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-sse",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 9.155,
+        "persistence": 0.9375
+      },
+      {
+        "a": "okhttp-urlconnection",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 54.935,
+        "persistence": 0.96875
+      },
+      {
+        "a": ".",
+        "b": ".github",
+        "cosmetic": false,
+        "coupling": 1.535,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "android-test",
+        "cosmetic": false,
+        "coupling": 3.765,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "build-logic",
+        "cosmetic": false,
+        "coupling": 0.88,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "buildSrc",
+        "cosmetic": false,
+        "coupling": 1.18,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "gradle",
+        "cosmetic": false,
+        "coupling": 2.775,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "mockwebserver",
+        "cosmetic": false,
+        "coupling": 25.53,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "mockwebserver-deprecated",
+        "cosmetic": false,
+        "coupling": 2.25,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "mockwebserver-junit4",
+        "cosmetic": false,
+        "coupling": 0.695,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "mockwebserver-junit5",
+        "cosmetic": false,
+        "coupling": 0.77,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "native-image-tests",
+        "cosmetic": false,
+        "coupling": 2.075,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 13.105,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 133.935,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 7.435,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-coroutines",
+        "cosmetic": false,
+        "coupling": 0.7,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 11.135,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 4.65,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 16.345,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 10.57,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 14.195,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 11.3,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 20.865,
+        "persistence": 1.0
+      },
+      {
+        "a": ".",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 52.145,
+        "persistence": 1.0
+      },
+      {
+        "a": ".github",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 0.675,
+        "persistence": 1.0
+      },
+      {
+        "a": "android-test",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 0.075,
+        "persistence": 1.0
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.37,
+        "persistence": 1.0
+      },
+      {
+        "a": "android-test",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.315,
+        "persistence": 1.0
+      },
+      {
+        "a": "android-test",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 2.155,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "mockwebserver",
+        "cosmetic": false,
+        "coupling": 10.635,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "mockwebserver-deprecated",
+        "cosmetic": false,
+        "coupling": 1.375,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 147.195,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.325,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 8.37,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.325,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 7.975,
+        "persistence": 1.0
+      },
+      {
+        "a": "benchmarks",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 1.87,
+        "persistence": 1.0
+      },
+      {
+        "a": "build-logic",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 0.31,
+        "persistence": 1.0
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.22,
+        "persistence": 1.0
+      },
+      {
+        "a": "build-logic",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.53,
+        "persistence": 1.0
+      },
+      {
+        "a": "build-logic",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 0.46,
+        "persistence": 1.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 0.51,
+        "persistence": 1.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.22,
+        "persistence": 1.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.22,
+        "persistence": 1.0
+      },
+      {
+        "a": "buildSrc",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 0.97,
+        "persistence": 1.0
+      },
+      {
+        "a": "gradle",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 1.395,
+        "persistence": 1.0
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.19,
+        "persistence": 1.0
+      },
+      {
+        "a": "gradle",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.3,
+        "persistence": 1.0
+      },
+      {
+        "a": "gradle",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 0.24,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 11.74,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 460.785,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-android-support",
+        "cosmetic": false,
+        "coupling": 10.355,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-apache",
+        "cosmetic": false,
+        "coupling": 9.8,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 5.39,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 13.995,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 3.4,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 17.705,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 12.61,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 26.915,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 15.015,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 23.09,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.595,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 3.68,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "okio",
+        "cosmetic": false,
+        "coupling": 5.34,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 62.88,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "src",
+        "cosmetic": false,
+        "coupling": 1.885,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.515,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 0.92,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-android-support",
+        "cosmetic": false,
+        "coupling": 1.22,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-apache",
+        "cosmetic": false,
+        "coupling": 0.435,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 2.075,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 0.885,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 2.79,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-deprecated",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 4.445,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 0.515,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.485,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.605,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit4",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 1.015,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 0.59,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.485,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.605,
+        "persistence": 1.0
+      },
+      {
+        "a": "mockwebserver-junit5",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 1.09,
+        "persistence": 1.0
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okcurl",
+        "cosmetic": false,
+        "coupling": 1.855,
+        "persistence": 1.0
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.47,
+        "persistence": 1.0
+      },
+      {
+        "a": "native-image-tests",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.535,
+        "persistence": 1.0
+      },
+      {
+        "a": "native-image-tests",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 0.815,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp",
+        "cosmetic": false,
+        "coupling": 113.775,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 1.09,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-coroutines",
+        "cosmetic": false,
+        "coupling": 0.57,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 4.23,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 10.16,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 4.02,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 11.65,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 4.87,
+        "persistence": 1.0
+      },
+      {
+        "a": "okcurl",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 12.865,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-android-support",
+        "cosmetic": false,
+        "coupling": 229.055,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-apache",
+        "cosmetic": false,
+        "coupling": 60.865,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-brotli",
+        "cosmetic": false,
+        "coupling": 26.415,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 134.73,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 129.205,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 182.275,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 108.28,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 352.55,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 175.275,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 346.235,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 15.275,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 15.155,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "okio",
+        "cosmetic": false,
+        "coupling": 92.81,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 249.07,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "src",
+        "cosmetic": false,
+        "coupling": 44.385,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 4.505,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.73,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 9.36,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.91,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 10.36,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-android-support",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 1.335,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-dnsoverhttps",
+        "cosmetic": false,
+        "coupling": 0.73,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 5.865,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 0.73,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 6.7,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-apache",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 0.73,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 0.56,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 3.685,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-brotli",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 2.46,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-coroutines",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 0.07,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-coroutines",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 0.825,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "okhttp-hpacktests",
+        "cosmetic": false,
+        "coupling": 4.785,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 1.37,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 7.285,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 13.7,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-dnsoverhttps",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.23,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-logging-interceptor",
+        "cosmetic": false,
+        "coupling": 5.355,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-sse",
+        "cosmetic": false,
+        "coupling": 3.03,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-testing-support",
+        "cosmetic": false,
+        "coupling": 4.57,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-hpacktests",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 2.545,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 7.715,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 16.155,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 2.77,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 2.595,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 35.04,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-logging-interceptor",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.48,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-sse",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 1.48,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-sse",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 7.09,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-sse",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 12.08,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-sse",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.29,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "okhttp-tests",
+        "cosmetic": false,
+        "coupling": 11.995,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 15.77,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "okhttp-ws",
+        "cosmetic": false,
+        "coupling": 3.205,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "okhttp-ws-tests",
+        "cosmetic": false,
+        "coupling": 3.37,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "okio",
+        "cosmetic": false,
+        "coupling": 0.145,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 39.125,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-testing-support",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.29,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-tests",
+        "b": "okhttp-tls",
+        "cosmetic": false,
+        "coupling": 1.405,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-tls",
+        "b": "okhttp-urlconnection",
+        "cosmetic": false,
+        "coupling": 8.12,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-tls",
+        "b": "samples",
+        "cosmetic": false,
+        "coupling": 13.845,
+        "persistence": 1.0
+      },
+      {
+        "a": "okhttp-tls",
+        "b": "website",
+        "cosmetic": false,
+        "coupling": 0.23,
+        "persistence": 1.0
+      }
+    ],
+    "consecutive_vi": [
+      0.0,
+      0.0,
+      0.0,
+      0.00540158,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00333437,
+      0.0022449,
+      0.00305855,
+      0.0331327,
+      0.0145159,
+      0.0261931,
+      0.0418806,
+      0.0050965,
+      0.0,
+      0.0412099,
+      0.0178078,
+      0.0325432,
+      0.028177,
+      0.00732557,
+      0.0199645,
+      0.0067119,
+      0.00281216,
+      0.00766122,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "files": 600,
+    "files_list": [
+      ".github/workflows/build.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "android-test/build.gradle",
+      "android-test/src/androidTest/java/okhttp/android/test/AndroidAsyncDnsTest.kt",
+      "android-test/src/androidTest/java/okhttp/android/test/OkHttpTest.kt",
+      "android-test/src/test/kotlin/okhttp/android/test/AndroidSocketAdapterTest.kt",
+      "benchmarks/pom.xml",
+      "benchmarks/src/main/java/okhttp3/benchmarks/ApacheHttpClient.java",
+      "benchmarks/src/main/java/okhttp3/benchmarks/Benchmark.java",
+      "benchmarks/src/main/java/okhttp3/benchmarks/HttpClient.java",
+      "benchmarks/src/main/java/okhttp3/benchmarks/NettyHttpClient.java",
+      "benchmarks/src/main/java/okhttp3/benchmarks/OkHttp.java",
+      "benchmarks/src/main/java/okhttp3/benchmarks/OkHttpAsync.java",
+      "benchmarks/src/main/java/okhttp3/benchmarks/SynchronousHttpClient.java",
+      "benchmarks/src/main/java/okhttp3/benchmarks/UrlConnection.java",
+      "build-logic/src/main/kotlin/Osgi.kt",
+      "build.gradle",
+      "build.gradle.kts",
+      "buildSrc/src/main/kotlin/deps.kt",
+      "checkstyle.xml",
+      "gradle.properties",
+      "gradle/libs.versions.toml",
+      "mockwebserver-deprecated/build.gradle.kts",
+      "mockwebserver-deprecated/src/main/kotlin/okhttp3/mockwebserver/DeprecationBridge.kt",
+      "mockwebserver-deprecated/src/test/java/okhttp3/mockwebserver/MockWebServerTest.java",
+      "mockwebserver-deprecated/src/test/java/okhttp3/mockwebserver/MockWebServerTest.kt",
+      "mockwebserver-junit4/build.gradle.kts",
+      "mockwebserver-junit5/build.gradle.kts",
+      "mockwebserver/README.md",
+      "mockwebserver/build.gradle",
+      "mockwebserver/build.gradle.kts",
+      "mockwebserver/pom.xml",
+      "mockwebserver/src/main/java/com/squareup/okhttp/internal/mockspdyserver/MockSpdyServer.java",
+      "mockwebserver/src/main/java/okhttp3/internal/SslContextBuilder.java",
+      "mockwebserver/src/main/java/okhttp3/mockwebserver/MockResponse.java",
+      "mockwebserver/src/main/java/okhttp3/mockwebserver/MockWebServer.java",
+      "mockwebserver/src/main/java/okhttp3/mockwebserver/RecordedRequest.java",
+      "mockwebserver/src/main/kotlin/mockwebserver3/Dispatcher.kt",
+      "mockwebserver/src/main/kotlin/mockwebserver3/MockResponse.kt",
+      "mockwebserver/src/main/kotlin/mockwebserver3/MockWebServer.kt",
+      "mockwebserver/src/main/kotlin/mockwebserver3/PushPromise.kt",
+      "mockwebserver/src/main/kotlin/mockwebserver3/QueueDispatcher.kt",
+      "mockwebserver/src/main/kotlin/mockwebserver3/RecordedRequest.kt",
+      "mockwebserver/src/main/kotlin/mockwebserver3/SocketHandler.kt",
+      "mockwebserver/src/main/kotlin/mockwebserver3/SocketPolicy.kt",
+      "mockwebserver/src/main/kotlin/okhttp3/internal/duplex/MwsDuplexAccess.kt",
+      "mockwebserver/src/test/java/mockwebserver3/CustomDispatcherTest.java",
+      "mockwebserver/src/test/java/mockwebserver3/MockWebServerTest.java",
+      "mockwebserver/src/test/java/mockwebserver3/RecordedRequestTest.java",
+      "mockwebserver/src/test/java/mockwebserver3/internal/http2/Http2Server.java",
+      "native-image-tests/build.gradle",
+      "native-image-tests/build.gradle.kts",
+      "okcurl/build.gradle",
+      "okcurl/build.gradle.kts",
+      "okcurl/pom.xml",
+      "okcurl/src/main/java/okhttp3/curl/Main.java",
+      "okcurl/src/main/kotlin/okhttp3/curl/Main.kt",
+      "okcurl/src/main/kotlin/okhttp3/curl/Main.kt~825",
+      "okcurl/src/test/java/okhttp3/curl/MainTest.java",
+      "okhttp-android-support/pom.xml",
+      "okhttp-android-support/src/main/java/okhttp3/AndroidInternal.java",
+      "okhttp-android-support/src/main/java/okhttp3/AndroidShimResponseCache.java",
+      "okhttp-android-support/src/main/java/okhttp3/OkCacheContainer.java",
+      "okhttp-android-support/src/main/java/okhttp3/internal/huc/CacheAdapter.java",
+      "okhttp-android-support/src/main/java/okhttp3/internal/huc/JavaApiConverter.java",
+      "okhttp-android-support/src/test/java/okhttp3/android/HttpResponseCache.java",
+      "okhttp-android-support/src/test/java/okhttp3/android/HttpResponseCacheTest.java",
+      "okhttp-android-support/src/test/java/okhttp3/internal/huc/CacheAdapterTest.java",
+      "okhttp-android-support/src/test/java/okhttp3/internal/huc/JavaApiConverterTest.java",
+      "okhttp-android-support/src/test/java/okhttp3/internal/huc/ResponseCacheTest.java",
+      "okhttp-apache/pom.xml",
+      "okhttp-apache/src/main/java/okhttp3/apache/HttpEntityBody.java",
+      "okhttp-apache/src/main/java/okhttp3/apache/OkApacheClient.java",
+      "okhttp-apache/src/test/java/okhttp3/apache/OkApacheClientTest.java",
+      "okhttp-brotli/README.md",
+      "okhttp-brotli/build.gradle",
+      "okhttp-brotli/build.gradle.kts",
+      "okhttp-brotli/src/main/kotlin/okhttp3/brotli/BrotliInterceptor.kt",
+      "okhttp-brotli/src/test/java/okhttp3/brotli/BrotliInterceptorTest.kt",
+      "okhttp-coroutines/build.gradle.kts",
+      "okhttp-coroutines/src/test/kotlin/okhttp3/coroutines/ExecuteAsyncTest.kt",
+      "okhttp-dnsoverhttps/README.md",
+      "okhttp-dnsoverhttps/build.gradle",
+      "okhttp-dnsoverhttps/build.gradle.kts",
+      "okhttp-dnsoverhttps/pom.xml",
+      "okhttp-dnsoverhttps/src/main/kotlin/okhttp3/dnsoverhttps/BootstrapDns.kt",
+      "okhttp-dnsoverhttps/src/main/kotlin/okhttp3/dnsoverhttps/DnsOverHttps.kt",
+      "okhttp-dnsoverhttps/src/main/kotlin/okhttp3/dnsoverhttps/DnsRecordCodec.kt",
+      "okhttp-dnsoverhttps/src/main/kotlin/okhttp3/dnsoverhttps/package-info.kt",
+      "okhttp-dnsoverhttps/src/test/java/okhttp3/dnsoverhttps/DnsOverHttpsTest.java",
+      "okhttp-dnsoverhttps/src/test/java/okhttp3/dnsoverhttps/DnsOverHttpsTest.kt",
+      "okhttp-dnsoverhttps/src/test/java/okhttp3/dnsoverhttps/DnsRecordCodecTest.java",
+      "okhttp-dnsoverhttps/src/test/java/okhttp3/dnsoverhttps/DnsRecordCodecTest.kt",
+      "okhttp-dnsoverhttps/src/test/java/okhttp3/dnsoverhttps/TestDohMain.java",
+      "okhttp-hpacktests/build.gradle.kts",
+      "okhttp-hpacktests/pom.xml",
+      "okhttp-hpacktests/src/test/java/okhttp3/internal/http2/HpackDecodeInteropTest.java",
+      "okhttp-hpacktests/src/test/java/okhttp3/internal/http2/HpackDecodeTestBase.java",
+      "okhttp-hpacktests/src/test/java/okhttp3/internal/http2/HpackRoundTripTest.java",
+      "okhttp-hpacktests/src/test/java/okhttp3/internal/http2/hpackjson/Case.java",
+      "okhttp-hpacktests/src/test/java/okhttp3/internal/http2/hpackjson/HpackJsonUtil.java",
+      "okhttp-hpacktests/src/test/java/okhttp3/internal/http2/hpackjson/Story.java",
+      "okhttp-logging-interceptor/README.md",
+      "okhttp-logging-interceptor/build.gradle",
+      "okhttp-logging-interceptor/build.gradle.kts",
+      "okhttp-logging-interceptor/pom.xml",
+      "okhttp-logging-interceptor/src/main/java/okhttp3/logging/HttpLoggingInterceptor.java",
+      "okhttp-logging-interceptor/src/main/kotlin/okhttp3/logging/HttpLoggingInterceptor.kt",
+      "okhttp-logging-interceptor/src/main/kotlin/okhttp3/logging/LoggingEventListener.kt",
+      "okhttp-logging-interceptor/src/test/java/okhttp3/logging/HttpLoggingInterceptorTest.java",
+      "okhttp-logging-interceptor/src/test/java/okhttp3/logging/HttpLoggingInterceptorTest.kt",
+      "okhttp-logging-interceptor/src/test/java/okhttp3/logging/LoggingEventListenerTest.java",
+      "okhttp-logging-interceptor/src/test/java/okhttp3/logging/LoggingEventListenerTest.kt",
+      "okhttp-sse/README.md",
+      "okhttp-sse/build.gradle",
+      "okhttp-sse/build.gradle.kts",
+      "okhttp-sse/pom.xml",
+      "okhttp-sse/src/main/kotlin/okhttp3/sse/EventSource.kt",
+      "okhttp-sse/src/main/kotlin/okhttp3/sse/EventSources.kt",
+      "okhttp-sse/src/main/kotlin/okhttp3/sse/internal/RealEventSource.kt",
+      "okhttp-sse/src/main/kotlin/okhttp3/sse/internal/ServerSentEventReader.kt",
+      "okhttp-sse/src/test/java/okhttp3/sse/internal/EventSourceHttpTest.java",
+      "okhttp-sse/src/test/java/okhttp3/sse/internal/EventSourceHttpTest.kt",
+      "okhttp-sse/src/test/java/okhttp3/sse/internal/EventSourceRecorder.java",
+      "okhttp-testing-support/build.gradle",
+      "okhttp-testing-support/build.gradle.kts",
+      "okhttp-testing-support/pom.xml",
+      "okhttp-testing-support/src/main/java/okhttp3/FakeDns.java",
+      "okhttp-testing-support/src/main/java/okhttp3/RecordingEventListener.java",
+      "okhttp-testing-support/src/main/java/okhttp3/TestUtil.java",
+      "okhttp-testing-support/src/main/java/okhttp3/testing/InstallUncaughtExceptionHandlerListener.java",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/CallEvent.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/ClientRuleEventListener.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/FakeDns.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/FakeProxySelector.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/FakeSSLSession.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/ForwardingResponseBody.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/OkHttpClientTestRule.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/OkHttpDebugLogging.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/RecordingCookieJar.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/RecordingEventListener.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/RecordingHostnameVerifier.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/TestUtilJvm.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/UppercaseRequestInterceptor.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/UppercaseResponseInterceptor.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/internal/concurrent/TaskFaker.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/internal/duplex/AsyncRequestBody.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/internal/duplex/MockSocketHandler.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/internal/io/InMemoryFileSystem.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/testing/Flaky.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/testing/PlatformRule.kt",
+      "okhttp-testing-support/src/main/kotlin/okhttp3/testing/PlatformVersion.kt",
+      "okhttp-testing-support/src/test/kotlin/okhttp3/OkHttpClientTestRuleTest.kt",
+      "okhttp-testing-support/src/test/kotlin/okhttp3/testing/PlatformRuleTest.kt",
+      "okhttp-tests/pom.xml",
+      "okhttp-tests/src/test/java/com/squareup/okhttp/ConnectionPoolTest.java",
+      "okhttp-tests/src/test/java/com/squareup/okhttp/internal/spdy/Http20Draft09Test.java",
+      "okhttp-tests/src/test/java/okhttp3/WebSocketCallTest.java",
+      "okhttp-tests/src/test/java/okhttp3/internal/SingleInetAddressDns.java",
+      "okhttp-tests/src/test/java/okhttp3/internal/framed/HttpOverSpdyTest.java",
+      "okhttp-tests/src/test/java/okhttp3/internal/framed/Spdy3ConnectionTest.java",
+      "okhttp-tests/src/test/java/okhttp3/internal/framed/Spdy3Test.java",
+      "okhttp-tests/src/test/java/okhttp3/internal/http/ExternalSpdyExample.java",
+      "okhttp-tests/src/test/java/okhttp3/internal/platform/OptionalMethodTest.java",
+      "okhttp-tests/src/test/java/okhttp3/internal/ws/WebSocketRecorder.java",
+      "okhttp-tls/README.md",
+      "okhttp-tls/build.gradle",
+      "okhttp-tls/build.gradle.kts",
+      "okhttp-tls/pom.xml",
+      "okhttp-tls/src/main/kotlin/okhttp3/tls/HandshakeCertificates.kt",
+      "okhttp-tls/src/main/kotlin/okhttp3/tls/HeldCertificate.kt",
+      "okhttp-tls/src/main/kotlin/okhttp3/tls/internal/TlsUtil.kt",
+      "okhttp-tls/src/main/kotlin/okhttp3/tls/internal/der/Adapters.kt",
+      "okhttp-tls/src/main/kotlin/okhttp3/tls/internal/der/DerReader.kt",
+      "okhttp-tls/src/main/kotlin/okhttp3/tls/internal/der/DerWriter.kt",
+      "okhttp-tls/src/test/java/okhttp3/tls/HandshakeCertificatesTest.java",
+      "okhttp-tls/src/test/java/okhttp3/tls/HandshakeCertificatesTest.kt",
+      "okhttp-tls/src/test/java/okhttp3/tls/HeldCertificateTest.java",
+      "okhttp-tls/src/test/java/okhttp3/tls/internal/der/DerCertificatesTest.kt",
+      "okhttp-tls/src/test/java/okhttp3/tls/internal/der/DerTest.kt",
+      "okhttp-urlconnection/README.md",
+      "okhttp-urlconnection/build.gradle",
+      "okhttp-urlconnection/build.gradle.kts",
+      "okhttp-urlconnection/pom.xml",
+      "okhttp-urlconnection/src/main/java/okhttp3/OkUrlFactory.java",
+      "okhttp-urlconnection/src/main/java/okhttp3/internal/huc/DelegatingHttpsURLConnection.java",
+      "okhttp-urlconnection/src/main/java/okhttp3/internal/huc/OkHttpURLConnection.java",
+      "okhttp-urlconnection/src/main/java/okhttp3/internal/huc/OkHttpsURLConnection.java",
+      "okhttp-urlconnection/src/main/kotlin/okhttp3/JavaNetAuthenticator.kt",
+      "okhttp-urlconnection/src/main/kotlin/okhttp3/JavaNetCookieJar.kt",
+      "okhttp-urlconnection/src/test/java/okhttp3/OkUrlFactoryTest.java",
+      "okhttp-urlconnection/src/test/java/okhttp3/UrlConnectionCacheTest.java",
+      "okhttp-urlconnection/src/test/java/okhttp3/internal/huc/URLEncodingTest.java",
+      "okhttp-ws-tests/pom.xml",
+      "okhttp-ws/pom.xml",
+      "okhttp/api/android/okhttp.api",
+      "okhttp/build.gradle",
+      "okhttp/build.gradle.kts",
+      "okhttp/pom.xml",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/Android10Platform.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/AndroidPlatform.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/android/Android10SocketAdapter.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/android/AndroidCertificateChainCleaner.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/android/AndroidSocketAdapter.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/android/ConscryptSocketAdapter.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/android/DeferredSocketAdapter.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/android/SocketAdapter.kt",
+      "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/android/StandardAndroidSocketAdapter.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Address.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Authenticator.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Cache.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/CacheControl.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Call.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Callback.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/CertificatePinner.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Challenge.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/CipherSuite.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Connection.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/ConnectionPool.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/ConnectionSpec.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Cookie.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/CookieJar.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Credentials.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Dispatcher.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Dns.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/EventListener.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/FormBody.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/ForwardingRequestBody.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Handshake.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Headers.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/HttpUrl.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Interceptor.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/MediaType.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/MultipartBody.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/OkHttpClient.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Protocol.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Request.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/RequestBody.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Response.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/ResponseBody.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/Route.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/TlsVersion.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/WebSocket.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/WebSocketListener.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/-CacheControlCommon.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/-HostnamesCommon.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/-NormalizeJvm.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/-RequestCommon.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/-ResponseCommon.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/-UtilCommon.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/-UtilJvm.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/IsProbablyUtf8.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/SuppressSignatureCheck.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/cache/CacheInterceptor.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/cache/CacheRequest.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/cache/CacheStrategy.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/cache/DiskLruCache.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/cache/FaultHidingSink.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/cache2/FileOperator.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/cache2/Relay.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/concurrent/Task.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/concurrent/TaskQueue.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/concurrent/TaskRunner.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/ConnectInterceptor.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/ConnectPlan.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/Exchange.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/ExchangeFinder.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/RealCall.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/RealConnection.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/RealConnectionPool.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/RealRoutePlanner.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/RouteDatabase.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/connection/RouteSelector.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/BridgeInterceptor.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/CallServerInterceptor.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/DateFormatting.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/ExchangeCodec.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/HttpHeaders.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/HttpMethod.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/HttpStatusCodes.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/RealInterceptorChain.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/RequestLine.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/RetryAndFollowUpInterceptor.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http/StatusLine.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http1/Http1ExchangeCodec.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/ErrorCode.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Hpack.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Http2.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Http2Connection.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Http2ExchangeCodec.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Http2Reader.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Http2Stream.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Http2Writer.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Huffman.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/PushObserver.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/Settings.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/http2/StreamResetException.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/idn/Punycode.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/internal.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/platform/Jdk9Platform.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/platform/Platform.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/publicsuffix/PublicSuffixDatabase.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/tls/BasicCertificateChainCleaner.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/tls/BasicTrustRootIndex.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/tls/CertificateChainCleaner.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/tls/OkHostnameVerifier.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/tls/TrustRootIndex.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/ws/MessageDeflater.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/ws/MessageInflater.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/ws/RealWebSocket.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/ws/WebSocketExtensions.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/ws/WebSocketProtocol.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/ws/WebSocketReader.kt",
+      "okhttp/src/commonJvmAndroid/kotlin/okhttp3/internal/ws/WebSocketWriter.kt",
+      "okhttp/src/commonTest/kotlin/okhttp3/internal/publicsuffix/PublicSuffixDatabaseTest.kt",
+      "okhttp/src/jvmMain/kotlin/okhttp3/internal/Util.kt",
+      "okhttp/src/jvmMain/kotlin/okhttp3/internal/connection/RouteException.kt",
+      "okhttp/src/jvmMain/kotlin/okhttp3/internal/platform/BouncyCastlePlatform.kt",
+      "okhttp/src/jvmMain/kotlin/okhttp3/internal/platform/ConscryptPlatform.kt",
+      "okhttp/src/jvmMain/kotlin/okhttp3/internal/platform/Jdk8WithJettyBootPlatform.kt",
+      "okhttp/src/jvmMain/kotlin/okhttp3/internal/platform/OpenJSSEPlatform.kt",
+      "okhttp/src/jvmTest/java/okhttp3/AddressTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/AutobahnTester.java",
+      "okhttp/src/jvmTest/java/okhttp3/CallTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/ConnectionReuseTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/CookieTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/HeadersTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/HttpUrlTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/MediaTypeTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/OkHttpClientTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/RequestTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/ResponseBodyTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/ResponseTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/SocksProxy.java",
+      "okhttp/src/jvmTest/java/okhttp3/URLConnectionTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/UrlComponentEncodingTester.java",
+      "okhttp/src/jvmTest/java/okhttp3/WebPlatformUrlTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/RecordingOkAuthenticator.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/connection/ConnectionPoolTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/connection/ConnectionSpecSelectorTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/connection/RouteExceptionTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/connection/RouteSelectorTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/http/ExternalHttp2Example.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/http/RecordingProxySelector.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/http2/FrameLogTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/http2/Http2ConnectionTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/http2/Http2Test.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/http2/HttpOverHttp2Test.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/http2/MockHttp2Peer.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/publicsuffix/PublicSuffixDatabaseTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/tls/HostnameVerifierTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/ws/WebSocketReaderTest.java",
+      "okhttp/src/jvmTest/java/okhttp3/internal/ws/WebSocketWriterTest.java",
+      "okhttp/src/jvmTest/kotlin/okhttp3/BouncyCastleTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CacheCorruptionTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CacheTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CallHandshakeTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CallKotlinTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CallTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CertificatePinnerKotlinTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/ConnectionCoalescingTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/ConnectionListenerTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/ConnectionReuseTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/ConscryptTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CookieTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/CookiesTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/DispatcherTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/FastFallbackTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/HandshakeTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/HeadersKotlinTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/InsecureForHostTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/JSSETest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/KotlinDeprecationErrorTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/KotlinSourceModernTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/MultipartReaderTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/OkHttpClientTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/OpenJSSETest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/RecordingExecutor.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/RequestTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/ResponseBodyJvmTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/RouteFailureTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/ServerTruncatesRequestTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/SessionReuseTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/SocketChannelTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/URLConnectionTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/UrlComponentEncodingTester.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/WebPlatformToAsciiTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/DoubleInetAddressDns.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/UtilTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/cache/DiskLruCacheTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/concurrent/TaskRunnerRealBackendTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/concurrent/TaskRunnerTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/connection/ConnectionPoolTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/connection/FastFallbackExchangeFinderTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/connection/RouteSelectorTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/http/CancelTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/http/HttpDateTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/http/StatusLineTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/http2/HpackTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/http2/Http2ConnectionTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/http2/HttpOverHttp2Test.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/ws/RealWebSocketTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/ws/WebSocketHttpTest.kt",
+      "okhttp/src/jvmTest/kotlin/okhttp3/internal/ws/WebSocketWriterTest.kt",
+      "okhttp/src/main/java/com/squareup/okhttp/Job.java",
+      "okhttp/src/main/java/com/squareup/okhttp/OkResponseCache.java",
+      "okhttp/src/main/java/com/squareup/okhttp/ResponseSource.java",
+      "okhttp/src/main/java/com/squareup/okhttp/TunnelRequest.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/AbstractOutputStream.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/Network.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/StrictLineReader.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/framed/IncomingStreamHandler.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/http/AbstractHttpInputStream.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/http/HttpAuthenticator.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/http/HttpTransport.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/http/RequestHeaders.java",
+      "okhttp/src/main/java/com/squareup/okhttp/internal/http/ResponseHeaders.java",
+      "okhttp/src/main/java/okhttp3/Address.java",
+      "okhttp/src/main/java/okhttp3/Authenticator.java",
+      "okhttp/src/main/java/okhttp3/Cache.java",
+      "okhttp/src/main/java/okhttp3/CacheControl.java",
+      "okhttp/src/main/java/okhttp3/Call.java",
+      "okhttp/src/main/java/okhttp3/CertificatePinner.java",
+      "okhttp/src/main/java/okhttp3/CipherSuite.java",
+      "okhttp/src/main/java/okhttp3/Connection.java",
+      "okhttp/src/main/java/okhttp3/ConnectionPool.java",
+      "okhttp/src/main/java/okhttp3/ConnectionSpec.java",
+      "okhttp/src/main/java/okhttp3/Dispatcher.java",
+      "okhttp/src/main/java/okhttp3/Dns.java",
+      "okhttp/src/main/java/okhttp3/FormBody.java",
+      "okhttp/src/main/java/okhttp3/Handshake.java",
+      "okhttp/src/main/java/okhttp3/Headers.java",
+      "okhttp/src/main/java/okhttp3/HttpUrl.java",
+      "okhttp/src/main/java/okhttp3/MediaType.java",
+      "okhttp/src/main/java/okhttp3/MultipartBody.java",
+      "okhttp/src/main/java/okhttp3/OkHttpClient.java",
+      "okhttp/src/main/java/okhttp3/Protocol.java",
+      "okhttp/src/main/java/okhttp3/RealCall.java",
+      "okhttp/src/main/java/okhttp3/RealCall.kt",
+      "okhttp/src/main/java/okhttp3/RealWebSocketCall.java",
+      "okhttp/src/main/java/okhttp3/Request.java",
+      "okhttp/src/main/java/okhttp3/RequestBody.java",
+      "okhttp/src/main/java/okhttp3/Response.java",
+      "okhttp/src/main/java/okhttp3/ResponseBody.java",
+      "okhttp/src/main/java/okhttp3/Route.java",
+      "okhttp/src/main/java/okhttp3/TlsVersion.java",
+      "okhttp/src/main/java/okhttp3/WebSocket.java~429",
+      "okhttp/src/main/java/okhttp3/WebSocketListener.java",
+      "okhttp/src/main/java/okhttp3/internal/Internal.java",
+      "okhttp/src/main/java/okhttp3/internal/NamedRunnable.java",
+      "okhttp/src/main/java/okhttp3/internal/Util.java",
+      "okhttp/src/main/java/okhttp3/internal/cache/CacheInterceptor.java",
+      "okhttp/src/main/java/okhttp3/internal/cache/CacheStrategy.java",
+      "okhttp/src/main/java/okhttp3/internal/cache/DiskLruCache.java",
+      "okhttp/src/main/java/okhttp3/internal/cache/InternalCache.kt",
+      "okhttp/src/main/java/okhttp3/internal/connection/ConnectionSpecSelector.java",
+      "okhttp/src/main/java/okhttp3/internal/connection/RealConnection.java",
+      "okhttp/src/main/java/okhttp3/internal/connection/RouteSelector.java",
+      "okhttp/src/main/java/okhttp3/internal/connection/StreamAllocation.java",
+      "okhttp/src/main/java/okhttp3/internal/framed/HeadersMode.java",
+      "okhttp/src/main/java/okhttp3/internal/framed/Http2.java",
+      "okhttp/src/main/java/okhttp3/internal/framed/NameValueBlockReader.java",
+      "okhttp/src/main/java/okhttp3/internal/framed/Spdy3.java",
+      "okhttp/src/main/java/okhttp3/internal/framed/Variant.java",
+      "okhttp/src/main/java/okhttp3/internal/http/CallServerInterceptor.java",
+      "okhttp/src/main/java/okhttp3/internal/http/ExchangeCodec.java",
+      "okhttp/src/main/java/okhttp3/internal/http/HeaderParser.java",
+      "okhttp/src/main/java/okhttp3/internal/http/HttpDate.kt",
+      "okhttp/src/main/java/okhttp3/internal/http/HttpEngine.java",
+      "okhttp/src/main/java/okhttp3/internal/http/HttpHeaders.java",
+      "okhttp/src/main/java/okhttp3/internal/http/RealInterceptorChain.java",
+      "okhttp/src/main/java/okhttp3/internal/http/RetryAndFollowUpInterceptor.java",
+      "okhttp/src/main/java/okhttp3/internal/http/RetryableSink.java",
+      "okhttp/src/main/java/okhttp3/internal/http/StatusLine.java",
+      "okhttp/src/main/java/okhttp3/internal/http1/Http1ExchangeCodec.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Header.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Hpack.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Http2Connection.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Http2ExchangeCodec.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Http2Reader.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Http2Stream.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Http2Writer.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Huffman.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Ping.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/PushObserver.java",
+      "okhttp/src/main/java/okhttp3/internal/http2/Settings.java",
+      "okhttp/src/main/java/okhttp3/internal/platform/OptionalMethod.java",
+      "okhttp/src/main/java/okhttp3/internal/tls/DistinguishedNameParser.java",
+      "okhttp/src/main/java/okhttp3/internal/tls/OkHostnameVerifier.java",
+      "okhttp/src/main/java/okhttp3/internal/ws/RealWebSocket.java",
+      "okhttp/src/main/java/okhttp3/internal/ws/RealWebSocket.java~465",
+      "okhttp/src/main/java/okhttp3/internal/ws/WebSocketProtocol.java",
+      "okhttp/src/main/java/okhttp3/internal/ws/WebSocketReader.java",
+      "okhttp/src/main/java/okhttp3/internal/ws/WebSocketWriter.java",
+      "okhttp/src/main/kotlin/okhttp3/-JvmPlatform.kt",
+      "okhttp/src/main/kotlin/okhttp3/internal/-HttpUrlCommon.kt",
+      "okhttp/src/main/kotlin/okhttp3/internal/connection/ConnectionSpecSelector.kt",
+      "okhttp/src/main/kotlin/okhttp3/internal/io/FileSystem.kt",
+      "okhttp/src/main/kotlin/okhttp3/internal/platform/android/Android10CertificateChainCleaner.kt",
+      "okhttp/src/main/kotlin/okhttp3/internal/platform/android/util.kt",
+      "okhttp/src/test/java/com/squareup/okhttp/internal/DiskLruCacheTest.java",
+      "okhttp/src/test/java/com/squareup/okhttp/internal/StrictLineReaderTest.java",
+      "okhttp/src/test/java/okhttp3/CacheTest.java",
+      "okhttp/src/test/java/okhttp3/CertificateChainCleanerTest.java",
+      "okhttp/src/test/java/okhttp3/CertificatePinnerTest.java",
+      "okhttp/src/test/java/okhttp3/CipherSuiteTest.java",
+      "okhttp/src/test/java/okhttp3/ConnectionCoalescingTest.java",
+      "okhttp/src/test/java/okhttp3/ConnectionSpecTest.java",
+      "okhttp/src/test/java/okhttp3/CookiesTest.java",
+      "okhttp/src/test/java/okhttp3/DelegatingSSLSocketFactory.java",
+      "okhttp/src/test/java/okhttp3/DispatcherTest.java",
+      "okhttp/src/test/java/okhttp3/DuplexTest.java",
+      "okhttp/src/test/java/okhttp3/EventListenerTest.java",
+      "okhttp/src/test/java/okhttp3/FallbackTestClientSocketFactory.java",
+      "okhttp/src/test/java/okhttp3/FormBodyTest.java",
+      "okhttp/src/test/java/okhttp3/InterceptorTest.java",
+      "okhttp/src/test/java/okhttp3/MultipartBodyTest.java",
+      "okhttp/src/test/java/okhttp3/ProtocolTest.java",
+      "okhttp/src/test/java/okhttp3/RecordedResponse.java",
+      "okhttp/src/test/java/okhttp3/RecordingCallback.java",
+      "okhttp/src/test/java/okhttp3/SocksProxyTest.java",
+      "okhttp/src/test/java/okhttp3/TestLogHandler.java",
+      "okhttp/src/test/java/okhttp3/TestTls13Request.java",
+      "okhttp/src/test/java/okhttp3/WholeOperationTimeoutTest.java",
+      "okhttp/src/test/java/okhttp3/internal/RecordingAuthenticator.java",
+      "okhttp/src/test/java/okhttp3/internal/cache/DiskLruCacheTest.java",
+      "okhttp/src/test/java/okhttp3/internal/cache2/RelayTest.java",
+      "okhttp/src/test/java/okhttp3/internal/http/CancelTest.java",
+      "okhttp/src/test/java/okhttp3/internal/http/StatusLineTest.java",
+      "okhttp/src/test/java/okhttp3/internal/http/ThreadInterruptTest.java",
+      "okhttp/src/test/java/okhttp3/internal/http2/BaseTestHandler.java",
+      "okhttp/src/test/java/okhttp3/internal/http2/HpackTest.java",
+      "okhttp/src/test/java/okhttp3/internal/http2/HuffmanTest.java",
+      "okhttp/src/test/java/okhttp3/internal/http2/SettingsTest.java",
+      "okhttp/src/test/java/okhttp3/internal/idn/StringprepReader.kt",
+      "okhttp/src/test/java/okhttp3/internal/idn/StringprepTablesReaderTest.kt",
+      "okhttp/src/test/java/okhttp3/internal/io/FaultyFileSystem.java",
+      "okhttp/src/test/java/okhttp3/internal/platform/Jdk8WithJettyBootPlatformTest.java",
+      "okhttp/src/test/java/okhttp3/internal/platform/Jdk9PlatformTest.java",
+      "okhttp/src/test/java/okhttp3/internal/platform/PlatformTest.java",
+      "okhttp/src/test/java/okhttp3/internal/tls/CertificatePinnerChainValidationTest.java",
+      "okhttp/src/test/java/okhttp3/internal/tls/ClientAuthTest.java",
+      "okhttp/src/test/java/okhttp3/internal/ws/RealWebSocketTest.java",
+      "okhttp/src/test/java/okhttp3/internal/ws/WebSocketHttpTest.java",
+      "okhttp/src/test/java/okhttp3/internal/ws/WebSocketRecorder.java",
+      "okio/src/main/java/okio/Base64.java",
+      "okio/src/main/java/okio/BufferedSource.java",
+      "okio/src/main/java/okio/ByteString.java",
+      "okio/src/main/java/okio/GzipSource.java",
+      "okio/src/main/java/okio/InflaterSource.java",
+      "okio/src/main/java/okio/OkBuffer.java",
+      "okio/src/main/java/okio/Okio.java",
+      "okio/src/test/java/okio/ByteStringTest.java",
+      "okio/src/test/java/okio/OkBufferTest.java",
+      "pom.xml",
+      "pom.xml~26",
+      "samples/compare/build.gradle.kts",
+      "samples/compare/src/test/kotlin/okhttp3/compare/OkHttpClientTest.kt",
+      "samples/crawler/pom.xml",
+      "samples/crawler/src/main/java/okhttp3/sample/Crawler.java",
+      "samples/guide/build.gradle",
+      "samples/guide/pom.xml",
+      "samples/guide/src/main/java/okhttp3/guide/GetExample.java",
+      "samples/guide/src/main/java/okhttp3/guide/PostExample.java",
+      "samples/guide/src/main/java/okhttp3/recipes/Authenticate.java",
+      "samples/guide/src/main/java/okhttp3/recipes/CacheResponse.java",
+      "samples/guide/src/main/java/okhttp3/recipes/CertificatePinning.java",
+      "samples/guide/src/main/java/okhttp3/recipes/ConfigureTimeouts.java",
+      "samples/guide/src/main/java/okhttp3/recipes/CustomTrust.java",
+      "samples/guide/src/main/java/okhttp3/recipes/PerCallSettings.java",
+      "samples/guide/src/main/java/okhttp3/recipes/PostFile.java",
+      "samples/guide/src/main/java/okhttp3/recipes/PostMultipart.java",
+      "samples/guide/src/main/java/okhttp3/recipes/PostString.java",
+      "samples/guide/src/main/java/okhttp3/recipes/RequestBodyCompression.java",
+      "samples/guide/src/main/java/okhttp3/recipes/RewriteResponseCacheControl.java",
+      "samples/guide/src/main/java/okhttp3/recipes/WebSocketEcho.java",
+      "samples/guide/src/main/java/okhttp3/recipes/kt/CacheResponse.kt",
+      "samples/guide/src/main/java/okhttp3/recipes/kt/CustomTrust.kt",
+      "samples/guide/src/main/java/okhttp3/recipes/kt/PostFile.kt",
+      "samples/guide/src/main/java/okhttp3/recipes/kt/PostForm.kt",
+      "samples/guide/src/main/java/okhttp3/recipes/kt/PostStreaming.kt",
+      "samples/guide/src/main/java/okhttp3/recipes/kt/PostString.kt",
+      "samples/pom.xml",
+      "samples/simple-client/pom.xml",
+      "samples/simple-client/src/main/java/okhttp3/sample/OkHttpContributors.java",
+      "samples/slack/build.gradle",
+      "samples/slack/pom.xml",
+      "samples/static-server/build.gradle",
+      "samples/static-server/pom.xml",
+      "samples/unixdomainsockets/build.gradle",
+      "samples/unixdomainsockets/pom.xml",
+      "settings.gradle",
+      "settings.gradle.kts",
+      "src/main/java/com/squareup/okhttp/internal/io/Streams.java",
+      "src/main/java/com/squareup/okhttp/internal/spdy/Threads.java",
+      "src/main/java/com/squareup/okhttp/internal/util/Charsets.java",
+      "src/main/java/com/squareup/okhttp/internal/util/EmptyArray.java",
+      "src/main/java/com/squareup/okhttp/internal/util/Objects.java",
+      "website/index.html"
+    ],
+    "modules": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      3,
+      3,
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "plateaus": [
+      {
+        "from_tau": 0.085106,
+        "modules": 5,
+        "scales": 32,
+        "to_tau": 165.963
+      }
+    ],
+    "restriction": "files with forecast co-change (at most 600, most coupled first)",
+    "split_unix": 1735689600,
+    "taus": [
+      0.085106,
+      0.108665,
+      0.138746,
+      0.177155,
+      0.226195,
+      0.288811,
+      0.368761,
+      0.470842,
+      0.601182,
+      0.767603,
+      0.980093,
+      1.25141,
+      1.59782,
+      2.04014,
+      2.60489,
+      3.32599,
+      4.2467,
+      5.42228,
+      6.9233,
+      8.83982,
+      11.2869,
+      14.4114,
+      18.4008,
+      23.4945,
+      29.9983,
+      38.3026,
+      48.9056,
+      62.4438,
+      79.7297,
+      101.801,
+      129.981,
+      165.963
+    ]
+  },
+  "seed": 7,
+  "sha256": "645334a450ccb91b5a19b1c1bffd94ceaf0e4180537c85e3cd0c08d3d7e95172",
+  "verdict": "pass"
+}

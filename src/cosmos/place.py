@@ -165,3 +165,51 @@ def synthetic(seed: int, visas: Sequence[Mapping[str, Any]], weeks: int = 104) -
     vmap = {(str(v["caller"]), str(v["callee"])): v for v in visas}
     cmd = f"cosmos place --synthetic --seed {seed}"
     return placement(components, edges, Evidence(mi, calls), vmap, cmd)
+
+
+# --- replay on a real history ----------------------------------------------------------------------
+
+
+def weekly_indicators(
+    futures: Sequence[Sequence[tuple[float, tuple[str, ...]]]], assign: Mapping[str, str], weeks: int = 52
+) -> dict[str, np.ndarray]:
+    """For each module, a boolean per (sample, week): did the forecast change it that week?"""
+    mods = sorted(set(assign.values()))
+    out = {m: np.zeros(len(futures) * weeks, dtype=bool) for m in mods}
+    for s, fut in enumerate(futures):
+        for t, fp in fut:
+            w = min(int(t // 7), weeks - 1)
+            for f in fp:
+                if f in assign:
+                    out[assign[f]][s * weeks + w] = True
+    return out
+
+
+def forecast_units(
+    futures: Sequence[Sequence[tuple[float, tuple[str, ...]]]],
+    assign: Mapping[str, str],
+    theta_mi: float = THETA_MI,
+) -> tuple[list[list[str]], dict[tuple[str, str], float]]:
+    """Units = connected components of modules whose weekly forecast change streams share >= theta bits."""
+    ind = weekly_indicators(futures, assign)
+    mods = sorted(ind)
+    mi = {(a, b): mutual_information(ind[a], ind[b]) for i, a in enumerate(mods) for b in mods[i + 1 :]}
+    units, _ = units_from(mods, [], Evidence(mi, {}), {}, theta_mi)
+    return units, mi
+
+
+def replay(unit_of: Mapping[str, str], commits: Sequence[Sequence[str]]) -> dict[str, float]:
+    """Multi-unit deploys (share of commits redeploying more than one unit) and blast radius (files
+    redeployed per commit: every file in every unit the commit touches)."""
+    size: dict[str, int] = {}
+    for u in unit_of.values():
+        size[u] = size.get(u, 0) + 1
+    multi, blast, n = 0, 0.0, 0
+    for fs in commits:
+        touched = {unit_of[f] for f in fs if f in unit_of}
+        if not touched:
+            continue
+        n += 1
+        multi += len(touched) > 1
+        blast += sum(size[u] for u in touched)
+    return {"commits": n, "multi_unit_deploys": multi / max(n, 1), "blast_radius": blast / max(n, 1)}

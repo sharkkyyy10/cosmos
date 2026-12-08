@@ -1,0 +1,37 @@
+{
+  "claim": "Seismograph finds exactly the three planted hidden assumptions",
+  "command": "cosmos constellation --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "dotnet/samples/Constellation",
+    "data_sha256": "136c7fcbef5ef483caa97a3c5e8d274c9e7588563a3743610cad1434093b4fbe",
+    "repo": "constellation"
+  },
+  "kind": "seismo",
+  "quick": true,
+  "result": {
+    "contract_files": [
+      "Cart_Checkout_UnknownProperty.contract.cs",
+      "Catalog_Cart_ReorderArrays.contract.cs",
+      "Pricing_Cart_NumericSpelling.contract.cs"
+    ],
+    "findings": [
+      "cart->checkout:unknown-property",
+      "catalog->cart:reorder-arrays",
+      "pricing->cart:numeric-spelling"
+    ],
+    "planted": [
+      "cart->checkout:unknown-property",
+      "catalog->cart:reorder-arrays",
+      "pricing->cart:numeric-spelling"
+    ],
+    "scenarios": [
+      "Scenarios.CartShowsNewestItem",
+      "Scenarios.CartSummaryShowsTotal",
+      "Scenarios.CheckoutPaysForCart"
+    ]
+  },
+  "seed": 7,
+  "sha256": "32a3cbd31e562be766c9267dfaa3ec4358369c5986d0d969815ee565c8c677a2",
+  "verdict": "pass"
+}

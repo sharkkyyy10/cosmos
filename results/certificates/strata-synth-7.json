@@ -13,11 +13,11 @@
     "blob_versions": 6463,
     "blobs_verified_by_sha1": 6463,
     "commits": 1960,
-    "derived_stored_as_generators": 47,
+    "derived_stored_as_generators": 0,
     "methods": [
       {
-        "bits_per_commit": 844.788,
-        "bytes": 206973,
+        "bits_per_commit": 288.878,
+        "bytes": 70775,
         "method": "strata"
       },
       {
@@ -34,13 +34,13 @@
     "notes": "strata counts header, Hawkes parameters, coded stream, messages and contents; the tar baseline holds blob contents only (no paths, times or messages); git's pack also holds commit and tree objects",
     "sections_bytes": {
       "coded_stream": 9422,
-      "contents": 189439,
-      "header": 918,
+      "contents": 53292,
+      "header": 867,
       "magic_and_lengths": 20,
       "messages": 7174
     }
   },
   "seed": 7,
-  "sha256": "8d080c0abaf36284e7ea85de2975947a40c54624d907dfa08dca3602c98efa84",
+  "sha256": "af21c14034a8151471ac245beec923bffba571b35c1c2cdf4b2cb3e318ac9402",
   "verdict": "pass"
 }

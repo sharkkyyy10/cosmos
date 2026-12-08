@@ -37,3 +37,25 @@ Each entry names what differs from `docs/BUILD_PLAN.md`, why, and which check pr
    largest share whose full-file recall stays within 5 points of BM25 at the two smallest budgets) and then
    applied unchanged to the benchmark repository (seed 7). There, full-file recall is 1.5 points below BM25
    at 1,000 tokens and above it from 2,000 tokens.
+8. **Each corpus repository's test year is its last full calendar year with at least 30 commits.** The plan
+   tests every repository on the last full calendar year before the lock (2025). junit4 and sinatra are
+   nearly dormant there, so they use 2021 and 2024; the year is recorded in every result file.
+9. **Hubble computes the heat kernel from one eigendecomposition.** `expm_multiply`'s cost grows with
+   tau times the norm of the Laplacian, and the largest scales made it take many minutes on okhttp. For the
+   symmetric normalised Laplacian, `exp(-tau L) = V exp(-tau Lambda) V^T` is the same operator, exact.
+10. **The Limit uses a dense eigensolver up to 3,000 files.** `eigsh(which="SA")` converged very slowly
+    for the smallest Laplacian eigenvalues (about 20 minutes on okhttp); dense `eigvalsh` takes seconds.
+11. **Strata keeps the smaller of two content encodings.** Besides one zstd frame per blob against the
+    previous version of the same path (the plan's method), it can store every blob in one long-window zstd
+    frame with the versions of each path adjacent. On cobra this cut the archive from 637 kB to 399 kB, below
+    the tar baseline. With generators allowed it builds the archive with and without executable compression
+    and keeps the smaller: on the synthetic universe the generator record costs more than the derived
+    file's compressed versions, so no file is stored as a generator there.
+12. **Corpus placement has no telemetry or Visas.** The public repositories have no runtime, so Liquid
+    Topology's replay forms units from forecast change independence alone and assumes every remote edge
+    would be certified; the Constellation sample exercises the Visa gate instead.
+13. **Unification's "separate" heuristics.** Redshift: age TTL (metric: tokens per correct answer). Strata:
+    zstd -19 --long over a tar of blobs, with no footprint model (bits per commit). Event Horizon: BM25 only
+    (support recall at 1,000 tokens). Wind Tunnel: training-year co-change clustering (held-out bits per
+    commit). Liquid Topology: directory split (multi-unit deploys). Wins need non-overlapping 95% bootstrap
+    intervals of the per-repository means; paired differences are reported alongside.

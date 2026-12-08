@@ -1,0 +1,24 @@
+{
+  "claim": "Fillers emerge around holes at least twice as often as around matched non-hole cycles (p < 0.05)",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "holes",
+  "quick": false,
+  "result": {
+    "enrichment": 175.0,
+    "enrichment_infinite": false,
+    "hole_filler_rate": 0.125,
+    "holes": 8,
+    "permutation_p": 0.014985,
+    "random_cycles": 1400,
+    "random_filler_rate": 0.000714286
+  },
+  "seed": 7,
+  "sha256": "a4c251a91e7f8b65e9481d38f7269eaebcd3706bf397812f638c180fc7f7c241",
+  "verdict": "pass"
+}

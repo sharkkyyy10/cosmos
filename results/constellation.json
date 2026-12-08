@@ -1,0 +1,61 @@
+{
+  "visa": {
+    "edges": [
+      {
+        "caller": "cart",
+        "callee": "catalog",
+        "verdict": "granted",
+        "failed_faults": []
+      },
+      {
+        "caller": "cart",
+        "callee": "pricing",
+        "verdict": "granted",
+        "failed_faults": []
+      },
+      {
+        "caller": "checkout",
+        "callee": "cart",
+        "verdict": "granted",
+        "failed_faults": []
+      },
+      {
+        "caller": "checkout",
+        "callee": "pricing",
+        "verdict": "denied",
+        "failed_faults": [
+          "connection-reset",
+          "http503",
+          "timeout"
+        ]
+      }
+    ]
+  },
+  "seismo": {
+    "scenarios": [
+      "Scenarios.CartShowsNewestItem",
+      "Scenarios.CartSummaryShowsTotal",
+      "Scenarios.CheckoutPaysForCart"
+    ],
+    "findings": [
+      "cart->checkout:unknown-property",
+      "catalog->cart:reorder-arrays",
+      "pricing->cart:numeric-spelling"
+    ],
+    "planted": [
+      "cart->checkout:unknown-property",
+      "catalog->cart:reorder-arrays",
+      "pricing->cart:numeric-spelling"
+    ],
+    "contract_files": [
+      "Cart_Checkout_UnknownProperty.contract.cs",
+      "Catalog_Cart_ReorderArrays.contract.cs",
+      "Pricing_Cart_NumericSpelling.contract.cs"
+    ]
+  },
+  "contracts": {
+    "Cart_Checkout_UnknownProperty.contract.cs": "// Pinned assumption found by Seismograph: checkout relies on cart never adding properties to its responses.\n// It passes at baseline and fails under unknown-property in every seeded repeat.\n// Either promote the assumption into the contract or fix checkout, then delete this file.\nusing Cosmos.Seismograph;\nusing Xunit;\n\nnamespace Constellation.Tests.Contracts;\n\n[Trait(\"cosmos\", \"pinned-assumption\")]\npublic sealed class Cart_Checkout_UnknownProperty\n{\n    private const string Snapshot = \"\"\"\n        [{\"skus\":[\"sku-1\",\"sku-2\"],\"count\":2,\"note\":null}]\n        \"\"\";\n\n    [Fact]\n    public async Task Cart_still_sends_no_extra_properties()\n    {\n        await PinnedAssumption.VerifyAsync(\n            new Constellation.ConstellationSample(),\n            \"Scenarios.CheckoutPaysForCart\",\n            \"cart\",\n            \"checkout\",\n            Perturbation.UnknownProperty,\n            Snapshot);\n    }\n}\n",
+    "Catalog_Cart_ReorderArrays.contract.cs": "// Pinned assumption found by Seismograph: cart relies on catalog returning arrays in their current order.\n// It passes at baseline and fails under reorder-arrays in every seeded repeat.\n// Either promote the assumption into the contract or fix cart, then delete this file.\nusing Cosmos.Seismograph;\nusing Xunit;\n\nnamespace Constellation.Tests.Contracts;\n\n[Trait(\"cosmos\", \"pinned-assumption\")]\npublic sealed class Catalog_Cart_ReorderArrays\n{\n    private const string Snapshot = \"\"\"\n        [[{\"sku\":\"sku-3\",\"name\":\"Chair\",\"listPrice\":75.00,\"addedAt\":\"2026-01-04T00:00:00\\u002B00:00\"},{\"sku\":\"sku-1\",\"name\":\"Lamp\",\"listPrice\":1.10,\"addedAt\":\"2026-01-02T00:00:00\\u002B00:00\"}]]\n        \"\"\";\n\n    [Fact]\n    public async Task Catalog_still_keeps_array_order()\n    {\n        await PinnedAssumption.VerifyAsync(\n            new Constellation.ConstellationSample(),\n            \"Scenarios.CartShowsNewestItem\",\n            \"catalog\",\n            \"cart\",\n            Perturbation.ReorderArrays,\n            Snapshot);\n    }\n}\n",
+    "Pricing_Cart_NumericSpelling.contract.cs": "// Pinned assumption found by Seismograph: cart relies on pricing spelling numbers exactly as it does now (for example 1.10, not 1.1).\n// It passes at baseline and fails under numeric-spelling in every seeded repeat.\n// Either promote the assumption into the contract or fix cart, then delete this file.\nusing Cosmos.Seismograph;\nusing Xunit;\n\nnamespace Constellation.Tests.Contracts;\n\n[Trait(\"cosmos\", \"pinned-assumption\")]\npublic sealed class Pricing_Cart_NumericSpelling\n{\n    private const string Snapshot = \"\"\"\n        [{\"total\":1.10,\"currency\":\"EUR\",\"validUntil\":\"2026-01-01T01:00:00\\u002B00:00\",\"promoCode\":null,\"lines\":[{\"sku\":\"sku-1\",\"price\":1.10}]}]\n        \"\"\";\n\n    [Fact]\n    public async Task Pricing_still_spells_numbers_the_same()\n    {\n        await PinnedAssumption.VerifyAsync(\n            new Constellation.ConstellationSample(),\n            \"Scenarios.CartSummaryShowsTotal\",\n            \"pricing\",\n            \"cart\",\n            Perturbation.NumericSpelling,\n            Snapshot);\n    }\n}\n"
+  }
+}

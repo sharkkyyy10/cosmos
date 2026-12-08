@@ -1,0 +1,21 @@
+{
+  "files": 607,
+  "restriction": "all files",
+  "maps": {
+    "as-built": {
+      "k": 13,
+      "bound": 2.70835,
+      "ratio_cut": 461.016,
+      "debt_ratio": 170.22,
+      "holds": true
+    },
+    "windtunnel": {
+      "k": 11,
+      "bound": 2.04839,
+      "ratio_cut": 1626.35,
+      "debt_ratio": 793.963,
+      "holds": true
+    }
+  },
+  "split_unix": 1735689600
+}

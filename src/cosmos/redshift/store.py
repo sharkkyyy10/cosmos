@@ -95,6 +95,7 @@ class Store:
             "files": len(self.by_file),
             "levels": dict(sorted(levels.items())),
             "stale": sum(1 for s in self.facts.values() if s.z > THRESHOLDS[0]),
+            "total_z_bits": round(sum(s.z for s in self.facts.values()), 3),
         }
 
     def save(self, path: Path) -> None:

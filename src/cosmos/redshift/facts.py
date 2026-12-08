@@ -71,7 +71,7 @@ def python_facts(file: str, text: str) -> list[Fact]:
 
 _SIG = re.compile(
     r"^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:export\s+)?(?:static\s+)?"
-    r"(?:fn|func|function|def)\s+(?:\([^)]*\)\s*)?([A-Za-z_][A-Za-z0-9_]*)\s*(\([^)]*\))?"
+    r"(?:fn|fun|func|function|def)\s+(?:\([^)]*\)\s*)?([A-Za-z_][A-Za-z0-9_]*)\s*(\([^)]*\))?"
 )
 
 
@@ -88,6 +88,6 @@ def regex_facts(file: str, text: str) -> list[Fact]:
 def extract(file: str, text: str) -> list[Fact]:
     if file.endswith(".py"):
         return python_facts(file, text)
-    if file.rsplit(".", 1)[-1] in {"rs", "go", "js", "ts", "jsx", "tsx", "mjs", "rb"}:
+    if file.rsplit(".", 1)[-1] in {"rs", "go", "js", "ts", "jsx", "tsx", "mjs", "rb", "kt"}:
         return regex_facts(file, text)
     return []

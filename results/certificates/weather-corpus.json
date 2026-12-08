@@ -1,0 +1,29 @@
+{
+  "claim": "Across the corpus, Hawkes beats homogeneous Poisson on held-out log-likelihood, or the resample forecast beats last-year frequencies on weekly co-change Brier score",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "weather",
+  "quick": false,
+  "result": {
+    "hawkes_minus_poisson_per_event": [
+      2.88779,
+      1.57358,
+      4.40703
+    ],
+    "lastyear_minus_resample_brier": [
+      -0.0022912,
+      -0.00344069,
+      -0.00121604
+    ],
+    "repos_hawkes_wins": 12,
+    "repos_resample_wins": 1
+  },
+  "seed": 7,
+  "sha256": "61b371583721d2235a94692ecde798d29494a1c72f49e6457102b6b4ea27c0ac",
+  "verdict": "pass"
+}

@@ -21,7 +21,7 @@ import scipy.sparse.linalg as spla
 from scipy.sparse.csgraph import connected_components
 
 MAX_FILES = 3000
-DENSE_MAX = 500
+DENSE_MAX = 3000  # dense eigvalsh is fast here; eigsh(which="SA") converges slowly near zero
 
 
 def laplacian(w: np.ndarray) -> np.ndarray:

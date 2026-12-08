@@ -1,0 +1,28 @@
+{
+  "claim": "Redshift reaches 99% of always-reread accuracy at no more than 50% of its tokens",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "redshift",
+  "quick": false,
+  "result": {
+    "accuracy_ratio": [
+      0.999892,
+      0.999677,
+      1.0
+    ],
+    "repos": 11,
+    "token_share": [
+      0.17247,
+      0.118228,
+      0.232108
+    ]
+  },
+  "seed": 7,
+  "sha256": "ba06cd39d5dd2a3280e737bc9f7e3e426900d4ff516876f0c3f409a0ab09ab4e",
+  "verdict": "pass"
+}

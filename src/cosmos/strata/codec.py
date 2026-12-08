@@ -42,7 +42,9 @@ LEVEL = 19
 PI_SCALE = 4096
 TIME_SYMBOLS = 66
 ETA = 0.1
-KIND_ZSTD, KIND_DELTA, KIND_DERIVED, KIND_RAW = 0, 1, 2, 3
+KIND_ZSTD, KIND_DELTA, KIND_DERIVED, KIND_RAW, KIND_SOLID = 0, 1, 2, 3, 4
+MODE_PER_BLOB, MODE_SOLID = 0, 1
+SOLID_WINDOW_LOG = 27
 
 
 @dataclass
@@ -232,18 +234,29 @@ def _escape_decode(dec: Decoder, m: Model) -> tuple[int, ...]:
     return tuple(sorted(out))
 
 
+ADAPT_LIMIT = 1 << 15
+
+
+def _bump(freqs: list[int], symbol: int, inc: int) -> None:
+    """Adaptive count update; halve the table (every count stays >= 1) before it nears the coder's limit."""
+    freqs[symbol] += inc
+    if sum(freqs) > ADAPT_LIMIT:
+        for i, f in enumerate(freqs):
+            freqs[i] = max(1, f // 2)
+
+
 def _time_encode(enc: Encoder, m: Model, dt: int) -> None:
     z = 2 * dt if dt >= 0 else -2 * dt - 1
     nb = z.bit_length()
     encode_freq(enc, nb, m.time_freq)
-    m.time_freq[nb] += 8
+    _bump(m.time_freq, nb, 8)
     if nb > 1:
         enc.bits(z - (1 << (nb - 1)), nb - 1)
 
 
 def _time_decode(dec: Decoder, m: Model) -> int:
     nb = dec.decode_freq(m.time_freq)
-    m.time_freq[nb] += 8
+    _bump(m.time_freq, nb, 8)
     z = 0 if nb == 0 else (1 << (nb - 1)) + (dec.bits(nb - 1) if nb > 1 else 0)
     return z // 2 if z % 2 == 0 else -(z + 1) // 2
 
@@ -280,7 +293,19 @@ class PackStats:
         return sum(self.sections.values())
 
 
-def pack(repo: Path, out: Path, allow_generators: bool = False) -> PackStats:
+def pack(repo: Path, out: Path, allow_generators: bool = False, force_generators: bool = False) -> PackStats:
+    """Pack ``repo``. With generators allowed, the archive is built with and without executable
+    compression and the smaller is kept (``force_generators`` keeps the generator variant)."""
+    blob, stats = _pack_once(repo, allow_generators)
+    if allow_generators and not force_generators:
+        plain, plain_stats = _pack_once(repo, False)
+        if len(plain) < len(blob):
+            blob, stats = plain, plain_stats
+    out.write_bytes(blob)
+    return stats
+
+
+def _pack_once(repo: Path, allow_generators: bool) -> tuple[bytes, PackStats]:
     history = read_history(repo)
     paths = sorted({p for rc in history for p, _ in rc.changes})
     depth = as_built_depth(paths) if paths else 1
@@ -304,6 +329,7 @@ def pack(repo: Path, out: Path, allow_generators: bool = False) -> PackStats:
     index = {p: i for i, p in enumerate(paths)}
     enc = Encoder()
     contents = bytearray()
+    entries: list[tuple[str, bytes, bytes | None]] = []
     state: dict[str, bytes] = {}
     blobs = derived = 0
     prev_t = 0
@@ -329,7 +355,7 @@ def pack(repo: Path, out: Path, allow_generators: bool = False) -> PackStats:
             for p in fp:
                 flag = 1 if paths[p] in deleted else 0
                 encode_freq(enc, flag, model.del_freq)
-                model.del_freq[flag] += 1
+                _bump(model.del_freq, flag, 1)
             model.update(i, fp)
             changes = sorted(rc.changes, key=lambda x: (any(g.matches(x[0]) for g in active), x[0]))
             for path, oid in changes:
@@ -339,10 +365,17 @@ def pack(repo: Path, out: Path, allow_generators: bool = False) -> PackStats:
                 data = reader.read(oid)
                 kind, payload = _encode_content(path, data, state, active)
                 contents += bytes([kind]) + _varint(len(payload)) + payload
+                entries.append((path, data, payload if kind == KIND_DERIVED else None))
                 blobs += 1
                 derived += kind == KIND_DERIVED
                 state[path] = data
     coded = enc.finish()
+    solid = _solid(entries)
+    contents = (
+        bytearray([MODE_SOLID]) + solid
+        if len(solid) < len(contents)
+        else bytearray([MODE_PER_BLOB]) + contents
+    )
     header_z = zstd.ZstdCompressor(level=LEVEL).compress(json.dumps(header, separators=(",", ":")).encode())
     msgs_z = zstd.ZstdCompressor(level=LEVEL).compress(
         "\x00".join(rc.msg for rc in history).encode("utf-8", "surrogateescape")
@@ -357,7 +390,6 @@ def pack(repo: Path, out: Path, allow_generators: bool = False) -> PackStats:
         + msgs_z
         + bytes(contents)
     )
-    out.write_bytes(blob)
     sections = {
         "magic_and_lengths": len(blob) - len(header_z) - len(coded) - len(msgs_z) - len(contents),
         "header": len(header_z),
@@ -365,7 +397,31 @@ def pack(repo: Path, out: Path, allow_generators: bool = False) -> PackStats:
         "messages": len(msgs_z),
         "contents": len(contents),
     }
-    return PackStats(len(history), blobs, derived, sections)
+    return blob, PackStats(len(history), blobs, derived, sections)
+
+
+def _solid_order(entries: Sequence[tuple[str, int]]) -> list[int]:
+    """Solid-stream order: entries grouped by path, oldest first, so each version follows its predecessor."""
+    return sorted(range(len(entries)), key=lambda i: (entries[i][0], i))
+
+
+def _solid(entries: Sequence[tuple[str, bytes, bytes | None]]) -> bytes:
+    """One long-window zstd frame over every stored blob, versions of a path adjacent; derived files
+    keep their generator record."""
+    table = bytearray(_varint(len(entries)))
+    for _path, data, derived in entries:
+        if derived is not None:
+            table += bytes([KIND_DERIVED]) + _varint(len(derived)) + derived
+        else:
+            table += bytes([KIND_SOLID]) + _varint(len(data))
+    order = _solid_order([(p, i) for i, (p, _, _) in enumerate(entries)])
+    stream = b"".join(entries[i][1] for i in order if entries[i][2] is None)
+    window = min(SOLID_WINDOW_LOG, max(10, math.ceil(math.log2(max(len(stream), 1))) + 1))
+    params = zstd.ZstdCompressionParameters.from_level(
+        LEVEL, window_log=window, enable_ldm=True, write_checksum=0
+    )
+    frame = zstd.ZstdCompressor(compression_params=params).compress(stream)
+    return bytes(table) + _varint(len(frame)) + frame
 
 
 def _encode_content(
@@ -411,15 +467,16 @@ def unpack_iter(archive: bytes, allow_generators: bool = False) -> Iterator[Unpa
     paths: list[str] = header["paths"]
     model = Model(paths, header["depth"], header["mu"], header["alpha"], header["beta"])
     dec = Decoder(coded)
-    state: dict[str, bytes] = {}
+    # Phase 1: the coded stream alone gives every commit's time, footprint and delete flags.
+    meta: list[tuple[int, list[str], list[str]]] = []  # (time, deleted paths, live paths in content order)
     t = None
-    for n in range(header["n"]):
+    for _ in range(header["n"]):
         dt = _time_decode(dec, model)
         t = dt if t is None else t + dt  # the first gap is from 0, so t is absolute
         pi = model.pi_freqs(t)
         i = dec.decode_freq(pi)
         if i == model.k:
-            yield Unpacked(t, messages[n], {})
+            meta.append((t, [], []))
             continue
         freqs = model.fp_freqs(i)
         j = dec.decode_freq(freqs)
@@ -427,25 +484,59 @@ def unpack_iter(archive: bytes, allow_generators: bool = False) -> Iterator[Unpa
         flags = []
         for _ in fp:
             flag = dec.decode_freq(model.del_freq)
-            model.del_freq[flag] += 1
+            _bump(model.del_freq, flag, 1)
             flags.append(flag)
         model.update(i, fp)
-        changes: dict[str, bytes | None] = {}
         live = sorted(
             (paths[p] for p, f in zip(fp, flags, strict=True) if not f),
             key=lambda x: (any(g.matches(x) for g in gens), x),
         )
-        for p, f in zip(fp, flags, strict=True):
-            if f:
-                changes[paths[p]] = None
-                state.pop(paths[p], None)
-        for path in live:
+        meta.append((t, [paths[p] for p, f in zip(fp, flags, strict=True) if f], live))
+    # Phase 2: contents, per blob or from one solid stream.
+    mode = buf.read(1)[0]
+    entry_paths = [p for _, _, live in meta for p in live]
+    solid_data: dict[int, bytes] = {}
+    records: list[tuple[int, bytes]] = []
+    if mode == MODE_SOLID:
+        count = _read_varint(buf)
+        if count != len(entry_paths):
+            raise ValueError("corrupt archive: content table does not match the coded stream")
+        lengths: dict[int, int] = {}
+        for k in range(count):
             kind = buf.read(1)[0]
-            payload = buf.read(_read_varint(buf))
-            data = _decode_content(path, kind, payload, state, gens)
+            if kind == KIND_DERIVED:
+                records.append((kind, buf.read(_read_varint(buf))))
+            else:
+                lengths[k] = _read_varint(buf)
+                records.append((kind, b""))
+        stream = zstd.ZstdDecompressor().decompress(
+            buf.read(_read_varint(buf)), max_output_size=sum(lengths.values())
+        )
+        pos = 0
+        for k in _solid_order([(p, k) for k, p in enumerate(entry_paths)]):
+            if k in lengths:
+                solid_data[k] = stream[pos : pos + lengths[k]]
+                pos += lengths[k]
+    state: dict[str, bytes] = {}
+    k = 0
+    for n, (when, deleted, live) in enumerate(meta):
+        changes: dict[str, bytes | None] = {}
+        for path in deleted:
+            changes[path] = None
+            state.pop(path, None)
+        for path in live:
+            if mode == MODE_SOLID:
+                kind, payload = records[k]
+                data = (
+                    solid_data[k] if kind == KIND_SOLID else _decode_content(path, kind, payload, state, gens)
+                )
+            else:
+                kind = buf.read(1)[0]
+                data = _decode_content(path, kind, buf.read(_read_varint(buf)), state, gens)
             changes[path] = data
             state[path] = data
-        yield Unpacked(t, messages[n], changes)
+            k += 1
+        yield Unpacked(when, messages[n], changes)
 
 
 def _decode_content(

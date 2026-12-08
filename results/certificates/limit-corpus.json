@@ -1,0 +1,69 @@
+{
+  "claim": "The debt ratio correlates (Spearman rho >= 0.3) with the held-out cross-module commit share",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "limit",
+  "quick": false,
+  "result": {
+    "per_repo": {
+      "axum": [
+        170.22,
+        0.350746
+      ],
+      "click": [
+        40.8941,
+        0.186667
+      ],
+      "cobra": [
+        78.5765,
+        0.175
+      ],
+      "express": [
+        31.3561,
+        0.115789
+      ],
+      "flask": [
+        74.0268,
+        0.530612
+      ],
+      "gin": [
+        48.3847,
+        0.107914
+      ],
+      "jekyll": [
+        239.768,
+        0.148148
+      ],
+      "junit4": [
+        65.6156,
+        0.0
+      ],
+      "okhttp": [
+        41.9408,
+        0.219949
+      ],
+      "requests": [
+        60.7479,
+        0.135135
+      ],
+      "ripgrep": [
+        37.7539,
+        0.396104
+      ],
+      "sinatra": [
+        78.1023,
+        0.416667
+      ]
+    },
+    "repos": 12,
+    "spearman_rho": 0.167832
+  },
+  "seed": 7,
+  "sha256": "c493da84c15b69802552053d21874edea2d6592f5caa344d38a173a9ddd4e54c",
+  "verdict": "negative"
+}

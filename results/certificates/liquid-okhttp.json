@@ -1,0 +1,137 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:okhttp --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "0c4790dafaf6..86886b585655",
+    "data_sha256": "e94e077b3e8426eea2f7cbf7fc1567002c928ed96033e8ef49b50055a7c21be1",
+    "repo": "corpus:okhttp"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.277274,
+    "split_unix": 1735689600,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 209.951,
+        "commits": 391,
+        "multi_unit_deploys": 0.219949,
+        "units": 51
+      },
+      "baseline:monolith": {
+        "blast_radius": 1465.0,
+        "commits": 391,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 1263.77,
+        "commits": 391,
+        "multi_unit_deploys": 0.0409207,
+        "units": 22
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        ".github",
+        "android-test",
+        "benchmarks",
+        "buildSrc",
+        "docs",
+        "gradle",
+        "mockwebserver",
+        "mockwebserver-deprecated",
+        "mockwebserver-junit4",
+        "mockwebserver-junit5",
+        "native-image-tests",
+        "okcurl",
+        "okhttp",
+        "okhttp-android-support",
+        "okhttp-apache",
+        "okhttp-brotli",
+        "okhttp-dnsoverhttps",
+        "okhttp-hpacktests",
+        "okhttp-logging-interceptor",
+        "okhttp-sse",
+        "okhttp-testing-support",
+        "okhttp-tests",
+        "okhttp-tls",
+        "okhttp-urlconnection",
+        "okhttp-ws",
+        "okhttp-ws-tests",
+        "okio",
+        "regression-test",
+        "samples"
+      ],
+      [
+        ".buildscript"
+      ],
+      [
+        ".circleci"
+      ],
+      [
+        ".devcontainer"
+      ],
+      [
+        ".junit.run"
+      ],
+      [
+        ".vscode"
+      ],
+      [
+        "android-test-app"
+      ],
+      [
+        "bom"
+      ],
+      [
+        "build-logic"
+      ],
+      [
+        "container-tests"
+      ],
+      [
+        "fuzzing"
+      ],
+      [
+        "javadoc"
+      ],
+      [
+        "kotlin-js-store"
+      ],
+      [
+        "okhttp-android"
+      ],
+      [
+        "okhttp-bom"
+      ],
+      [
+        "okhttp-coroutines"
+      ],
+      [
+        "okhttp-idna-mapping-table"
+      ],
+      [
+        "okhttp-java-net-cookiejar"
+      ],
+      [
+        "okhttp-osgi-tests"
+      ],
+      [
+        "okhttp-protocols"
+      ],
+      [
+        "src"
+      ],
+      [
+        "website"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "952159fb2620f1857e66f942628c692815b98e34e08eea5bafb3293aab6291ad",
+  "verdict": "pass"
+}

@@ -1,0 +1,148 @@
+{
+  "claim": "Redshift answers with at least 99% of always-reread accuracy using at most 50% of its tokens",
+  "command": "cosmos redshift bench corpus:express --seed 7 --split 2025-01-01",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "9998490f93d3..c2fb76e99f73",
+    "data_sha256": "3cb8e0b5165bbffb7dfeae198d2eef88e012cbd53630fe642ee2ca7e53e81a90",
+    "repo": "corpus:express"
+  },
+  "kind": "redshift",
+  "quick": false,
+  "result": {
+    "accuracy_vs_always": 1.0,
+    "by_rate": [
+      {
+        "every": 1,
+        "methods": [
+          {
+            "accuracy": 1.0,
+            "method": "ours",
+            "tokens": 35610
+          },
+          {
+            "accuracy": 1.0,
+            "method": "baseline:always-reread",
+            "tokens": 855370
+          },
+          {
+            "accuracy": 0.994832,
+            "method": "baseline:age-ttl",
+            "tokens": 234634
+          },
+          {
+            "accuracy": 0.96124,
+            "method": "baseline:never-reread",
+            "tokens": 0
+          }
+        ]
+      },
+      {
+        "every": 3,
+        "methods": [
+          {
+            "accuracy": 1.0,
+            "method": "ours",
+            "tokens": 34360
+          },
+          {
+            "accuracy": 1.0,
+            "method": "baseline:always-reread",
+            "tokens": 250775
+          },
+          {
+            "accuracy": 1.0,
+            "method": "baseline:age-ttl",
+            "tokens": 141541
+          },
+          {
+            "accuracy": 0.96748,
+            "method": "baseline:never-reread",
+            "tokens": 0
+          }
+        ]
+      },
+      {
+        "every": 10,
+        "methods": [
+          {
+            "accuracy": 1.0,
+            "method": "ours",
+            "tokens": 32685
+          },
+          {
+            "accuracy": 1.0,
+            "method": "baseline:always-reread",
+            "tokens": 83480
+          },
+          {
+            "accuracy": 1.0,
+            "method": "baseline:age-ttl",
+            "tokens": 67043
+          },
+          {
+            "accuracy": 0.916667,
+            "method": "baseline:never-reread",
+            "tokens": 0
+          }
+        ]
+      }
+    ],
+    "every": 1,
+    "files": 142,
+    "methods": [
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "method": "ours",
+        "questions": 387,
+        "tokens": 35610
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "method": "baseline:always-reread",
+        "questions": 387,
+        "tokens": 855370
+      },
+      {
+        "accuracy": 0.994832,
+        "ci_high": 1.0,
+        "ci_low": 0.98708,
+        "method": "baseline:age-ttl",
+        "questions": 387,
+        "tokens": 234634
+      },
+      {
+        "accuracy": 0.96124,
+        "ci_high": 0.979328,
+        "ci_low": 0.943088,
+        "method": "baseline:never-reread",
+        "questions": 387,
+        "tokens": 0
+      }
+    ],
+    "ours_reads": {
+      "diff": 50,
+      "full": 3
+    },
+    "questions_per_step": 4,
+    "start_index": 3727,
+    "store": {
+      "facts": 85,
+      "files": 142,
+      "levels": {
+        "L1": 1,
+        "L3": 84
+      },
+      "stale": 3,
+      "total_z_bits": 56.763
+    },
+    "token_share_vs_always": 0.0416311
+  },
+  "seed": 7,
+  "sha256": "e0a72c0c009344c1da955b8d4bf699e372e453666d561cb105da6820e07b057f",
+  "verdict": "pass"
+}

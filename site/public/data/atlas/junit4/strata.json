@@ -1,0 +1,31 @@
+{
+  "commits": 2122,
+  "blob_versions": 7829,
+  "blobs_verified_by_sha1": 7829,
+  "derived_stored_as_generators": 0,
+  "sections_bytes": {
+    "magic_and_lengths": 21,
+    "header": 10684,
+    "coded_stream": 13935,
+    "messages": 59953,
+    "contents": 5980788
+  },
+  "methods": [
+    {
+      "method": "strata",
+      "bytes": 6065381,
+      "bits_per_commit": 22866.7
+    },
+    {
+      "method": "baseline:git-gc-aggressive",
+      "bytes": 8660531,
+      "bits_per_commit": 32650.4
+    },
+    {
+      "method": "baseline:zstd-19-long-tar",
+      "bytes": 6264252,
+      "bits_per_commit": 23616.4
+    }
+  ],
+  "notes": "strata counts header, Hawkes parameters, coded stream, messages and contents; the tar baseline holds blob contents only (no paths, times or messages); git's pack also holds commit and tree objects"
+}

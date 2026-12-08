@@ -1,0 +1,81 @@
+{
+  "claim": "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics",
+  "command": "cosmos place corpus:jekyll --split 2025-01-01 --seed 7 --samples 200",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "d189e05d2367..97c3bdc822df",
+    "data_sha256": "5ad5a6e712fb910e7813407927574fa7cabbe93e3e37dcc27c9ebdedd43ab689",
+    "repo": "corpus:jekyll"
+  },
+  "kind": "liquid",
+  "quick": false,
+  "result": {
+    "max_mi_bits": 0.301882,
+    "split_unix": 1735689600,
+    "strategies": {
+      "baseline:directories": {
+        "blast_radius": 140.759,
+        "commits": 54,
+        "multi_unit_deploys": 0.148148,
+        "units": 17
+      },
+      "baseline:monolith": {
+        "blast_radius": 998.0,
+        "commits": 54,
+        "multi_unit_deploys": 0.0,
+        "units": 1
+      },
+      "liquid": {
+        "blast_radius": 888.333,
+        "commits": 54,
+        "multi_unit_deploys": 0.0185185,
+        "units": 11
+      }
+    },
+    "theta_mi_bits": 0.05,
+    "units": [
+      [
+        ".",
+        ".github",
+        "docs",
+        "exe",
+        "features",
+        "lib",
+        "test"
+      ],
+      [
+        ".devcontainer"
+      ],
+      [
+        "benchmark"
+      ],
+      [
+        "bin"
+      ],
+      [
+        "doc"
+      ],
+      [
+        "jekyll-docs"
+      ],
+      [
+        "output"
+      ],
+      [
+        "rake"
+      ],
+      [
+        "rubocop"
+      ],
+      [
+        "script"
+      ],
+      [
+        "site"
+      ]
+    ]
+  },
+  "seed": 7,
+  "sha256": "153c8fb185033d5f3f8ee4b67cbee0a2fcfbc576bbec7c8ca84344eb875b2106",
+  "verdict": "pass"
+}

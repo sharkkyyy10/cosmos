@@ -1,0 +1,55 @@
+{
+  "split_unix": 1704067200,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 8,
+      "commits": 48,
+      "multi_unit_deploys": 0.291667,
+      "blast_radius": 302.688
+    },
+    "baseline:directories": {
+      "units": 12,
+      "commits": 48,
+      "multi_unit_deploys": 0.416667,
+      "blast_radius": 139.854
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 48,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 529.0
+    }
+  },
+  "units": [
+    [
+      ".",
+      "compat",
+      "lib",
+      "test"
+    ],
+    [
+      ".github"
+    ],
+    [
+      "doc"
+    ],
+    [
+      "examples"
+    ],
+    [
+      "files"
+    ],
+    [
+      "gems"
+    ],
+    [
+      "rack-protection",
+      "sinatra-contrib"
+    ],
+    [
+      "site"
+    ]
+  ],
+  "max_mi_bits": 0.373157
+}

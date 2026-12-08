@@ -1,0 +1,45 @@
+{
+  "split_unix": 1735689600,
+  "theta_mi_bits": 0.05,
+  "strategies": {
+    "liquid": {
+      "units": 6,
+      "commits": 40,
+      "multi_unit_deploys": 0.175,
+      "blast_radius": 44.475
+    },
+    "baseline:directories": {
+      "units": 6,
+      "commits": 40,
+      "multi_unit_deploys": 0.175,
+      "blast_radius": 44.475
+    },
+    "baseline:monolith": {
+      "units": 1,
+      "commits": 40,
+      "multi_unit_deploys": 0.0,
+      "blast_radius": 113.0
+    }
+  },
+  "units": [
+    [
+      "."
+    ],
+    [
+      ".circleci"
+    ],
+    [
+      ".github"
+    ],
+    [
+      "cobra"
+    ],
+    [
+      "doc"
+    ],
+    [
+      "site"
+    ]
+  ],
+  "max_mi_bits": 0.0312704
+}

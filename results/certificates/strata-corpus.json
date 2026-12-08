@@ -1,0 +1,22 @@
+{
+  "claim": "Strata is smaller than git gc --aggressive, model bytes included",
+  "command": "cosmos bench --full --aggregate --seed 7",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "12 repositories",
+    "data_sha256": "8e0de087911ba9b8da931fc8826b7c9fd641b6e61dbdb335538ab005f00a6f52",
+    "repo": "corpus"
+  },
+  "kind": "strata",
+  "quick": false,
+  "result": {
+    "git_gc_bytes": 73264326,
+    "repos_smaller_than_gc": 12,
+    "repos_smaller_than_tar": 12,
+    "strata_bytes": 32677895,
+    "zstd_tar_bytes": 35248528
+  },
+  "seed": 7,
+  "sha256": "468ab7b06a0856fb2772ea7ea70910aa45f99947ac6d27519166075f206b8691",
+  "verdict": "pass"
+}

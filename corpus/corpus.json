@@ -1,0 +1,17 @@
+{
+  "corpus_version": 1,
+  "repos": [
+    {"name": "requests", "url": "https://github.com/psf/requests.git", "language": "Python"},
+    {"name": "flask", "url": "https://github.com/pallets/flask.git", "language": "Python"},
+    {"name": "express", "url": "https://github.com/expressjs/express.git", "language": "JavaScript"},
+    {"name": "sinatra", "url": "https://github.com/sinatra/sinatra.git", "language": "Ruby"},
+    {"name": "junit4", "url": "https://github.com/junit-team/junit4.git", "language": "Java"},
+    {"name": "okhttp", "url": "https://github.com/square/okhttp.git", "language": "Kotlin"},
+    {"name": "ripgrep", "url": "https://github.com/BurntSushi/ripgrep.git", "language": "Rust"},
+    {"name": "axum", "url": "https://github.com/tokio-rs/axum.git", "language": "Rust"},
+    {"name": "cobra", "url": "https://github.com/spf13/cobra.git", "language": "Go"},
+    {"name": "gin", "url": "https://github.com/gin-gonic/gin.git", "language": "Go"},
+    {"name": "jekyll", "url": "https://github.com/jekyll/jekyll.git", "language": "Ruby"},
+    {"name": "click", "url": "https://github.com/pallets/click.git", "language": "Python"}
+  ]
+}

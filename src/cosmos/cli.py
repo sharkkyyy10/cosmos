@@ -18,6 +18,8 @@ app.add_typer(schema_app, name="schema")
 app.add_typer(cert_app, name="cert")
 strata_app = typer.Typer(no_args_is_help=True, help="Strata: lossless, verified history compression.")
 app.add_typer(strata_app, name="strata")
+fixtures_app = typer.Typer(no_args_is_help=True, help="Cross-language fixtures from the Python reference.")
+app.add_typer(fixtures_app, name="fixtures")
 redshift_app = typer.Typer(no_args_is_help=True, help="Redshift: memory with measured staleness.")
 app.add_typer(redshift_app, name="redshift")
 
@@ -73,9 +75,17 @@ def bench(
     quick: Annotated[bool, typer.Option("--quick", help="CI bench on synthetic universe 7")] = False,
     full: Annotated[bool, typer.Option("--full", help="Full research protocol on the corpus")] = False,
     out: Annotated[Path, typer.Option(help="MBB output file")] = Path("results/mbb.json"),
-    seed: Annotated[int, typer.Option(help="Bootstrap seed")] = 7,
+    seed: Annotated[int, typer.Option(help="Seed")] = 7,
+    repos: Annotated[str | None, typer.Option(help="Comma-separated corpus names (default: all)")] = None,
+    aggregate: Annotated[
+        bool, typer.Option("--aggregate", help="Only pool existing per-repository results")
+    ] = False,
+    force: Annotated[
+        bool, typer.Option("--force", help="Recompute repositories that already have results")
+    ] = False,
+    cert_dir: Annotated[Path | None, typer.Option(help="Unused; accepted so certificates can replay")] = None,
 ) -> None:
-    """Run the Meaning Budget Benchmark."""
+    """Run the Meaning Budget Benchmark (quick) or the full research protocol."""
     if quick == full:
         fail("choose exactly one of --quick or --full")
     if quick:
@@ -83,8 +93,54 @@ def bench(
 
         write_json(out, q.run(seed))
         typer.echo(f"wrote {out}")
-    else:
-        fail("--full lands in phase P8")
+        return
+    import json as _json
+
+    from cosmos.bench import corpus
+    from cosmos.bench import full as fb
+
+    root = (
+        out.parent
+        if cert_dir is None
+        else cert_dir.parent
+        if cert_dir.name == "certificates"
+        else Path("results")
+    )
+    if aggregate:
+        if cert_dir is None:
+            doc = fb.aggregate(seed, Path("results"), out)
+        else:
+            doc = fb.aggregate(seed, _replay_root(cert_dir), out, cert_dir)
+        typer.echo(_json.dumps(doc["verdicts"]))
+        return
+    names = repos.split(",") if repos else [e["name"] for e in corpus.entries()]
+    lock = corpus.load_lock()["repos"]
+    for n in names:
+        summary = root / "atlas" / n / "summary.json"
+        if (
+            summary.exists()
+            and not force
+            and n in lock
+            and _json.loads(summary.read_text()).get("sha") == lock[n]["sha"]
+        ):
+            typer.echo(f"[{n}] up to date")
+            continue
+        fb.analyse(n, seed, root=root, log=lambda m: typer.echo(m))
+    doc = fb.aggregate(seed, root, out)
+    typer.echo(_json.dumps(doc["verdicts"]))
+
+
+def _replay_root(cert_dir: Path) -> Path:
+    """During certificate replay, read the committed per-repository results and write into the temp dir."""
+    import shutil
+
+    tmp_root = cert_dir / "replay"
+    (tmp_root / "atlas").mkdir(parents=True, exist_ok=True)
+    for summary in Path("results/atlas").glob("*/summary.json"):
+        dst = tmp_root / "atlas" / summary.parent.name
+        dst.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(summary, dst / "summary.json")
+    return tmp_root
 
 
 @schema_app.command("check")
@@ -131,25 +187,53 @@ def cert_verify(
 
 @app.command()
 def place(
+    repo: Annotated[str | None, typer.Argument(help="Repository for the replay benchmark")] = None,
     synthetic: Annotated[
         bool, typer.Option("--synthetic", help="Synthetic change streams and telemetry")
     ] = False,
     seed: Annotated[int, typer.Option()] = 7,
     visas: Annotated[Path | None, typer.Option(help="Directory of Visa JSON files")] = None,
-    out: Annotated[Path, typer.Option()] = Path("placement.json"),
+    split: Annotated[str, typer.Option(help="Split date for the replay")] = "auto",
+    samples: Annotated[int, typer.Option(help="Sampled futures")] = 200,
+    name: Annotated[str | None, typer.Option(help="Atlas page name")] = None,
+    out: Annotated[Path | None, typer.Option()] = None,
+    cert_dir: Annotated[Path, typer.Option()] = Path("results/certificates"),
 ) -> None:
-    """Compute placement.json (Liquid Topology)."""
+    """Liquid Topology: placement.json (--synthetic) or the replay benchmark on a repository."""
     from cosmos import place as pl
     from cosmos.schemas import errors
 
-    if not synthetic:
-        fail("only --synthetic is available before phase P8")
-    doc = pl.synthetic(seed, pl.load_visas(visas))
-    errs = errors("placement", doc)
-    if errs:
-        fail("placement does not match its schema: " + "; ".join(errs))
-    write_json(out, doc)
-    typer.echo(f"wrote {out}: {len(doc['units'])} units, {len(doc['edges'])} edges")
+    if synthetic:
+        doc = pl.synthetic(seed, pl.load_visas(visas))
+        errs = errors("placement", doc)
+        if errs:
+            fail("placement does not match its schema: " + "; ".join(errs))
+        target = out or Path("placement.json")
+        write_json(target, doc)
+        typer.echo(f"wrote {target}: {len(doc['units'])} units, {len(doc['edges'])} edges")
+        return
+    if repo is None:
+        fail("give a repository or --synthetic")
+        return
+    from cosmos import engines
+
+    page = page_name(repo, name)
+    result, verdict, commits = engines.liquid(repo, split, seed, samples)
+    claim = "Liquid Topology is not dominated by one unit per top-level directory on both replay metrics"
+    _emit(
+        "liquid",
+        claim,
+        repo,
+        f"--split {split} --seed {seed} --samples {samples}",
+        seed,
+        out or Path("results/atlas") / page / "liquid.json",
+        cert_dir,
+        page,
+        result,
+        verdict,
+        commits,
+        verb="place",
+    )
 
 
 @app.command()
@@ -158,15 +242,36 @@ def atlas(
     name: Annotated[str | None, typer.Option(help="Atlas page name")] = None,
     out: Annotated[Path, typer.Option(help="Atlas root directory")] = Path("results/atlas"),
 ) -> None:
-    """Write the Atlas files for one repository and refresh the index."""
-    from cosmos.atlas import history_footprints, orrery
-    from cosmos.mining import as_built_map, mine
-    from cosmos.synth import resolve_repo
+    """Write the Orrery data (forecast footprints, co-change, holes) for one repository."""
+    from cosmos import engines
+    from cosmos.atlas import orrery
+    from cosmos.holes.report import find
+    from cosmos.weather.forecast import auto_split, cochange_from_pool
 
-    commits, _ = mine(resolve_repo(repo))
+    _, commits = engines.load(repo)
+    split = auto_split(commits)
+    _, maps, pool = engines.wind(repo, commits, split, 7, 200)
+    assign = maps["as-built"]
+    files = sorted(assign)
+    w = cochange_from_pool(pool, files)
+    cochange = [
+        [i, j, round(float(w[i, j]), 6)]
+        for i in range(len(files))
+        for j in range(i + 1, len(files))
+        if w[i, j] > 0
+    ]
+    holes, _, _ = find([c for c in commits if c.t < split])
     page = name or repo.replace(":", "-").rstrip("/").rsplit("/", 1)[-1]
-    assign = as_built_map(f for c in commits for f in c.files)
-    doc = orrery(assign, history_footprints(commits), "observed history (every commit, weight 1)")
+    doc = orrery(
+        assign,
+        pool,
+        "one forecast year: 200 sampled futures, weight = expected commits with that footprint",
+        {
+            "cochange": cochange,
+            "windtunnel": [maps["windtunnel"][f] for f in files],
+            "holes": [h["files"] for h in holes["holes"]],
+        },
+    )
     write_json(out / page / "orrery.json", doc)
     refresh_index(out)
     typer.echo(f"wrote {out / page}")
@@ -196,8 +301,34 @@ def weather(
     split: Annotated[str, typer.Option(help="Split date (YYYY-MM-DD) or auto")] = "auto",
     name: Annotated[str | None, typer.Option(help="Atlas page name")] = None,
     out: Annotated[Path | None, typer.Option(help="Output JSON (default: the Atlas page)")] = None,
+    check: Annotated[bool, typer.Option("--check", help="Held-out kill test with a certificate")] = False,
+    seed: Annotated[int, typer.Option()] = 7,
+    samples: Annotated[int, typer.Option()] = 200,
+    cert_dir: Annotated[Path, typer.Option()] = Path("results/certificates"),
 ) -> None:
     """Fit Weather (Hawkes + resample fallback) and write parameters and the temperature series."""
+    if check:
+        from cosmos import engines
+
+        page = page_name(repo, name)
+        result, verdict, commits = engines.weather_kill(repo, split, seed, samples)
+        claim = (
+            "Hawkes beats Poisson on held-out likelihood or the resample forecast beats last-year frequencies"
+        )
+        _emit(
+            "weather",
+            claim,
+            repo,
+            f"--split {split} --seed {seed} --samples {samples} --check",
+            seed,
+            out or Path("results/atlas") / page / "weather-check.json",
+            cert_dir,
+            page,
+            result,
+            verdict,
+            commits,
+        )
+        return
     from cosmos.mining import mine as do_mine
     from cosmos.synth import resolve_repo
     from cosmos.weather.forecast import fit, split_at
@@ -388,6 +519,7 @@ def holes_cmd(
 def redshift_bench(
     repo: Repo,
     seed: Seed = 7,
+    split: Annotated[str | None, typer.Option(help="Replay only the year after this date")] = None,
     name: Name = None,
     out: Out = None,
     cert_dir: CertDir = Path("results/certificates"),
@@ -396,13 +528,13 @@ def redshift_bench(
     from cosmos import engines
 
     page = page_name(repo, name)
-    result, verdict, commits = engines.redshift(repo, seed)
+    result, verdict, commits = engines.redshift(repo, seed, split)
     claim = "Redshift answers with at least 99% of always-reread accuracy using at most 50% of its tokens"
     _emit(
         "redshift",
         claim,
         repo,
-        f"--seed {seed}",
+        f"--seed {seed}" + (f" --split {split}" if split else ""),
         seed,
         out or Path("results/atlas") / page / "redshift.json",
         cert_dir,
@@ -497,6 +629,8 @@ def strata_bench(
 def horizon_cmd(
     repo: Repo,
     seed: Seed = 7,
+    split: Annotated[str | None, typer.Option(help="Tasks are the year after this date")] = None,
+    limit: Annotated[int | None, typer.Option(help="At most this many tasks")] = None,
     name: Name = None,
     out: Out = None,
     cert_dir: CertDir = Path("results/certificates"),
@@ -505,13 +639,13 @@ def horizon_cmd(
     from cosmos import engines
 
     page = page_name(repo, name)
-    result, verdict, commits = engines.horizon(repo, seed)
+    result, verdict, commits = engines.horizon(repo, seed, limit, split)
     claim = "Event Horizon is at least BM25 at every budget and strictly better at the two smallest"
     _emit(
         "horizon",
         claim,
         repo,
-        f"--seed {seed}",
+        f"--seed {seed}" + (f" --split {split}" if split else "") + (f" --limit {limit}" if limit else ""),
         seed,
         out or Path("results/atlas") / page / "horizon.json",
         cert_dir,
@@ -520,6 +654,30 @@ def horizon_cmd(
         verdict,
         commits,
     )
+
+
+@app.command()
+def constellation(
+    seed: Seed = 7,
+    out: Annotated[Path, typer.Option(help="Findings, Visas and contracts")] = Path(
+        "results/constellation.json"
+    ),
+    cert_dir: CertDir = Path("results/certificates"),
+) -> None:
+    """Run Seismograph and Visa on the Constellation sample (.NET Release build needed); certify both."""
+    from cosmos import engines
+
+    typer.echo(engines.constellation(seed, cert_dir, out))
+
+
+@fixtures_app.command("write")
+def fixtures_write(
+    directory: Annotated[Path, typer.Argument(help="Fixture directory")] = Path("tests/fixtures"),
+) -> None:
+    """Write tests/fixtures/kernels.json, which the Rust and TypeScript ports must match."""
+    from cosmos.fixtures import write
+
+    typer.echo(f"wrote {write(directory)}")
 
 
 @app.command()
@@ -554,6 +712,9 @@ def export_site(
         if not src.exists():
             fail(f"{src} missing")
         shutil.copyfile(src, site / name)
+    for optional in ("constellation.json", "corpus.json"):
+        if (results / optional).exists():
+            shutil.copyfile(results / optional, site / optional)
     atlas_src = results / "atlas"
     atlas_src.mkdir(parents=True, exist_ok=True)
     refresh_index(atlas_src)

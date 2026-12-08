@@ -1,0 +1,30 @@
+{
+  "claim": "Hawkes beats Poisson on held-out likelihood or the resample forecast beats last-year frequencies",
+  "command": "cosmos weather corpus:flask --split 2025-01-01 --seed 7 --samples 200 --check",
+  "cosmos_version": "0.1.0",
+  "inputs": {
+    "commit_range": "33850c0ebd23..bfc8f983871d",
+    "data_sha256": "90df9495efbb7dc8fa0a882fdf6e1543a6de295c59744bf72c9bc3ec6690b49b",
+    "repo": "corpus:flask"
+  },
+  "kind": "weather",
+  "quick": false,
+  "result": {
+    "beta_per_day": 1.0,
+    "brier_weekly_module_pairs": {
+      "last_year_frequency": 0.00920492,
+      "resample": 0.0132135
+    },
+    "chosen": "hawkes",
+    "heldout_loglik_per_event": {
+      "hawkes": -3.53559,
+      "poisson": -7.16222
+    },
+    "modules": 14,
+    "split_unix": 1735689600,
+    "test_commits": 49
+  },
+  "seed": 7,
+  "sha256": "8d78e4fc349177fd860a679a906924b9c35e978ac43d4a791b3e093f5da70bcb",
+  "verdict": "pass"
+}
