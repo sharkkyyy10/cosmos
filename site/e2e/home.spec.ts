@@ -41,6 +41,7 @@ test("dragging a file into another module changes the E readout", async ({ page 
   await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 8 });
   await page.mouse.up();
   await expect(page.getByTestId("moved")).toHaveText("1");
+  await expect(energy).toHaveAttribute("data-engine", "wasm");
   expect(await energy.getAttribute("data-bits")).not.toBe(before);
 });
 

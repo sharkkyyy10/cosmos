@@ -3,6 +3,7 @@ import "@fontsource/newsreader/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./style.css";
 import { fmtBits, mountOrrery, type OrreryData } from "./orrery";
+import { loadWasm, moduleIds, packFootprints } from "./wasm";
 
 interface MbbPoint {
   budget: number;
@@ -32,8 +33,13 @@ async function main(): Promise<void> {
   const movedOut = document.getElementById("moved");
   const note = document.getElementById("orrery-note");
   const data = await json<OrreryData>("/data/atlas/synth-7/orrery.json");
+  const wasm = await loadWasm();
+  const packed = packFootprints(data.footprints);
+  const energyWasm = (modules: readonly string[]): number =>
+    wasm.energy_bits(moduleIds(modules), packed.files, packed.offsets, packed.weights);
   if (svg && energyOut && movedOut) {
-    mountOrrery(svg, data, (e, moved) => {
+    mountOrrery(svg, data, energyWasm, (e, moved) => {
+      energyOut.dataset.engine = "wasm";
       energyOut.textContent = fmtBits(e);
       energyOut.dataset.bits = e.toFixed(6);
       movedOut.textContent = String(moved);

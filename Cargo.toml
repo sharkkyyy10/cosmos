@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = ["crates/cosmos-core", "crates/cosmos-wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["sharkkyyy10"]
+repository = "https://github.com/sharkkyyy10/cosmos"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

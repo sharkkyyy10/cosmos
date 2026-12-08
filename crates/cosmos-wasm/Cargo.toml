@@ -1,0 +1,18 @@
+[package]
+name = "cosmos-wasm"
+description = "WebAssembly bindings of cosmos-core for the Cosmos site (the Orrery's live energy)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cosmos-core = { path = "../cosmos-core" }
+wasm-bindgen = "=0.2.130"
+
+[lints]
+workspace = true

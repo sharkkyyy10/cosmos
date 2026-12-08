@@ -1,4 +1,4 @@
-import { energy, type Footprint } from "./codeLength";
+import type { Footprint } from "./codeLength";
 
 export interface OrreryData {
   files: string[];
@@ -6,6 +6,12 @@ export interface OrreryData {
   footprints: Footprint[];
   footprint_note: string;
   energy_bits: number;
+}
+
+export type EnergyFn = (modules: readonly string[]) => number;
+
+export interface OrreryControls {
+  assign(modules: readonly string[]): void;
 }
 
 const NS = "http://www.w3.org/2000/svg";
@@ -25,34 +31,40 @@ export function fmtBits(x: number): string {
   return Math.round(x).toLocaleString("en-US");
 }
 
-/** Lay modules on an ellipse and files around their module; dragging a file reassigns it. */
+/** Modules on an ellipse, files around their module; dragging (or [ and ]) moves a file to another module. */
 export function mountOrrery(
   svg: SVGSVGElement,
   data: OrreryData,
+  energy: EnergyFn,
   onChange: (e: number, moved: number) => void,
-): void {
+): OrreryControls {
   const original = [...data.modules];
-  const modules = [...data.modules];
-  const names = [...new Set(original)].sort();
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let modules = [...data.modules];
+  let names: string[] = [];
   const centres = new Map<string, { x: number; y: number }>();
-  names.forEach((m, i) => {
-    const a = (2 * Math.PI * i) / names.length - Math.PI / 2;
-    centres.set(m, { x: W / 2 + 0.36 * W * Math.cos(a), y: H / 2 + 0.36 * H * Math.sin(a) });
-  });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const bodies = el("g", { class: "bodies" });
   const sats = el("g", { class: "satellites" });
   svg.append(bodies, sats);
-  for (const m of names) {
-    const c = centres.get(m);
-    if (!c) continue;
-    const g = el("g", { "data-module": m });
-    g.append(el("circle", { cx: c.x, cy: c.y, r: 30, class: "body" }));
-    const t = el("text", { x: c.x, y: c.y + 4, "text-anchor": "middle", class: "body-label" });
-    t.textContent = m;
-    g.append(t);
-    bodies.append(g);
-  }
+
+  const layout = (): void => {
+    const next = [...new Set(modules)].sort();
+    if (next.join("\u0000") === names.join("\u0000")) return;
+    names = next;
+    centres.clear();
+    bodies.replaceChildren();
+    names.forEach((m, i) => {
+      const a = (2 * Math.PI * i) / names.length - Math.PI / 2;
+      const c = { x: W / 2 + 0.36 * W * Math.cos(a), y: H / 2 + 0.36 * H * Math.sin(a) };
+      centres.set(m, c);
+      const g = el("g", { "data-module": m });
+      g.append(el("circle", { cx: c.x, cy: c.y, r: 30, class: "body" }));
+      const t = el("text", { x: c.x, y: c.y + 4, "text-anchor": "middle", class: "body-label" });
+      t.textContent = m;
+      g.append(t);
+      bodies.append(g);
+    });
+  };
 
   const place = (): void => {
     const count = new Map<string, number>();
@@ -65,15 +77,18 @@ export function mountOrrery(
       const j = count.get(m) ?? 0;
       count.set(m, j + 1);
       const a = (2 * Math.PI * j) / (total.get(m) ?? 1);
-      node.setAttribute("cx", String(c.x + 46 * Math.cos(a)));
-      node.setAttribute("cy", String(c.y + 46 * Math.sin(a)));
+      const r = 40 + 8 * (j % 3);
+      node.setAttribute("cx", String(c.x + r * Math.cos(a)));
+      node.setAttribute("cy", String(c.y + r * Math.sin(a)));
       node.classList.toggle("moved", modules[i] !== original[i]);
+      node.setAttribute("aria-label", `${data.files[i]}, in module ${m}`);
     });
   };
 
   const update = (): void => {
+    layout();
     const moved = modules.filter((m, i) => m !== original[i]).length;
-    onChange(energy(modules, data.footprints), moved);
+    onChange(energy(modules), moved);
     place();
   };
 
@@ -87,9 +102,8 @@ export function mountOrrery(
       "data-testid": `file-${i}`,
     });
     const title = el("title", {});
-    title.textContent = `${name} (module ${data.modules[i]})`;
+    title.textContent = name;
     s.append(title);
-    s.setAttribute("aria-label", `${name}, in module ${data.modules[i]}`);
     s.addEventListener("pointerdown", (ev) => {
       s.setPointerCapture(ev.pointerId);
       s.classList.add("dragging");
@@ -113,20 +127,23 @@ export function mountOrrery(
         }
       }
       modules[i] = best;
-      s.setAttribute("aria-label", `${name}, in module ${best}`);
       update();
     });
     s.addEventListener("keydown", (ev) => {
       if (ev.key !== "]" && ev.key !== "[") return;
       const at = names.indexOf(modules[i] ?? "");
-      const next = names[(at + (ev.key === "]" ? 1 : names.length - 1)) % names.length] ?? "";
-      modules[i] = next;
-      s.setAttribute("aria-label", `${name}, in module ${next}`);
+      modules[i] = names[(at + (ev.key === "]" ? 1 : names.length - 1)) % names.length] ?? "";
       update();
     });
     sats.append(s);
   });
   update();
+  return {
+    assign(next: readonly string[]): void {
+      modules = [...next];
+      update();
+    },
+  };
 }
 
 function toSvg(svg: SVGSVGElement, x: number, y: number): { x: number; y: number } {
