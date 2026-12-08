@@ -67,14 +67,20 @@ public sealed class VisaRunner(IOrbitalSample sample, int seed)
         var usage = new Dictionary<(string, string), (HashSet<string> Scenarios, List<double> Ms, List<int> Calls)>();
         foreach (var s in scenarios)
         {
+            // Run twice and keep the second run: the first one pays for JIT and would inflate the p99.
             var recorder = new Recorder();
-            await using var host = OrbitalTestHost.Create(o =>
+            for (var pass = 0; pass < 2; pass++)
             {
-                sample.Configure(o);
-                o.DefaultMode = BoundaryMode.LocalSerialized;
-                o.Interceptors.Add(recorder);
-            });
-            await s.RunAsync(host, ct).ConfigureAwait(false);
+                recorder = new Recorder();
+                await using var host = OrbitalTestHost.Create(o =>
+                {
+                    sample.Configure(o);
+                    o.DefaultMode = BoundaryMode.LocalSerialized;
+                    o.Interceptors.Add(recorder);
+                });
+                await s.RunAsync(host, ct).ConfigureAwait(false);
+            }
+
             foreach (var group in recorder.Calls.GroupBy(c => c.Edge))
             {
                 if (!usage.TryGetValue(group.Key, out var u))

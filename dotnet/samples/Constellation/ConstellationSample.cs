@@ -24,9 +24,9 @@ public sealed class ConstellationSample : IOrbitalSample
     public static void FastResilience(HttpStandardResilienceOptions o)
     {
         ArgumentNullException.ThrowIfNull(o);
-        o.AttemptTimeout.Timeout = TimeSpan.FromMilliseconds(250);
-        o.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(2);
-        o.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(1);
+        o.AttemptTimeout.Timeout = TimeSpan.FromSeconds(1);
+        o.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(5);
+        o.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(2);
         o.Retry.MaxRetryAttempts = 3;
         o.Retry.Delay = TimeSpan.FromMilliseconds(5);
         o.Retry.UseJitter = false;
